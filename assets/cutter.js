@@ -10,6 +10,7 @@
   var fmtSel = $('#out-format'), brSel = $('#mp3-bitrate'), brField = $('#bitrate-field');
   var selSummary = $('#sel-summary'), origDur = $('#orig-dur');
   var previewBtn = $('#preview-btn'), previewSelBtn = $('#preview-sel-btn'), applyBtn = $('#apply-btn');
+  var undoBtn = $('#undo-btn');
   var modeKeep = $('#mode-keep'), modeCut = $('#mode-cutout');
   var zoomBtns = AF.$$('.zoom-btn');
   var scrollWrap = $('#wave-zoom-bar'), scrollRange = $('#wave-scroll');
@@ -20,11 +21,12 @@
   var trim = new AF.Trim($('#wave-wrap'), {
     onChange: function (sel) {
       if (!state.buffer) return;
-      if (document.activeElement !== startIn) startIn.value = sel.start.toFixed(2);
-      if (document.activeElement !== endIn) endIn.value = sel.end.toFixed(2);
+      startIn.value = sel.start.toFixed(2); startIn._afVal = startIn.value;
+      endIn.value = sel.end.toFixed(2); endIn._afVal = endIn.value;
       updateSummary();
     },
-    onViewChange: updateZoomUI
+    onViewChange: updateZoomUI,
+    onHistory: function (canUndo) { if (undoBtn) undoBtn.disabled = !canUndo; }
   });
 
   function updateSummary() {
@@ -88,10 +90,57 @@
     return isFinite(v) && v >= 0 ? v : def;
   }
   startIn.addEventListener('change', function () {
-    if (state.buffer) trim.setSelection(numInput(startIn, 0), Math.max(numInput(endIn, trim.end), numInput(startIn, 0) + trim.minSec));
+    if (!state.buffer || startIn.value === startIn._afVal) return;
+    trim.setSelection(numInput(startIn, 0), Math.max(numInput(endIn, trim.end), numInput(startIn, 0) + trim.minSec));
   });
   endIn.addEventListener('change', function () {
-    if (state.buffer) trim.setSelection(trim.start, numInput(endIn, state.buffer.duration));
+    if (!state.buffer || endIn.value === endIn._afVal) return;
+    trim.setSelection(trim.start, numInput(endIn, state.buffer.duration));
+  });
+
+  if (undoBtn) undoBtn.addEventListener('click', function () { trim.undo(); });
+
+  /* ── 키보드 단축키: Space 재생/정지 · ←/→ 미세 이동 · Ctrl+Z 되돌리기 ── */
+  function isTyping(el) {
+    if (!el) return false;
+    var tag = (el.tagName || '').toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!el.isContentEditable;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!state.buffer) return;
+    var ae = document.activeElement;
+    var mod = e.ctrlKey || e.metaKey;
+    if (mod && !e.altKey && (e.key === 'z' || e.key === 'Z')) {
+      if (isTyping(ae)) return;
+      e.preventDefault();
+      trim.undo();
+      return;
+    }
+    if (mod || e.altKey) return;
+    var tag = ae ? (ae.tagName || '').toUpperCase() : '';
+    if (e.key === ' ' || e.code === 'Space') {
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A') return;
+      e.preventDefault();
+      if (!previewBtn.disabled) previewBtn.click();
+      return;
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (isTyping(ae)) return;
+      if (ae && ae.closest && ae.closest('#wave-wrap')) return;
+      e.preventDefault();
+      var step = e.shiftKey ? 1 : 0.1;
+      var dir = e.key === 'ArrowLeft' ? -1 : 1;
+      var s = trim.start, en = trim.end, dur = state.buffer.duration;
+      var width = en - s;
+      if (width >= dur - 0.001) {
+        if (dir < 0) en = Math.max(s + trim.minSec, en - step);
+        else s = Math.min(en - trim.minSec, s + step);
+      } else {
+        var ns = Math.max(0, Math.min(dur - width, s + dir * step));
+        s = ns; en = ns + width;
+      }
+      trim.setSelection(s, en);
+    }
   });
 
   function stopPreview() {
@@ -118,7 +167,7 @@
       fileMetaEl.textContent = AF.fmtTime(buf.duration, true) + ' · ' + AF.fmtSr(buf.sampleRate) + ' · ' + AF.channelLabel(buf.numberOfChannels);
       trim.setBuffer(buf);
       startIn.max = buf.duration.toFixed(2); endIn.max = buf.duration.toFixed(2);
-      startIn.value = '0.00'; endIn.value = buf.duration.toFixed(2);
+      startIn.value = '0.00'; startIn._afVal = startIn.value; endIn.value = buf.duration.toFixed(2); endIn._afVal = endIn.value;
       origDur.textContent = AF.fmtTime(buf.duration, true);
       fadeIn.value = '0'; fadeOut.value = '0';
       applyBtn.disabled = false; previewBtn.disabled = false;

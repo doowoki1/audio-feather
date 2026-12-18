@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-kPO17WldV5fTb+WqpPj2lBuErwcs0OArQEQ7SfDxTx4=&#x27; &#x27;sha256-ZpKYEasYGYsMebgc1eZJUbHgHfgreGG9qM8WB2yMbwI=&#x27; &#x27;sha256-oy/Afe/jZVwOzF+KRRpcqGj9zV9rgeKdIq3/DfTdeDU=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>10バンドイコライザー — 音声EQ・プリセット・リアルタイム試聴 | AudioFeather</title>
+<meta name="description" content="31Hz〜16kHzの10バンドイコライザーで音声を整えます。ボーカル・低音・ポップ・ロック・アコースティックのプリセット、リアルタイム試聴、WAV・MP3保存に対応。">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/ja/equalizer.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/equalizer.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/equalizer.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/equalizer.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/equalizer.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AudioFeather">
+<meta property="og:title" content="10バンドイコライザー — 音声EQ・プリセット・リアルタイム試聴 | AudioFeather">
+<meta property="og:description" content="31Hz〜16kHzの10バンドイコライザーで音声を整えます。ボーカル・低音・ポップ・ロック・アコースティックのプリセット、リアルタイム試聴、WAV・MP3保存に対応。">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/ja/equalizer.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioFeather — 音声ツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="10バンドイコライザー — 音声EQ・プリセット・リアルタイム試聴 | AudioFeather">
+<meta name="twitter:description" content="31Hz〜16kHzの10バンドイコライザーで音声を整えます。ボーカル・低音・ポップ・ロック・アコースティックのプリセット、リアルタイム試聴、WAV・MP3保存に対応。">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "どの周波数帯を調整できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "31Hz・62Hz・125Hz・250Hz・500Hz・1kHz・2kHz・4kHz・8kHz・16kHzの10バンドを-12〜+12 dBで調整できます。低域は響きと低音、中域は声と楽器、高域は明るさと空気感を整えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "プリセットの種類は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "フラット（0 dB）、ボーカル・ポッドキャスト鮮明、低音強化、ポップ、ロック、アコースティックの6種類。プリセットを押したあとスライダーで好みに調整できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "試聴にもイコライザーがかかっていますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。Web Audio APIのBiquadFilterを10段リアルタイムで接続して再生し、試聴中にスライダーを動かすとすぐに反映されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "入力・出力形式は何に対応していますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3・WAV・OGG・M4A・FLAC などブラウザがデコードできる音声を入力とし、結果はWAV（16ビットPCM）またはMP3（128〜320kbps）で保存します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ブーストすると音割れしませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "低域・高域を大きく上げるとピークが0 dBFSを超えて歪む場合があります。そのときはバンドを少し下げ、試聴で確認してから保存してください。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AudioFeather 10バンドイコライザー",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/ja/equalizer.html",
+  "description": "31Hz〜16kHzの10バンドイコライザーで音声を整えます。ボーカル・低音・ポップ・ロック・アコースティックのプリセット、リアルタイム試聴、WAV・MP3保存に対応。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AudioFeather",
+      "item": "https://doowoki1.github.io/audio-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "10バンドイコライザー",
+      "item": "https://doowoki1.github.io/audio-feather/ja/equalizer.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>サーバー送信 0%・ファイルは端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">ログイン不要・無料・容量制限なし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>音声ツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">音声ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">音声ツール</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 カット</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">動画 → MP3 抽出</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">音声 結合</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">音声フォーマット変換</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">音声圧縮</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">音量アップ・ノーマライズ</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">速度・ピッチ調整</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">Web 音声レコーダー</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">着信音メーカー</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">無音を除去</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">音声エフェクト</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">音声を逆再生</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 タグ編集</span></a><a href="equalizer.html" aria-current="page"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10バンドイコライザー</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../equalizer.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/equalizer.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="equalizer.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">AudioFeather</a> › <span>10バンドイコライザー</span></p>
+    <h1>10バンド音声イコライザー</h1>
+    <p class="lead">31Hzから16kHzまでの10バンドを-12〜+12 dBで調整します。フラット・ボーカル/ポッドキャスト・低音強化・ポップ・ロック・アコースティックのプリセットを選び、リアルタイム試聴で確認してWAV・MP3で保存します。</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはサーバーに送信されず、このブラウザ内だけで処理されます。</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>イコライザー設定</h2>
+  <div class="field"><span class="field-label">ワンクリックプリセット</span><div class="chips eq-presets" id="eq-presets"><button type="button" class="chip eq-preset" data-preset="flat" aria-pressed="true">フラット</button><button type="button" class="chip eq-preset" data-preset="vocal" aria-pressed="false">ボーカル・ポッドキャスト鮮明</button><button type="button" class="chip eq-preset" data-preset="bass" aria-pressed="false">低音強化</button><button type="button" class="chip eq-preset" data-preset="pop" aria-pressed="false">ポップ</button><button type="button" class="chip eq-preset" data-preset="rock" aria-pressed="false">ロック</button><button type="button" class="chip eq-preset" data-preset="acoustic" aria-pressed="false">アコースティック</button></div></div>
+  <div class="field"><label class="field-label" for="out-format">出力形式</label><select class="select" id="out-format"><option value="wav" selected>WAV · 16-bit PCM</option><option value="mp3">MP3</option></select></div>
+  <div class="field" id="bitrate-field" hidden><label class="field-label" for="mp3-bitrate">MP3 ビットレート</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><button class="btn btn-ghost btn-block" id="preview-btn" type="button" disabled>リアルタイム試聴</button><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>イコライザーを適用してダウンロード</button></div><p class="note">スライダーを動かすと試聴中でも音の変化がすぐ反映されます。フラットは +0 dB（原音のまま）です。</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="イコライザーをかける音声ファイルをドロップ">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>イコライザーをかける音声ファイルをドロップ</strong>
+    <span class="hint">MP3・WAV・OGG・M4A・FLAC・<b>Ctrl+V</b> で貼り付け</span>
+    <span class="drop-pill" aria-hidden="true">ファイルを選択</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはこの端末内だけで処理されます</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" aria-label="イコライザーをかける音声ファイルをドロップ">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="file-panel" hidden>
+  <h2>ファイル情報</h2>
+  <div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-sub">-</div></div></div>
+  <dl class="info-grid"><div><dt>形式</dt><dd id="info-type">-</dd></div><div><dt>ファイルサイズ</dt><dd id="info-size">-</dd></div><div><dt>長さ</dt><dd id="info-dur">-</dd></div><div><dt>サンプルレート</dt><dd id="info-sr">-</dd></div><div><dt>チャンネル</dt><dd id="info-ch">-</dd></div></dl>
+</section>
+<section class="panel" id="eq-panel" hidden>
+  <div class="editor-head"><div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="eq-file-name">-</div><div class="file-sub" id="eq-file-meta">-</div></div></div><span class="eq-state" id="eq-state">停止</span></div>
+  <div class="eq-bands" id="eq-bands" role="group" aria-label="イコライザー設定"><div class="eq-band"><output class="eq-val" id="eq-val-31" for="eq-31">0</output><input class="eq-slider" id="eq-31" type="range" min="-12" max="12" step="1" value="0" data-freq="31" aria-label="31 Hz バンド"><label class="eq-freq" for="eq-31">31<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-62" for="eq-62">0</output><input class="eq-slider" id="eq-62" type="range" min="-12" max="12" step="1" value="0" data-freq="62" aria-label="62 Hz バンド"><label class="eq-freq" for="eq-62">62<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-125" for="eq-125">0</output><input class="eq-slider" id="eq-125" type="range" min="-12" max="12" step="1" value="0" data-freq="125" aria-label="125 Hz バンド"><label class="eq-freq" for="eq-125">125<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-250" for="eq-250">0</output><input class="eq-slider" id="eq-250" type="range" min="-12" max="12" step="1" value="0" data-freq="250" aria-label="250 Hz バンド"><label class="eq-freq" for="eq-250">250<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-500" for="eq-500">0</output><input class="eq-slider" id="eq-500" type="range" min="-12" max="12" step="1" value="0" data-freq="500" aria-label="500 Hz バンド"><label class="eq-freq" for="eq-500">500<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-1000" for="eq-1000">0</output><input class="eq-slider" id="eq-1000" type="range" min="-12" max="12" step="1" value="0" data-freq="1000" aria-label="1K Hz バンド"><label class="eq-freq" for="eq-1000">1K<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-2000" for="eq-2000">0</output><input class="eq-slider" id="eq-2000" type="range" min="-12" max="12" step="1" value="0" data-freq="2000" aria-label="2K Hz バンド"><label class="eq-freq" for="eq-2000">2K<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-4000" for="eq-4000">0</output><input class="eq-slider" id="eq-4000" type="range" min="-12" max="12" step="1" value="0" data-freq="4000" aria-label="4K Hz バンド"><label class="eq-freq" for="eq-4000">4K<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-8000" for="eq-8000">0</output><input class="eq-slider" id="eq-8000" type="range" min="-12" max="12" step="1" value="0" data-freq="8000" aria-label="8K Hz バンド"><label class="eq-freq" for="eq-8000">8K<small>Hz</small></label></div><div class="eq-band"><output class="eq-val" id="eq-val-16000" for="eq-16000">0</output><input class="eq-slider" id="eq-16000" type="range" min="-12" max="12" step="1" value="0" data-freq="16000" aria-label="16K Hz バンド"><label class="eq-freq" for="eq-16000">16K<small>Hz</small></label></div></div>
+  <div class="eq-progress" id="eq-progress" hidden><span id="eq-time">00:00 / 00:00</span><div class="eq-bar"><i id="eq-bar"></i></div></div>
+  <p class="wave-hint">各バンドのスライダーを動かし、-12〜+12 dBで音を整えます。値は試聴中にもすぐ反映されます。</p>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>結果</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">もう一度ダウンロード</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="結果の試聴" hidden></audio>
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">次のツールへそのまま送る<small>再アップロードなしで続けて編集</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="mp3-cutter.html" data-target="mp3-cutter">MP3 カット</a><a class="handoff-chip" href="video-to-mp3.html" data-target="video-to-mp3">動画 → MP3 抽出</a><a class="handoff-chip" href="audio-joiner.html" data-target="audio-joiner">音声 結合</a><a class="handoff-chip" href="audio-converter.html" data-target="audio-converter">音声フォーマット変換</a><a class="handoff-chip" href="compress-audio.html" data-target="compress-audio">音声圧縮</a><a class="handoff-chip" href="volume-booster.html" data-target="volume-booster">音量アップ・ノーマライズ</a><a class="handoff-chip" href="speed-changer.html" data-target="speed-changer">速度・ピッチ調整</a><a class="handoff-chip" href="voice-recorder.html" data-target="voice-recorder">Web 音声レコーダー</a><a class="handoff-chip" href="ringtone-maker.html" data-target="ringtone-maker">着信音メーカー</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">無音を除去</a><a class="handoff-chip" href="audio-effects.html" data-target="audio-effects">音声エフェクト</a><a class="handoff-chip" href="reverse-audio.html" data-target="reverse-audio">音声を逆再生</a><a class="handoff-chip" href="tag-editor.html" data-target="tag-editor">MP3 タグ編集</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>使い方</h2>
+<ol><li>イコライザーをかける音声ファイルをドロップするか、<b>ファイルを選択</b>から追加します。</li><li>左の<b>プリセット</b>を押すか、31Hz〜16kHzの10バンドのスライダーを直接調整します（-12〜+12 dB）。</li><li><b>リアルタイム試聴</b>で音を聞きながらスライダーを動かし、すぐ反映されるのを確認します。</li><li>出力形式（WAV・MP3）を選び、<b>イコライザーを適用してダウンロード</b>を押すと保存されます。</li></ol>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>人気の音声作業</h2><p>検索の多い組み合わせをすぐに開けます。</p></div>
+    <div class="combo-grid"><a class="combo-card" href="mp4-to-mp3.html"><strong>MP4 → MP3</strong><span>動画から音声だけを抽出</span><span class="combo-go">開く →</span></a><a class="combo-card" href="wav-to-mp3.html"><strong>WAV → MP3</strong><span>WAV を軽い MP3 に変換</span><span class="combo-go">開く →</span></a><a class="combo-card" href="remove-silence.html"><strong>無音を除去</strong><span>ポッドキャスト・講義の空白を自動カット</span><span class="combo-go">開く →</span></a><a class="combo-card" href="audio-effects.html"><strong>Slowed + Reverb</strong><span>TikTok・リール風のバイラル効果</span><span class="combo-go">開く →</span></a><a class="combo-card" href="ringtone-maker.html"><strong>iPhone 着信音</strong><span>30秒・40秒の着信音をすぐ作成</span><span class="combo-go">開く →</span></a></div>
+  </section>
+<section class="section">
+<h2>よくある質問 — 10バンドイコライザー</h2>
+<div class="faq">
+<details open><summary>どの周波数帯を調整できますか？</summary><p>31Hz・62Hz・125Hz・250Hz・500Hz・1kHz・2kHz・4kHz・8kHz・16kHzの10バンドを-12〜+12 dBで調整できます。低域は響きと低音、中域は声と楽器、高域は明るさと空気感を整えます。</p></details>
+<details><summary>プリセットの種類は？</summary><p>フラット（0 dB）、ボーカル・ポッドキャスト鮮明、低音強化、ポップ、ロック、アコースティックの6種類。プリセットを押したあとスライダーで好みに調整できます。</p></details>
+<details><summary>試聴にもイコライザーがかかっていますか？</summary><p>はい。Web Audio APIのBiquadFilterを10段リアルタイムで接続して再生し、試聴中にスライダーを動かすとすぐに反映されます。</p></details>
+<details><summary>入力・出力形式は何に対応していますか？</summary><p>MP3・WAV・OGG・M4A・FLAC などブラウザがデコードできる音声を入力とし、結果はWAV（16ビットPCM）またはMP3（128〜320kbps）で保存します。</p></details>
+<details><summary>ブーストすると音割れしませんか？</summary><p>低域・高域を大きく上げるとピークが0 dBFSを超えて歪む場合があります。そのときはバンドを少し下げ、試聴で確認してから保存してください。</p></details>
+</div>
+</section>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。AudioFeather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div>
+  <a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>音声ツール</small></a><p>ブラウザだけで動く無料音声ツール14種。ファイルはサーバーに送信されません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">音声ツール</p><nav class="foot-links" aria-label="音声ツール"><a href="mp3-cutter.html">MP3 カット</a><a href="video-to-mp3.html">動画 → MP3 抽出</a><a href="audio-joiner.html">音声 結合</a><a href="audio-converter.html">音声フォーマット変換</a><a href="compress-audio.html">音声圧縮</a><a href="volume-booster.html">音量アップ・ノーマライズ</a><a href="speed-changer.html">速度・ピッチ調整</a><a href="voice-recorder.html">Web 音声レコーダー</a><a href="ringtone-maker.html">着信音メーカー</a><a href="remove-silence.html">無音を除去</a><a href="audio-effects.html">音声エフェクト</a><a href="reverse-audio.html">音声を逆再生</a><a href="tag-editor.html">MP3 タグ編集</a><a href="equalizer.html">10バンドイコライザー</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="contact.html#ad">広告・提携のお問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../equalizer.html" hreflang="ko" lang="ko">韓国語</a><span aria-hidden="true">·</span><a href="../en/equalizer.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="equalizer.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 AudioFeather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/vendor/lame.min.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/equalizer.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

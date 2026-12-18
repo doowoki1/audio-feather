@@ -11,7 +11,7 @@
   var chips = AF.$$('.chip[data-gain]');
   var normChk = $('#normalize'), limChk = $('#limiter');
   var fmtSel = $('#out-format'), brSel = $('#mp3-bitrate'), brField = $('#bitrate-field');
-  var peakSummary = $('#peak-summary');
+  var peakSummary = $('#peak-summary'), peakField = $('#peak-summary-field');
   var applyBtn = $('#apply-btn'), previewBtn = $('#preview-btn');
   var resultPanel = $('#result-panel'), resultName = $('#result-name'), resultSub = $('#result-sub');
   var resultStats = $('#result-stats'), resultAudio = $('#result-audio'), resultDl = $('#result-dl');
@@ -53,6 +53,7 @@
     } else {
       peakSummary.textContent = '';
     }
+    if (peakField) peakField.hidden = !state.buffer;
   }
   range.addEventListener('input', updateUI);
   chips.forEach(function (c) {

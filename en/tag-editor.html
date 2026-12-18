@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-6Bn20Br6HOAzfn4qZIOtRyotZTjrTPvlukH5+zMnBaI=&#x27; &#x27;sha256-NSE+MSwSUS00tx173VUNIVRxdixnSPy7rsayYS+L8rE=&#x27; &#x27;sha256-BQkhD5k0Yu9NUilTxq9nfrzv/WHNXH4Wj61HI66FV9s=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MP3 Tag Editor — Edit ID3 Title, Artist &amp; Cover | AudioFeather</title>
+<meta name="description" content="Edit MP3 ID3v2 tags — title, artist, album, year, track, genre — and album cover without re-encoding. Runs right in your browser.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/en/tag-editor.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/tag-editor.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/tag-editor.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/tag-editor.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/tag-editor.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AudioFeather">
+<meta property="og:title" content="MP3 Tag Editor — Edit ID3 Title, Artist &amp; Cover | AudioFeather">
+<meta property="og:description" content="Edit MP3 ID3v2 tags — title, artist, album, year, track, genre — and album cover without re-encoding. Runs right in your browser.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/en/tag-editor.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioFeather — Audio Tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MP3 Tag Editor — Edit ID3 Title, Artist &amp; Cover | AudioFeather">
+<meta name="twitter:description" content="Edit MP3 ID3v2 tags — title, artist, album, year, track, genre — and album cover without re-encoding. Runs right in your browser.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it really avoid re-encoding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The MP3 audio frames are copied byte for byte and only the ID3v2.3 tag at the front is rebuilt, so there is no quality change and it is very fast."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which tags can I edit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Title (TIT2), artist (TPE1), album (TALB), year (TYER), track (TRCK), genre (TCON) and the front cover image (APIC) are read and written."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about files with ID3v2.4 or ID3v1 tags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ID3v2.2, 2.3 and 2.4 tags are read, and everything is saved as ID3v2.3 for the widest compatibility. Any old ID3v1 tag at the end is removed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which cover image formats and sizes are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPEG or PNG up to 5 MB. The cover is embedded in the file as an APIC frame."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are files uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Reading and saving tags both run inside your browser; files never leave your device."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AudioFeather MP3 Tag Editor",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/en/tag-editor.html",
+  "description": "Edit MP3 ID3v2 tags — title, artist, album, year, track, genre — and album cover without re-encoding. Runs right in your browser.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AudioFeather",
+      "item": "https://doowoki1.github.io/audio-feather/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MP3 Tag Editor",
+      "item": "https://doowoki1.github.io/audio-feather/en/tag-editor.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><div class="wrap"><span><b>0% uploaded · files never leave your device</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">No sign-up · Free · No size limits</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/en/" rel="noopener">Sister site ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>Audio Tools</small></a>
+    <nav class="nav-links" aria-label="Tool menu">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">Audio tools <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">Audio tools</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 Cutter</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">Video to MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">Audio Joiner</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">Audio Converter</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">Compress Audio</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">Volume Booster</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">Speed Changer</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">Voice Recorder</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">Ringtone Maker</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">Remove Silence</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">Audio Effects</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">Reverse Audio</span></a><a href="tag-editor.html" aria-current="page"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 Tag Editor</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10-Band Equalizer</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a class="lang-link" href="../tag-editor.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link is-on" href="tag-editor.html" hreflang="en" lang="en" aria-current="true"><span class="lg-full">EN</span></a><a class="lang-link" href="../ja/tag-editor.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">AudioFeather</a> › <span>MP3 Tag Editor</span></p>
+    <h1>MP3 Tag Editor (ID3v2)</h1>
+    <p class="lead">Edit the title, artist, album, year, track, genre and album cover of an MP3 right in your browser. The audio data is copied without re-encoding and only the ID3v2.3 tag is rebuilt, so it is lossless and very fast.</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Files are never uploaded — everything runs inside this browser.</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>Save tags</h2>
+  <div class="field"><div class="summary" id="tag-side-summary">Add an MP3 and its title, artist, album and cover are read in.</div></div>
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>Save tags and download</button></div><p class="note">Saved as ID3v2.3 · UTF-16 text · any old ID3v1 tag is removed.</p><p class="note">The audio data is copied without re-encoding; only the ID3v2.3 tag area is rewritten. No external library — everything runs in your browser.</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="Drop an MP3 file to edit its tags">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>Drop an MP3 file to edit its tags</strong>
+    <span class="hint">MP3 · read/write ID3v2 tags · <b>Ctrl+V</b> paste</span>
+    <span class="drop-pill" aria-hidden="true">Choose file</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Files are processed on this device only</span>
+    <input class="drop-input" id="file-input" type="file" accept=".mp3,audio/mpeg" aria-label="Drop an MP3 file to edit its tags">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="editor-panel" hidden>
+  <div class="editor-head"><div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-meta">-</div></div></div></div>
+  <h2>Tag fields</h2>
+  <div class="tag-grid"><div class="field span-2"><label class="field-label" for="tag-title">Title (TIT2)</label><input class="input" id="tag-title" type="text" placeholder="e.g. Spring Day" autocomplete="off"></div><div class="field span-2"><label class="field-label" for="tag-artist">Artist (TPE1)</label><input class="input" id="tag-artist" type="text" placeholder="e.g. Artist name" autocomplete="off"></div><div class="field span-2"><label class="field-label" for="tag-album">Album (TALB)</label><input class="input" id="tag-album" type="text" placeholder="e.g. First Album" autocomplete="off"></div><div class="field"><label class="field-label" for="tag-year">Year (TYER)</label><input class="input" id="tag-year" type="text" placeholder="e.g. 2024" autocomplete="off" inputmode="numeric" maxlength="10"></div><div class="field"><label class="field-label" for="tag-track">Track (TRCK)</label><input class="input" id="tag-track" type="text" placeholder="e.g. 3 or 3/12" autocomplete="off"></div><div class="field"><label class="field-label" for="tag-genre">Genre (TCON)</label><input class="input" id="tag-genre" type="text" placeholder="e.g. Pop, Ballad" autocomplete="off" list="genre-list"></div><datalist id="genre-list"><option value="Pop"></option><option value="Rock"></option><option value="Hip-Hop"></option><option value="R&amp;B"></option><option value="Jazz"></option><option value="Classical"></option><option value="Dance"></option><option value="Electronic"></option><option value="Ballad"></option><option value="OST"></option><option value="K-Pop"></option><option value="J-Pop"></option><option value="Anime"></option><option value="Acoustic"></option><option value="Folk"></option><option value="Blues"></option><option value="Country"></option><option value="Reggae"></option><option value="Metal"></option><option value="Lo-fi"></option></datalist></div>
+  <div class="tag-cover">
+    <div class="cover-box" id="cover-box"><img id="cover-preview" alt="" hidden><span class="cover-empty" id="cover-empty">No cover</span></div>
+    <div class="cover-ctrl"><span class="field-label">Album cover</span>
+      <div class="cover-btns"><label class="btn btn-ghost btn-sm" for="cover-input" id="cover-btn">Choose image</label><input class="sr-only" id="cover-input" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"><button class="btn btn-ghost btn-sm" id="cover-remove" type="button" hidden>Remove cover</button></div>
+      <p class="note">JPEG or PNG, up to 5 MB · only one front-cover image is stored.</p></div>
+  </div>
+
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>Result</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">Download again</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="Result preview" hidden></audio>
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">Send straight to the next tool<small>Keep editing without uploading again</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="mp3-cutter.html" data-target="mp3-cutter">MP3 Cutter</a><a class="handoff-chip" href="video-to-mp3.html" data-target="video-to-mp3">Video to MP3</a><a class="handoff-chip" href="audio-joiner.html" data-target="audio-joiner">Audio Joiner</a><a class="handoff-chip" href="audio-converter.html" data-target="audio-converter">Audio Converter</a><a class="handoff-chip" href="compress-audio.html" data-target="compress-audio">Compress Audio</a><a class="handoff-chip" href="volume-booster.html" data-target="volume-booster">Volume Booster</a><a class="handoff-chip" href="speed-changer.html" data-target="speed-changer">Speed Changer</a><a class="handoff-chip" href="voice-recorder.html" data-target="voice-recorder">Voice Recorder</a><a class="handoff-chip" href="ringtone-maker.html" data-target="ringtone-maker">Ringtone Maker</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">Remove Silence</a><a class="handoff-chip" href="audio-effects.html" data-target="audio-effects">Audio Effects</a><a class="handoff-chip" href="reverse-audio.html" data-target="reverse-audio">Reverse Audio</a><a class="handoff-chip" href="equalizer.html" data-target="equalizer">10-Band Equalizer</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>How to use</h2>
+<ol><li>Drop an MP3 file or add it with <b>Choose file</b>.</li><li>Existing ID3v2 title, artist, album, year, track, genre and album cover are filled in automatically.</li><li>Edit the fields, then use <b>Choose image</b> to replace or remove the cover if needed.</li><li>Press <b>Save tags and download</b> to save an MP3 with new tags and untouched audio.</li></ol>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>Popular audio tasks</h2><p>Open the most-searched audio jobs in one click.</p></div>
+    <div class="combo-grid"><a class="combo-card" href="mp4-to-mp3.html"><strong>MP4 → MP3</strong><span>Extract audio from a video</span><span class="combo-go">Open →</span></a><a class="combo-card" href="wav-to-mp3.html"><strong>WAV → MP3</strong><span>Convert WAV to a smaller MP3</span><span class="combo-go">Open →</span></a><a class="combo-card" href="remove-silence.html"><strong>Remove silence</strong><span>Auto-trim dead air from podcasts and lectures</span><span class="combo-go">Open →</span></a><a class="combo-card" href="audio-effects.html"><strong>Slowed + Reverb</strong><span>Make the viral TikTok / Reels effect</span><span class="combo-go">Open →</span></a><a class="combo-card" href="ringtone-maker.html"><strong>iPhone ringtone</strong><span>Make a 30s / 40s ringtone instantly</span><span class="combo-go">Open →</span></a></div>
+  </section>
+<section class="section">
+<h2>Frequently asked questions — MP3 Tag Editor</h2>
+<div class="faq">
+<details open><summary>Does it really avoid re-encoding?</summary><p>Yes. The MP3 audio frames are copied byte for byte and only the ID3v2.3 tag at the front is rebuilt, so there is no quality change and it is very fast.</p></details>
+<details><summary>Which tags can I edit?</summary><p>Title (TIT2), artist (TPE1), album (TALB), year (TYER), track (TRCK), genre (TCON) and the front cover image (APIC) are read and written.</p></details>
+<details><summary>What about files with ID3v2.4 or ID3v1 tags?</summary><p>ID3v2.2, 2.3 and 2.4 tags are read, and everything is saved as ID3v2.3 for the widest compatibility. Any old ID3v1 tag at the end is removed.</p></details>
+<details><summary>Which cover image formats and sizes are supported?</summary><p>JPEG or PNG up to 5 MB. The cover is embedded in the file as an APIC frame.</p></details>
+<details><summary>Are files uploaded to a server?</summary><p>No. Reading and saving tags both run inside your browser; files never leave your device.</p></details>
+</div>
+</section>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">Sister site</span><h2>ImgFeather — 29 free image & PDF tools</h2><p>Image compression, conversion and HEIC plus PDF merge, compress, sign and OCR — 29 tools in all. Like AudioFeather, every file is processed in your browser and never uploaded.</p></div>
+  <a class="btn" href="https://imgfeather.com/en/" target="_blank" rel="noopener noreferrer">Visit imgfeather.com ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>Audio Tools</small></a><p>Fourteen free audio tools that run entirely in your browser. Your files are never uploaded.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">Audio tools</p><nav class="foot-links" aria-label="Audio tools"><a href="mp3-cutter.html">MP3 Cutter</a><a href="video-to-mp3.html">Video to MP3</a><a href="audio-joiner.html">Audio Joiner</a><a href="audio-converter.html">Audio Converter</a><a href="compress-audio.html">Compress Audio</a><a href="volume-booster.html">Volume Booster</a><a href="speed-changer.html">Speed Changer</a><a href="voice-recorder.html">Voice Recorder</a><a href="ringtone-maker.html">Ringtone Maker</a><a href="remove-silence.html">Remove Silence</a><a href="audio-effects.html">Audio Effects</a><a href="reverse-audio.html">Reverse Audio</a><a href="tag-editor.html">MP3 Tag Editor</a><a href="equalizer.html">10-Band Equalizer</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="terms.html">Terms of Use</a><span aria-hidden="true">·</span><a href="contact.html">Contact</a><span aria-hidden="true">·</span><a href="contact.html#ad">Advertising & partnerships</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/en/" rel="noopener">Sister site · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="Language"><a href="../tag-editor.html" hreflang="ko" lang="ko">Korean</a><span aria-hidden="true">·</span><a href="tag-editor.html" hreflang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a href="../ja/tag-editor.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 AudioFeather · Everything runs in your browser.</p>
+ </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/vendor/lame.min.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/tag-editor.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

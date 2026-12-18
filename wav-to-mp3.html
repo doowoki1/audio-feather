@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-8oTUdISUwTiharCWfm+vptfX66IPsmkTjE4F6FlEFnw=&#x27; &#x27;sha256-/uyohQeWGbQfzNmVhlu6ickWll9hdp7Tw7/2UATMCL8=&#x27; &#x27;sha256-md0ZMjM7/6K1yNHLZ0FzToMv3iQewV0AgMBB0j7j5qY=&#x27; &#x27;sha256-xJe6i11V5mM3kN653zNCwn92rIDET0pqflsrBNSC6PA=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>WAV → MP3 변환 — 무손실 WAV를 가벼운 MP3로 | AudioFeather</title>
+<meta name="description" content="WAV(16비트 PCM) 파일을 MP3로 변환해 용량을 크게 줄입니다. 128~320kbps 선택, 파일 크기 비교 표시, 서버 전송 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/wav-to-mp3.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/wav-to-mp3.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/wav-to-mp3.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/wav-to-mp3.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/wav-to-mp3.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AudioFeather">
+<meta property="og:title" content="WAV → MP3 변환 — 무손실 WAV를 가벼운 MP3로 | AudioFeather">
+<meta property="og:description" content="WAV(16비트 PCM) 파일을 MP3로 변환해 용량을 크게 줄입니다. 128~320kbps 선택, 파일 크기 비교 표시, 서버 전송 없이 브라우저에서 바로.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/wav-to-mp3.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioFeather — 오디오 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WAV → MP3 변환 — 무손실 WAV를 가벼운 MP3로 | AudioFeather">
+<meta name="twitter:description" content="WAV(16비트 PCM) 파일을 MP3로 변환해 용량을 크게 줄입니다. 128~320kbps 선택, 파일 크기 비교 표시, 서버 전송 없이 브라우저에서 바로.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "WAV를 MP3로 바꾸면 음질이 얼마나 떨어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3는 손실 압축이라 192kbps 이상이면 대부분 구분하기 어렵지만, 원본의 모든 데이터가 남지는 않습니다. 원본 WAV는 따로 보관하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WAV가 너무 커서 브라우저가 느려집니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV는 무손실이라 파일이 큽니다. 가까운 길이의 구간만 잘라 변환하거나 PC 메모리가 넉넉한 환경에서 처리하는 것이 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "24비트 WAV도 변환되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "브라우저가 디코딩할 수 있으면 변환되며, 결과 MP3는 16비트 정밀도로 인코딩됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스테레오 채널이 그대로 유지되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예. 모노로 줄이지 않는 한 좌우 채널이 그대로 MP3에 담깁니다. 채널·샘플레이트까지 줄이려면 오디오 압축 페이지를 사용하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "변환한 MP3의 파일 이름은 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원본 WAV와 같은 이름에 확장자만 .mp3로 바뀝니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AudioFeather WAV → MP3",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/wav-to-mp3.html",
+  "description": "WAV(16비트 PCM) 파일을 MP3로 변환해 용량을 크게 줄입니다. 128~320kbps 선택, 파일 크기 비교 표시, 서버 전송 없이 브라우저에서 바로.",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "WAV → MP3 변환 — 무손실 WAV를 가벼운 MP3로 | AudioFeather",
+  "description": "WAV(16비트 PCM) 파일을 MP3로 변환해 용량을 크게 줄입니다. 128~320kbps 선택, 파일 크기 비교 표시, 서버 전송 없이 브라우저에서 바로.",
+  "url": "https://doowoki1.github.io/audio-feather/wav-to-mp3.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AudioFeather",
+      "item": "https://doowoki1.github.io/audio-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "WAV → MP3",
+      "item": "https://doowoki1.github.io/audio-feather/wav-to-mp3.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 전송 0% · 파일이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">로그인 없음 · 무료 · 용량 제한 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>오디오 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">오디오 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">오디오 도구</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 자르기</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">동영상 → MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">오디오 합치기</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">오디오 포맷 변환</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">오디오 압축</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">음량 키우기·노멀라이즈</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">속도·피치 조절</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">웹 음성 녹음기</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">벨소리 만들기</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">무음 구간 제거</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">오디오 이펙트</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">오디오 거꾸로 재생</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 태그 편집</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10밴드 이퀄라이저</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="wav-to-mp3.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/wav-to-mp3.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/wav-to-mp3.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap landing" data-conv-in="wav" data-conv-out="mp3">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">AudioFeather</a> › <span>WAV → MP3</span></p>
+    <h1>WAV → MP3 변환</h1>
+    <p class="lead">녹음이나 DAW에서 뽑은 WAV 파일은 음질이 좋지만 용량이 큽니다. MP3로 바꿔 메신저·이메일·휴대폰에 담기 좋게 줄이세요. 변환 전후 용량을 바로 보여 줍니다.</p>
+    <div class="fmt-line"><span class="fmt-badge in">WAV</span><span class="fmt-arrow" aria-hidden="true">→</span><span class="fmt-badge out">MP3</span><span class="fmt-line-note">이 페이지는 WAV 입력 · MP3 출력을 기본값으로 설정해 둡니다.</span></div>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 서버로 전송되지 않고 이 브라우저 안에서만 변환됩니다.</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>변환 설정</h2>
+  <div class="field"><label class="field-label" for="out-format">출력 형식</label><select class="select" id="out-format"><option value="wav">WAV · 16-bit PCM</option><option value="mp3" selected>MP3</option></select></div>
+  <div class="field" id="bitrate-field"><label class="field-label" for="mp3-bitrate">MP3 비트레이트</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>변환하고 다운로드</button></div><p class="note">여러 파일을 올리면 한 번에 변환한 뒤 ZIP 하나로 묶어 드립니다.</p><p class="note">M4A·AAC·FLAC 등은 브라우저가 디코딩할 수 있는 경우에만 변환됩니다. 동영상 파일의 오디오는 <a href="video-to-mp3.html">동영상 → MP3</a> 도구를 쓰세요.</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="WAV 파일을 끌어다 놓으세요">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>WAV 파일을 끌어다 놓으세요</strong>
+    <span class="hint">WAV · 16-bit PCM을 MP3로 · <b>Ctrl+V</b> 붙여넣기</span>
+    <span class="drop-pill" aria-hidden="true">파일 선택</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 이 기기 안에서만 처리됩니다</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/wav,audio/x-wav,.wav" multiple aria-label="WAV 파일을 끌어다 놓으세요">
+  </div>
+</div>
+  <div id="conv-preset" data-in="wav" data-out="mp3" hidden></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="file-panel" hidden>
+  <h2>파일 정보</h2>
+  <div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-sub">-</div></div></div>
+  <dl class="info-grid"><div><dt>형식</dt><dd id="info-type">-</dd></div><div><dt>파일 크기</dt><dd id="info-size">-</dd></div><div><dt>길이</dt><dd id="info-dur">-</dd></div><div><dt>샘플레이트</dt><dd id="info-sr">-</dd></div><div><dt>채널</dt><dd id="info-ch">-</dd></div></dl>
+</section>
+<section class="panel" id="list-panel" hidden>
+  <div class="list-head"><h2>파일 목록</h2><span class="list-total">총 용량 <b id="total-size">-</b> · 파일 <b id="file-count">0</b>개</span></div>
+  <div class="rows" id="batch-rows"></div>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>결과</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">다시 다운로드</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="결과 미리 듣기" hidden></audio>
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">다음 작업으로 바로 보내기<small>파일을 다시 올리지 않고 이어서 편집</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="mp3-cutter.html" data-target="mp3-cutter">MP3 자르기</a><a class="handoff-chip" href="video-to-mp3.html" data-target="video-to-mp3">동영상 → MP3</a><a class="handoff-chip" href="audio-joiner.html" data-target="audio-joiner">오디오 합치기</a><a class="handoff-chip" href="compress-audio.html" data-target="compress-audio">오디오 압축</a><a class="handoff-chip" href="volume-booster.html" data-target="volume-booster">음량 키우기·노멀라이즈</a><a class="handoff-chip" href="speed-changer.html" data-target="speed-changer">속도·피치 조절</a><a class="handoff-chip" href="voice-recorder.html" data-target="voice-recorder">웹 음성 녹음기</a><a class="handoff-chip" href="ringtone-maker.html" data-target="ringtone-maker">벨소리 만들기</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">무음 구간 제거</a><a class="handoff-chip" href="audio-effects.html" data-target="audio-effects">오디오 이펙트</a><a class="handoff-chip" href="reverse-audio.html" data-target="reverse-audio">오디오 거꾸로 재생</a><a class="handoff-chip" href="tag-editor.html" data-target="tag-editor">MP3 태그 편집</a><a class="handoff-chip" href="equalizer.html" data-target="equalizer">10밴드 이퀄라이저</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>이 페이지에서 변환하는 방법</h2>
+<ol><li>WAV 파일을 올리거나 끌어다 놓습니다. 여러 개를 올리면 한 번에 MP3로 바꿔 ZIP으로 묶어 드립니다.</li><li>원본의 길이·샘플레이트·채널을 확인합니다.</li><li>MP3 비트레이트를 고릅니다. 음악은 192~320kbps, 공유용은 128~192kbps가 적당합니다.</li><li><b>변환하고 다운로드</b>를 누르고 원본과 결과의 용량 차이를 확인한 뒤 저장합니다.</li></ol>
+</section>
+<section class="section tips">
+<h2>포맷별 품질 팁</h2>
+<div class="tip-grid"><div class="tip-card"><h3>1분 = 약 10MB</h3><p>44.1kHz·16비트·스테레오 WAV 1분은 약 10MB입니다. 192kbps MP3로 바꾸면 약 1.4MB로 줄어듭니다.</p></div><div class="tip-card"><h3>원본 보관은 따로</h3><p>WAV의 모든 정보를 남기고 싶다면 원본 WAV나 무손실 FLAC으로 보관하고, MP3는 배포·청취용으로만 쓰는 편이 좋습니다.</p></div><div class="tip-card"><h3>용도별 비트레이트</h3><p>보컬·어쿠스틱 녹음은 192kbps 이상, 강의·회의록은 128kbps로도 충분합니다.</p></div></div>
+</section>
+<section class="home-sec" id="related">
+    <div class="sec-head"><h2>다른 포맷 변환</h2><p>자주 찾는 변환 조합을 전용 페이지에서 바로 처리하세요.</p></div>
+    <div class="fmt-grid fmt-grid-related"><a class="fmt-card" href="mp4-to-mp3.html"><span class="fmt-tag"><b>MP4</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>MP4 → MP3</strong><span class="fmt-desc">동영상 MP4에서 오디오만 추출</span></a><a class="fmt-card" href="m4a-to-mp3.html"><span class="fmt-tag"><b>M4A</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>M4A → MP3</strong><span class="fmt-desc">아이폰 녹음·AAC 음원을 MP3로</span></a><a class="fmt-card" href="mp3-to-wav.html"><span class="fmt-tag"><b>MP3</b><i aria-hidden="true">→</i><b class="to">WAV</b></span><strong>MP3 → WAV</strong><span class="fmt-desc">MP3를 편집용 무손실 WAV로</span></a><a class="fmt-card" href="mov-to-mp3.html"><span class="fmt-tag"><b>MOV</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>MOV → MP3</strong><span class="fmt-desc">아이폰·맥 QuickTime 영상에서 소리만</span></a><a class="fmt-card" href="flac-to-mp3.html"><span class="fmt-tag"><b>FLAC</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>FLAC → MP3</strong><span class="fmt-desc">무손실 FLAC을 휴대 재생용 MP3로</span></a></div>
+  </section>
+<section class="home-sec batch-cta">
+  <div class="batch-cta-box">
+    <div><h2>여러 파일을 한꺼번에 바꾸고 싶다면</h2><p>오디오 포맷 변환 도구에서 여러 파일을 한 번에 바꾸고 ZIP 하나로 내려받을 수 있습니다. 압축 도구에서도 일괄 압축과 ZIP 저장을 지원합니다.</p></div>
+    <a class="btn btn-primary" href="audio-converter.html">일괄 변환 도구 열기 →</a>
+  </div>
+</section>
+<section class="section">
+<h2>자주 묻는 질문 — WAV → MP3</h2>
+<div class="faq">
+<details open><summary>WAV를 MP3로 바꾸면 음질이 얼마나 떨어지나요?</summary><p>MP3는 손실 압축이라 192kbps 이상이면 대부분 구분하기 어렵지만, 원본의 모든 데이터가 남지는 않습니다. 원본 WAV는 따로 보관하세요.</p></details>
+<details><summary>WAV가 너무 커서 브라우저가 느려집니다.</summary><p>WAV는 무손실이라 파일이 큽니다. 가까운 길이의 구간만 잘라 변환하거나 PC 메모리가 넉넉한 환경에서 처리하는 것이 좋습니다.</p></details>
+<details><summary>24비트 WAV도 변환되나요?</summary><p>브라우저가 디코딩할 수 있으면 변환되며, 결과 MP3는 16비트 정밀도로 인코딩됩니다.</p></details>
+<details><summary>스테레오 채널이 그대로 유지되나요?</summary><p>예. 모노로 줄이지 않는 한 좌우 채널이 그대로 MP3에 담깁니다. 채널·샘플레이트까지 줄이려면 오디오 압축 페이지를 사용하세요.</p></details>
+<details><summary>변환한 MP3의 파일 이름은 어떻게 정해지나요?</summary><p>원본 WAV와 같은 이름에 확장자만 .mp3로 바뀝니다.</p></details>
+</div>
+</section>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC, PDF 합치기·압축·서명·OCR까지 29종. AudioFeather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div>
+  <a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>오디오 도구</small></a><p>브라우저에서만 실행되는 무료 오디오 도구 14종. 파일은 서버로 전송되지 않습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">오디오 도구</p><nav class="foot-links" aria-label="오디오 도구"><a href="mp3-cutter.html">MP3 자르기</a><a href="video-to-mp3.html">동영상 → MP3</a><a href="audio-joiner.html">오디오 합치기</a><a href="audio-converter.html">오디오 포맷 변환</a><a href="compress-audio.html">오디오 압축</a><a href="volume-booster.html">음량 키우기·노멀라이즈</a><a href="speed-changer.html">속도·피치 조절</a><a href="voice-recorder.html">웹 음성 녹음기</a><a href="ringtone-maker.html">벨소리 만들기</a><a href="remove-silence.html">무음 구간 제거</a><a href="audio-effects.html">오디오 이펙트</a><a href="reverse-audio.html">오디오 거꾸로 재생</a><a href="tag-editor.html">MP3 태그 편집</a><a href="equalizer.html">10밴드 이퀄라이저</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="contact.html#ad">광고·제휴 문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="wav-to-mp3.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/wav-to-mp3.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/wav-to-mp3.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 AudioFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/i18n.js"></script>
+<script src="assets/vendor/lame.min.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/converter.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

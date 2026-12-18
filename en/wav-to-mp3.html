@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-pnJxcobB5gcUsPgMJPNbwVeXUdKODMeD3tI5zCqKui0=&#x27; &#x27;sha256-FO0r1nAoHKRYsaNpRD+8S95XJe88gJQlB7GVMCvRXnU=&#x27; &#x27;sha256-OE6fPx6ZLSdBQd82UWb1O4JeXNec8HUCJeik3PJcNB0=&#x27; &#x27;sha256-d3jc139IK2NSmZP48ZmGAFIPHFZq9iGPDQAiUA45FRE=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>WAV to MP3 — Convert WAV Audio to MP3 Online | AudioFeather</title>
+<meta name="description" content="Turn large WAV (16-bit PCM) recordings into smaller MP3 files at 128–320 kbps. See the size drop before saving — all in your browser, no upload.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/en/wav-to-mp3.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/wav-to-mp3.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/wav-to-mp3.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/wav-to-mp3.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/wav-to-mp3.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AudioFeather">
+<meta property="og:title" content="WAV to MP3 — Convert WAV Audio to MP3 Online | AudioFeather">
+<meta property="og:description" content="Turn large WAV (16-bit PCM) recordings into smaller MP3 files at 128–320 kbps. See the size drop before saving — all in your browser, no upload.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/en/wav-to-mp3.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioFeather — Audio Tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WAV to MP3 — Convert WAV Audio to MP3 Online | AudioFeather">
+<meta name="twitter:description" content="Turn large WAV (16-bit PCM) recordings into smaller MP3 files at 128–320 kbps. See the size drop before saving — all in your browser, no upload.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much quality do I lose converting WAV to MP3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3 is lossy; above 192 kbps most people cannot hear a difference, but the original data is not fully kept. Keep your WAV master."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My WAV is so large the browser slows down.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV is uncompressed. Process a shorter clip or use a computer with more memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does 24-bit WAV work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes when your browser can decode it; the MP3 output is encoded at 16-bit precision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are stereo channels preserved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, unless you mix down to mono. To change channels or sample rate as well, use the Compress Audio page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What will the MP3 file be called?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It keeps the WAV file's name with a .mp3 extension."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AudioFeather WAV to MP3",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/en/wav-to-mp3.html",
+  "description": "Turn large WAV (16-bit PCM) recordings into smaller MP3 files at 128–320 kbps. See the size drop before saving — all in your browser, no upload.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "WAV to MP3 — Convert WAV Audio to MP3 Online | AudioFeather",
+  "description": "Turn large WAV (16-bit PCM) recordings into smaller MP3 files at 128–320 kbps. See the size drop before saving — all in your browser, no upload.",
+  "url": "https://doowoki1.github.io/audio-feather/en/wav-to-mp3.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/en/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AudioFeather",
+      "item": "https://doowoki1.github.io/audio-feather/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "WAV to MP3",
+      "item": "https://doowoki1.github.io/audio-feather/en/wav-to-mp3.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><div class="wrap"><span><b>0% uploaded · files never leave your device</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">No sign-up · Free · No size limits</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/en/" rel="noopener">Sister site ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>Audio Tools</small></a>
+    <nav class="nav-links" aria-label="Tool menu">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">Audio tools <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">Audio tools</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 Cutter</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">Video to MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">Audio Joiner</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">Audio Converter</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">Compress Audio</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">Volume Booster</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">Speed Changer</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">Voice Recorder</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">Ringtone Maker</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">Remove Silence</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">Audio Effects</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">Reverse Audio</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 Tag Editor</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10-Band Equalizer</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a class="lang-link" href="../wav-to-mp3.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link is-on" href="wav-to-mp3.html" hreflang="en" lang="en" aria-current="true"><span class="lg-full">EN</span></a><a class="lang-link" href="../ja/wav-to-mp3.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap landing" data-conv-in="wav" data-conv-out="mp3">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">AudioFeather</a> › <span>WAV to MP3</span></p>
+    <h1>WAV to MP3 Converter</h1>
+    <p class="lead">Recordings and DAW exports in WAV sound great but take up a lot of space. Convert them to MP3 so they fit in chat, email and phones — and see the before and after size right away.</p>
+    <div class="fmt-line"><span class="fmt-badge in">WAV</span><span class="fmt-arrow" aria-hidden="true">→</span><span class="fmt-badge out">MP3</span><span class="fmt-line-note">This page presets WAV input and MP3 output.</span></div>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Files are never uploaded — conversion runs inside this browser.</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>Conversion settings</h2>
+  <div class="field"><label class="field-label" for="out-format">Output format</label><select class="select" id="out-format"><option value="wav">WAV · 16-bit PCM</option><option value="mp3" selected>MP3</option></select></div>
+  <div class="field" id="bitrate-field"><label class="field-label" for="mp3-bitrate">MP3 bitrate</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>Convert and download</button></div><p class="note">Add several files to convert them in one go and get a single ZIP.</p><p class="note">M4A, AAC, FLAC and similar formats convert only when your browser can decode them. For audio inside a video file, use <a href="video-to-mp3.html">Video to MP3</a>.</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="Drop a WAV file">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>Drop a WAV file</strong>
+    <span class="hint">WAV · 16-bit PCM into MP3 · <b>Ctrl+V</b> paste</span>
+    <span class="drop-pill" aria-hidden="true">Choose file</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Files are processed on this device only</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/wav,audio/x-wav,.wav" multiple aria-label="Drop a WAV file">
+  </div>
+</div>
+  <div id="conv-preset" data-in="wav" data-out="mp3" hidden></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="file-panel" hidden>
+  <h2>File info</h2>
+  <div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-sub">-</div></div></div>
+  <dl class="info-grid"><div><dt>Type</dt><dd id="info-type">-</dd></div><div><dt>File size</dt><dd id="info-size">-</dd></div><div><dt>Duration</dt><dd id="info-dur">-</dd></div><div><dt>Sample rate</dt><dd id="info-sr">-</dd></div><div><dt>Channels</dt><dd id="info-ch">-</dd></div></dl>
+</section>
+<section class="panel" id="list-panel" hidden>
+  <div class="list-head"><h2>Files</h2><span class="list-total">Total size <b id="total-size">-</b> · <b id="file-count">0</b> files</span></div>
+  <div class="rows" id="batch-rows"></div>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>Result</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">Download again</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="Result preview" hidden></audio>
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">Send straight to the next tool<small>Keep editing without uploading again</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="mp3-cutter.html" data-target="mp3-cutter">MP3 Cutter</a><a class="handoff-chip" href="video-to-mp3.html" data-target="video-to-mp3">Video to MP3</a><a class="handoff-chip" href="audio-joiner.html" data-target="audio-joiner">Audio Joiner</a><a class="handoff-chip" href="compress-audio.html" data-target="compress-audio">Compress Audio</a><a class="handoff-chip" href="volume-booster.html" data-target="volume-booster">Volume Booster</a><a class="handoff-chip" href="speed-changer.html" data-target="speed-changer">Speed Changer</a><a class="handoff-chip" href="voice-recorder.html" data-target="voice-recorder">Voice Recorder</a><a class="handoff-chip" href="ringtone-maker.html" data-target="ringtone-maker">Ringtone Maker</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">Remove Silence</a><a class="handoff-chip" href="audio-effects.html" data-target="audio-effects">Audio Effects</a><a class="handoff-chip" href="reverse-audio.html" data-target="reverse-audio">Reverse Audio</a><a class="handoff-chip" href="tag-editor.html" data-target="tag-editor">MP3 Tag Editor</a><a class="handoff-chip" href="equalizer.html" data-target="equalizer">10-Band Equalizer</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>How to convert on this page</h2>
+<ol><li>Add or drag in a WAV file. Add several to convert them together and get a ZIP.</li><li>Check the original duration, sample rate and channels.</li><li>Choose an MP3 bitrate — 192–320 kbps for music, 128–192 kbps for sharing.</li><li>Press <b>Convert and download</b>, compare the original and result sizes, and save.</li></ol>
+</section>
+<section class="section tips">
+<h2>Quality tips for this format</h2>
+<div class="tip-grid"><div class="tip-card"><h3>About 10 MB per minute</h3><p>One minute of 44.1 kHz, 16-bit stereo WAV is about 10 MB; at 192 kbps MP3 it drops to roughly 1.4 MB.</p></div><div class="tip-card"><h3>Archive the master separately</h3><p>Keep the master WAV or a lossless FLAC for archiving and use MP3 only for sharing and listening.</p></div><div class="tip-card"><h3>Bitrate by purpose</h3><p>Vocal and acoustic recordings are fine at 192 kbps or higher; lectures and meeting notes work at 128 kbps.</p></div></div>
+</section>
+<section class="home-sec" id="related">
+    <div class="sec-head"><h2>Other format conversions</h2><p>Open a dedicated page for each popular conversion.</p></div>
+    <div class="fmt-grid fmt-grid-related"><a class="fmt-card" href="mp4-to-mp3.html"><span class="fmt-tag"><b>MP4</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>MP4 to MP3</strong><span class="fmt-desc">Extract audio from MP4 video</span></a><a class="fmt-card" href="m4a-to-mp3.html"><span class="fmt-tag"><b>M4A</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>M4A to MP3</strong><span class="fmt-desc">iPhone recordings and AAC to MP3</span></a><a class="fmt-card" href="mp3-to-wav.html"><span class="fmt-tag"><b>MP3</b><i aria-hidden="true">→</i><b class="to">WAV</b></span><strong>MP3 to WAV</strong><span class="fmt-desc">MP3 into lossless WAV for editing</span></a><a class="fmt-card" href="mov-to-mp3.html"><span class="fmt-tag"><b>MOV</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>MOV to MP3</strong><span class="fmt-desc">Sound only from iPhone/Mac MOV</span></a><a class="fmt-card" href="flac-to-mp3.html"><span class="fmt-tag"><b>FLAC</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>FLAC to MP3</strong><span class="fmt-desc">Lossless FLAC into portable MP3</span></a></div>
+  </section>
+<section class="home-sec batch-cta">
+  <div class="batch-cta-box">
+    <div><h2>Have several files to convert?</h2><p>The Audio Converter lets you convert many files in one go and download them as a single ZIP. The Compress Audio tool also supports batch ZIP downloads.</p></div>
+    <a class="btn btn-primary" href="audio-converter.html">Open the batch converter →</a>
+  </div>
+</section>
+<section class="section">
+<h2>Frequently asked questions — WAV to MP3</h2>
+<div class="faq">
+<details open><summary>How much quality do I lose converting WAV to MP3?</summary><p>MP3 is lossy; above 192 kbps most people cannot hear a difference, but the original data is not fully kept. Keep your WAV master.</p></details>
+<details><summary>My WAV is so large the browser slows down.</summary><p>WAV is uncompressed. Process a shorter clip or use a computer with more memory.</p></details>
+<details><summary>Does 24-bit WAV work?</summary><p>Yes when your browser can decode it; the MP3 output is encoded at 16-bit precision.</p></details>
+<details><summary>Are stereo channels preserved?</summary><p>Yes, unless you mix down to mono. To change channels or sample rate as well, use the Compress Audio page.</p></details>
+<details><summary>What will the MP3 file be called?</summary><p>It keeps the WAV file's name with a .mp3 extension.</p></details>
+</div>
+</section>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">Sister site</span><h2>ImgFeather — 29 free image & PDF tools</h2><p>Image compression, conversion and HEIC plus PDF merge, compress, sign and OCR — 29 tools in all. Like AudioFeather, every file is processed in your browser and never uploaded.</p></div>
+  <a class="btn" href="https://imgfeather.com/en/" target="_blank" rel="noopener noreferrer">Visit imgfeather.com ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>Audio Tools</small></a><p>Fourteen free audio tools that run entirely in your browser. Your files are never uploaded.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">Audio tools</p><nav class="foot-links" aria-label="Audio tools"><a href="mp3-cutter.html">MP3 Cutter</a><a href="video-to-mp3.html">Video to MP3</a><a href="audio-joiner.html">Audio Joiner</a><a href="audio-converter.html">Audio Converter</a><a href="compress-audio.html">Compress Audio</a><a href="volume-booster.html">Volume Booster</a><a href="speed-changer.html">Speed Changer</a><a href="voice-recorder.html">Voice Recorder</a><a href="ringtone-maker.html">Ringtone Maker</a><a href="remove-silence.html">Remove Silence</a><a href="audio-effects.html">Audio Effects</a><a href="reverse-audio.html">Reverse Audio</a><a href="tag-editor.html">MP3 Tag Editor</a><a href="equalizer.html">10-Band Equalizer</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="terms.html">Terms of Use</a><span aria-hidden="true">·</span><a href="contact.html">Contact</a><span aria-hidden="true">·</span><a href="contact.html#ad">Advertising & partnerships</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/en/" rel="noopener">Sister site · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="Language"><a href="../wav-to-mp3.html" hreflang="ko" lang="ko">Korean</a><span aria-hidden="true">·</span><a href="wav-to-mp3.html" hreflang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a href="../ja/wav-to-mp3.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 AudioFeather · Everything runs in your browser.</p>
+ </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/vendor/lame.min.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/converter.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

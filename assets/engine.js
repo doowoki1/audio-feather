@@ -1061,4 +1061,105 @@
       return false;
     });
   };
+
+  /* ── ZIP 작성기 (STORE + CRC32, 순수 JS · 외부 라이브러리 없음) ── */
+  var _crcTable = null;
+  function crc32(u8) {
+    if (!_crcTable) {
+      _crcTable = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        _crcTable[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) crc = _crcTable[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function utf8Bytes(str) {
+    if (window.TextEncoder) return new TextEncoder().encode(str);
+    var s = unescape(encodeURIComponent(str)), out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  AF.uniqueName = function (name, used) {
+    used = used || {};
+    var m = String(name).match(/\.[^.]+$/);
+    var ext = m ? m[0] : '';
+    var base = ext ? name.slice(0, -ext.length) : name;
+    var cand = name, n = 2;
+    while (used[cand]) { cand = base + '-' + n + ext; n++; }
+    used[cand] = true;
+    return cand;
+  };
+  AF.zipBlob = function (entries) {
+    // entries: [{name, blob}] → Promise<Blob> (STORE 방식 ZIP, UTF-8 파일 이름)
+    function readOne(e) {
+      if (e.blob && typeof e.blob.arrayBuffer === 'function') return e.blob.arrayBuffer();
+      if (e.bytes) return Promise.resolve(e.bytes.buffer ? e.bytes.buffer.slice(e.bytes.byteOffset, e.bytes.byteOffset + e.bytes.byteLength) : e.bytes);
+      return AF.readArrayBuffer(e.blob);
+    }
+    return Promise.all(entries.map(readOne)).then(function (bufs) {
+      var now = new Date();
+      var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+      var dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+      var chunks = [], central = [], offset = 0;
+      entries.forEach(function (e, idx) {
+        var nameBytes = utf8Bytes(e.name);
+        var data = new Uint8Array(bufs[idx]);
+        var crc = crc32(data);
+        var lh = new Uint8Array(30 + nameBytes.length);
+        var dv = new DataView(lh.buffer);
+        dv.setUint32(0, 0x04034b50, true);
+        dv.setUint16(4, 20, true);
+        dv.setUint16(6, 0x0800, true); // UTF-8 파일 이름 플래그
+        dv.setUint16(8, 0, true); // STORE
+        dv.setUint16(10, dosTime, true);
+        dv.setUint16(12, dosDate, true);
+        dv.setUint32(14, crc, true);
+        dv.setUint32(18, data.length, true);
+        dv.setUint32(22, data.length, true);
+        dv.setUint16(26, nameBytes.length, true);
+        dv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+        chunks.push(lh, data);
+        var ch = new Uint8Array(46 + nameBytes.length);
+        var cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        central.push(ch);
+        offset += lh.length + data.length;
+      });
+      var centralSize = 0;
+      central.forEach(function (c) { centralSize += c.length; });
+      var eocd = new Uint8Array(22);
+      var ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+      return new Blob(chunks.concat(central, [eocd]), { type: 'application/zip' });
+    });
+  };
 })();

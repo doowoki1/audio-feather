@@ -22,8 +22,11 @@
     this.zoom = 1;
     this.viewStart = 0;
     this.drag = null;
+    this.history = [];
+    this._dragFrom = null;
     this.onChange = opts.onChange || function () {};
     this.onViewChange = opts.onViewChange || function () {};
+    this.onHistory = opts.onHistory || function () {};
     this._bind();
     var self = this;
     if (window.ResizeObserver) {
@@ -49,6 +52,9 @@
     this.viewStart = 0;
     this.start = 0;
     this.end = this.duration;
+    this.history = [];
+    this._dragFrom = null;
+    this._historyEmit();
     this._layout();
     this.draw();
     this._emit();
@@ -63,6 +69,31 @@
     this.zoom = 1;
     this.viewStart = 0;
     this.start = this.end = 0;
+    this.history = [];
+    this._historyEmit();
+  };
+
+  /* ── 선택 구간 되돌리기(Undo) 기록 ─────────────────── */
+  Trim.prototype._pushState = function (st) {
+    if (!st) return;
+    var last = this.history[this.history.length - 1];
+    if (last && Math.abs(last.start - st.start) < 1e-4 && Math.abs(last.end - st.end) < 1e-4) return;
+    this.history.push({ start: st.start, end: st.end });
+    if (this.history.length > 60) this.history.shift();
+    this._historyEmit();
+  };
+  Trim.prototype._historyEmit = function () { this.onHistory(this.history.length > 0); };
+  /* 현재 선택을 되돌릴 지점으로 기록 (직접 호출용, 대부분 setSelection 이 자동 기록) */
+  Trim.prototype.remember = function () { if (this.duration) this._pushState(this.get()); };
+  Trim.prototype.canUndo = function () { return this.history.length > 0; };
+  Trim.prototype.undo = function () {
+    if (!this.history.length) return false;
+    var prev = this.history.pop();
+    this._noRecord = true;
+    this.setSelection(prev.start, prev.end);
+    this._noRecord = false;
+    this._historyEmit();
+    return true;
   };
 
   Trim.prototype.get = function () { return { start: this.start, end: this.end }; };
@@ -118,6 +149,9 @@
       if (s + this.minSec <= this.duration) e = s + this.minSec;
       else { e = this.duration; s = Math.max(0, e - this.minSec); }
     }
+    // 선택이 실제로 바뀌면(드래그·되돌리기 중이 아닐 때) 이전 상태를 되돌리기 기록에 남김
+    var changed = Math.abs(s - this.start) > 1e-4 || Math.abs(e - this.end) > 1e-4;
+    if (changed && !this._inDrag && !this._noRecord) this._pushState({ start: this.start, end: this.end });
     this.start = s;
     this.end = e;
     this.revealSelection();
@@ -214,6 +248,8 @@
       if (t.closest && t.closest('.sel-handle-l')) mode = 'start';
       else if (t.closest && t.closest('.sel-handle-r')) mode = 'end';
       var pos = self._secFromEvent(e.clientX);
+      self._dragFrom = self.get();
+      self._inDrag = true;
       self.drag = { mode: mode, id: e.pointerId, anchor: pos };
       if (mode === 'new') {
         self.setSelection(pos, pos + self.minSec);
@@ -240,6 +276,12 @@
       if (!self.drag || (e && e.pointerId !== self.drag.id)) return;
       self.drag = null;
       self.selEl.classList.remove('is-moving');
+      self._inDrag = false;
+      if (self._dragFrom) {
+        var from = self._dragFrom;
+        self._dragFrom = null;
+        if (Math.abs(from.start - self.start) > 1e-4 || Math.abs(from.end - self.end) > 1e-4) self._pushState(from);
+      }
     }
     wrap.addEventListener('pointerup', endDrag);
     wrap.addEventListener('pointercancel', endDrag);

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-bL/hFELxmuXerIxnPlIJqLGxqhKYSufknd/lS7wcM80=&#x27; &#x27;sha256-9KM64hILUPSPudiEbZUT2IN9K7AsZi0Bm2rV8+mErx8=&#x27; &#x27;sha256-80FB95Uks3ANB/Sp0R+FANIyQbP+s1ojG2dHuBhAKUQ=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>오디오 합치기 — MP3·WAV 여러 파일 이어 붙이기 | AudioFeather</title>
+<meta name="description" content="여러 MP3·WAV 파일을 원하는 순서로 이어 붙입니다. 무음 간격, WAV·MP3 저장. 서버 전송 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/audio-joiner.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-joiner.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-joiner.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-joiner.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-joiner.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AudioFeather">
+<meta property="og:title" content="오디오 합치기 — MP3·WAV 여러 파일 이어 붙이기 | AudioFeather">
+<meta property="og:description" content="여러 MP3·WAV 파일을 원하는 순서로 이어 붙입니다. 무음 간격, WAV·MP3 저장. 서버 전송 없이 브라우저에서 바로.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/audio-joiner.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioFeather — 오디오 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오디오 합치기 — MP3·WAV 여러 파일 이어 붙이기 | AudioFeather">
+<meta name="twitter:description" content="여러 MP3·WAV 파일을 원하는 순서로 이어 붙입니다. 무음 간격, WAV·MP3 저장. 서버 전송 없이 브라우저에서 바로.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "어떤 파일을 이어 붙일 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3·WAV·OGG·M4A 등 브라우저가 읽는 오디오라면 됩니다. 샘플레이트나 채널 수가 달라도 가장 높은 값에 맞춰 자동으로 통일합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "순서는 어떻게 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "목록의 ↑·↓ 버튼으로 한 칸씩 옮기거나 ✕로 뺍니다. 맨 위 파일이 결과의 가장 앞에 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파일 사이에 정적을 넣을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'트랙 사이 간격'에 초 단위(0.5, 1 등)로 넣으면 각 파일 사이에 무음이 들어갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "합친 결과를 MP3로 저장해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. WAV와 MP3(64~320kbps) 중 고를 수 있습니다. 원본이 여러 형식이면 결과는 가장 높은 샘플레이트·채널로 통일됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "최대 몇 개까지 합칠 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개수 제한은 없지만, 전체 길이가 기기 메모리에 들어가야 합니다. 아주 많은 파일은 몇 개씩 나눠 합치는 편이 안전합니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AudioFeather 오디오 합치기",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/audio-joiner.html",
+  "description": "여러 MP3·WAV 파일을 원하는 순서로 이어 붙입니다. 무음 간격, WAV·MP3 저장. 서버 전송 없이 브라우저에서 바로.",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AudioFeather",
+      "item": "https://doowoki1.github.io/audio-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "오디오 합치기",
+      "item": "https://doowoki1.github.io/audio-feather/audio-joiner.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 전송 0% · 파일이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">로그인 없음 · 무료 · 용량 제한 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>오디오 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">오디오 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">오디오 도구</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 자르기</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">동영상 → MP3</span></a><a href="audio-joiner.html" aria-current="page"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">오디오 합치기</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">오디오 포맷 변환</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">오디오 압축</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">음량 키우기·노멀라이즈</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">속도·피치 조절</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">웹 음성 녹음기</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="audio-joiner.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/audio-joiner.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/audio-joiner.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">AudioFeather</a> › <span>오디오 합치기</span></p>
+    <h1>오디오 합치기</h1>
+    <p class="lead">여러 오디오 파일을 올리고 순서를 정한 뒤 하나로 이어 붙입니다. 트랙 사이에 무음을 넣을 수도 있고, 결과는 WAV나 MP3로 저장합니다.</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>합치기 설정</h2>
+  <div class="field"><label class="field-label" for="out-format">출력 형식</label><select class="select" id="out-format"><option value="wav" selected>WAV · 16-bit PCM</option><option value="mp3">MP3</option></select></div>
+  <div class="field" id="bitrate-field" hidden><label class="field-label" for="mp3-bitrate">MP3 비트레이트</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><label class="field-label" for="gap">트랙 사이 간격 (초)</label><input class="input" id="gap" type="number" min="0" max="60" step="0.1" value="0" inputmode="decimal"></div>
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>합치고 다운로드</button></div><p class="note">MP3 비트레이트는 MP3를 고를 때만 적용됩니다.</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="이어 붙일 오디오 파일들을 끌어다 놓으세요">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>이어 붙일 오디오 파일들을 끌어다 놓으세요</strong>
+    <span class="hint">여러 개 선택 가능 · MP3 · WAV · OGG · M4A</span>
+    <span class="drop-pill" aria-hidden="true">파일 선택</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 이 기기 안에서만 처리됩니다</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" multiple aria-label="이어 붙일 오디오 파일들을 끌어다 놓으세요">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="list-panel" hidden>
+  <div class="list-head"><h2>파일 순서</h2><span class="list-total">총 길이 <b id="total-dur">-</b> · 파일 수 <b id="file-count">0</b></span></div>
+  <div class="rows" id="list-rows"></div>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>결과</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">다시 다운로드</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="결과 미리 듣기" hidden></audio>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>사용법</h2>
+<ol><li>이어 붙일 오디오 파일을 <b>여러 개</b> 끌어다 놓거나 <b>파일 선택</b>으로 한꺼번에 올립니다.</li><li><b>파일 순서</b> 목록의 ↑·↓ 버튼으로 순서를 바꾸고, ✕로 뺍니다.</li><li>필요하면 <b>트랙 사이 간격</b>에 무음 길이를 넣고, 출력 형식(WAV·MP3)을 고릅니다.</li><li><b>합치고 다운로드</b>를 누르면 순서대로 이어 붙인 파일 하나로 저장됩니다.</li></ol>
+</section>
+<section class="section">
+<h2>자주 묻는 질문 — 오디오 합치기</h2>
+<div class="faq">
+<details open><summary>어떤 파일을 이어 붙일 수 있나요?</summary><p>MP3·WAV·OGG·M4A 등 브라우저가 읽는 오디오라면 됩니다. 샘플레이트나 채널 수가 달라도 가장 높은 값에 맞춰 자동으로 통일합니다.</p></details>
+<details><summary>순서는 어떻게 바꾸나요?</summary><p>목록의 ↑·↓ 버튼으로 한 칸씩 옮기거나 ✕로 뺍니다. 맨 위 파일이 결과의 가장 앞에 붙습니다.</p></details>
+<details><summary>파일 사이에 정적을 넣을 수 있나요?</summary><p>'트랙 사이 간격'에 초 단위(0.5, 1 등)로 넣으면 각 파일 사이에 무음이 들어갑니다.</p></details>
+<details><summary>합친 결과를 MP3로 저장해도 되나요?</summary><p>네. WAV와 MP3(64~320kbps) 중 고를 수 있습니다. 원본이 여러 형식이면 결과는 가장 높은 샘플레이트·채널로 통일됩니다.</p></details>
+<details><summary>최대 몇 개까지 합칠 수 있나요?</summary><p>개수 제한은 없지만, 전체 길이가 기기 메모리에 들어가야 합니다. 아주 많은 파일은 몇 개씩 나눠 합치는 편이 안전합니다.</p></details>
+</div>
+</section>
+<aside class="ad-slot" aria-label="광고·제휴 문의">
+  <span class="ad-tag">스폰서 · 광고</span>
+  <div class="ad-body"><h3>광고·제휴 문의</h3><p>이 자리는 광고·스폰서를 받고 있습니다. 배너 노출, 제품 소개, 제휴 문의는 k.doowon@gmail.com으로 보내 주세요.</p></div>
+  <a class="btn btn-ghost btn-sm" href="contact.html">문의 페이지 보기</a>
+</aside>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC, PDF 합치기·압축·서명·OCR까지 29종. AudioFeather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div>
+  <a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>오디오 도구</small></a><p>브라우저에서만 실행되는 무료 오디오 도구 8종. 파일은 서버로 전송되지 않습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">오디오 도구</p><nav class="foot-links" aria-label="오디오 도구"><a href="mp3-cutter.html">MP3 자르기</a><a href="video-to-mp3.html">동영상 → MP3</a><a href="audio-joiner.html">오디오 합치기</a><a href="audio-converter.html">오디오 포맷 변환</a><a href="compress-audio.html">오디오 압축</a><a href="volume-booster.html">음량 키우기·노멀라이즈</a><a href="speed-changer.html">속도·피치 조절</a><a href="voice-recorder.html">웹 음성 녹음기</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="audio-joiner.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/audio-joiner.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/audio-joiner.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 AudioFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/i18n.js"></script>
+<script src="assets/vendor/lame.min.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/joiner.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

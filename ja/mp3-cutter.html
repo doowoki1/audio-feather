@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-DCiKcaALOmI+4iHHzbIu2sPqiuie1Nnoiz7WKTv7wiI=&#x27; &#x27;sha256-ws2E8wb0JfVJp1BHTZqbhjIU4tLDIQg8tjoMoCHm/Ng=&#x27; &#x27;sha256-hBe0+vxLyAJw44V1HVwP9SgHwxkV7+PHsQmkZLJcJ70=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MP3 カット — 波形で音声を切り取る | AudioFeather</title>
+<meta name="description" content="波形をドラッグして MP3・WAV の好きな部分だけをカット。フェードイン・アウト、WAV・MP3 保存。ブラウザですぐ。">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/ja/mp3-cutter.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/mp3-cutter.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/mp3-cutter.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/mp3-cutter.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/mp3-cutter.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AudioFeather">
+<meta property="og:title" content="MP3 カット — 波形で音声を切り取る | AudioFeather">
+<meta property="og:description" content="波形をドラッグして MP3・WAV の好きな部分だけをカット。フェードイン・アウト、WAV・MP3 保存。ブラウザですぐ。">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/ja/mp3-cutter.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioFeather — 音声ツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MP3 カット — 波形で音声を切り取る | AudioFeather">
+<meta name="twitter:description" content="波形をドラッグして MP3・WAV の好きな部分だけをカット。フェードイン・アウト、WAV・MP3 保存。ブラウザですぐ。">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "カット結果はどのくらい正確ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "開始・終了は0.01秒単位で指定でき、サンプル単位で切り取ります。選択範囲だけを書き出すので、必要な部分だけが正確に残ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "フェードイン・アウトはどう適用されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "秒数を入れると、選択範囲の内側で音量が徐々に上がる・下がります。通常0.1〜2秒でクリック音や急な終わりを防げます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WAV と MP3 のどちらで保存すればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "音質劣化のない WAV（16ビット PCM）と、持ち運び・共有に軽い MP3（128〜320kbps）から選べます。元の音質が良く短い場合は WAV がおすすめです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "元のファイルは変更されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。元のファイルは読み取るだけで、新しいファイルとして保存します。ファイルはサーバーに送信されず、ブラウザを閉じると消えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "長いファイルもカットできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ファイル全体をブラウザのメモリに読み込むため、端末のメモリに応じて数十分以内が適しています。非常に長いファイルは分けて作業してください。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AudioFeather MP3 カット",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/ja/mp3-cutter.html",
+  "description": "波形をドラッグして MP3・WAV の好きな部分だけをカット。フェードイン・アウト、WAV・MP3 保存。ブラウザですぐ。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AudioFeather",
+      "item": "https://doowoki1.github.io/audio-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MP3 カット",
+      "item": "https://doowoki1.github.io/audio-feather/ja/mp3-cutter.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>サーバー送信 0%・ファイルは端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">ログイン不要・無料・容量制限なし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>音声ツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">音声ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">音声ツール</p><div class="dd-grid"><a href="mp3-cutter.html" aria-current="page"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 カット</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">動画 → MP3 抽出</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">音声 結合</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">音声フォーマット変換</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">音声圧縮</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">音量アップ・ノーマライズ</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">速度・ピッチ調整</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">Web 音声レコーダー</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../mp3-cutter.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/mp3-cutter.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="mp3-cutter.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">AudioFeather</a> › <span>MP3 カット</span></p>
+    <h1>MP3 カット</h1>
+    <p class="lead">音声ファイルを追加すると波形が表示されます。両端のハンドルをドラッグするか開始・終了時刻を入力して残す範囲を決め、フェードイン・アウトを付けて WAV または MP3 で保存します。</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはサーバーに送信されず、このブラウザ内だけで処理されます。</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>カット設定</h2>
+  <div class="field"><div class="two-col"><div><label class="field-label" for="start-time">開始（秒）</label><input class="input" id="start-time" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div><div><label class="field-label" for="end-time">終了（秒）</label><input class="input" id="end-time" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div></div></div>
+  <div class="field"><div class="two-col"><div><label class="field-label" for="fade-in">フェードイン（秒）</label><input class="input" id="fade-in" type="number" min="0" step="0.1" value="0" inputmode="decimal"></div><div><label class="field-label" for="fade-out">フェードアウト（秒）</label><input class="input" id="fade-out" type="number" min="0" step="0.1" value="0" inputmode="decimal"></div></div></div>
+  <div class="field"><label class="field-label" for="out-format">出力形式</label><select class="select" id="out-format"><option value="wav" selected>WAV · 16-bit PCM</option><option value="mp3">MP3</option></select></div>
+  <div class="field" id="bitrate-field" hidden><label class="field-label" for="mp3-bitrate">MP3 ビットレート</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><div class="summary"><div>選択範囲 <b id="sel-summary">-</b></div><div style="font-size:12.5px;opacity:.85">元ファイル <b id="orig-dur">-</b></div></div></div>
+  <div class="field"><button class="btn btn-ghost btn-block" id="preview-btn" type="button" disabled>試聴</button><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>カットしてダウンロード</button></div><p class="note">MP3 ビットレートは MP3 を選んだときだけ適用されます。</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="カットする音声ファイルをドロップ">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>カットする音声ファイルをドロップ</strong>
+    <span class="hint">MP3・WAV・OGG・M4A・<b>Ctrl+V</b> で貼り付け</span>
+    <span class="drop-pill" aria-hidden="true">ファイルを選択</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはこの端末内だけで処理されます</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus,.wma" aria-label="カットする音声ファイルをドロップ">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="editor-panel" hidden>
+  <div class="editor-head"><div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-meta">-</div></div></div></div>
+  <div class="wave-wrap" id="wave-wrap">
+    <canvas class="wave-canvas" aria-hidden="true"></canvas>
+    <div class="wave-sel" tabindex="0" role="group" aria-label="選択範囲">
+      <span class="sel-handle sel-handle-l" tabindex="0" role="slider" aria-label="開始（秒）" aria-valuemin="0"></span>
+      <span class="sel-handle sel-handle-r" tabindex="0" role="slider" aria-label="終了（秒）" aria-valuemin="0"></span>
+    </div>
+    <div class="wave-cursor" hidden></div>
+  </div>
+  <p class="wave-hint">波形をドラッグして範囲を選び、両端のハンドルで開始・終了を調整します。選択範囲をクリックして矢印キーでも動かせます。</p>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>結果</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">もう一度ダウンロード</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="結果の試聴" hidden></audio>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>使い方</h2>
+<ol><li>カットする音声ファイルをドロップするか、<b>ファイルを選択</b>から追加します。</li><li>波形上で残す範囲をドラッグするか、左の<b>開始・終了</b>に秒単位で入力します。</li><li>音が急に始まる・終わるときは<b>フェードイン・アウト</b>に0.1〜2秒を入れるとクリック音を防げます。</li><li><b>試聴</b>で確認し、<b>カットしてダウンロード</b>を押すと WAV または MP3 で保存されます。</li></ol>
+</section>
+<section class="section">
+<h2>よくある質問 — MP3 カット</h2>
+<div class="faq">
+<details open><summary>カット結果はどのくらい正確ですか？</summary><p>開始・終了は0.01秒単位で指定でき、サンプル単位で切り取ります。選択範囲だけを書き出すので、必要な部分だけが正確に残ります。</p></details>
+<details><summary>フェードイン・アウトはどう適用されますか？</summary><p>秒数を入れると、選択範囲の内側で音量が徐々に上がる・下がります。通常0.1〜2秒でクリック音や急な終わりを防げます。</p></details>
+<details><summary>WAV と MP3 のどちらで保存すればいいですか？</summary><p>音質劣化のない WAV（16ビット PCM）と、持ち運び・共有に軽い MP3（128〜320kbps）から選べます。元の音質が良く短い場合は WAV がおすすめです。</p></details>
+<details><summary>元のファイルは変更されますか？</summary><p>いいえ。元のファイルは読み取るだけで、新しいファイルとして保存します。ファイルはサーバーに送信されず、ブラウザを閉じると消えます。</p></details>
+<details><summary>長いファイルもカットできますか？</summary><p>ファイル全体をブラウザのメモリに読み込むため、端末のメモリに応じて数十分以内が適しています。非常に長いファイルは分けて作業してください。</p></details>
+</div>
+</section>
+<aside class="ad-slot" aria-label="広告・提携のお問い合わせ">
+  <span class="ad-tag">スポンサー・広告</span>
+  <div class="ad-body"><h3>広告・提携のお問い合わせ</h3><p>このスペースはスポンサーを募集しています。バナー掲載・製品紹介・提携のご相談は k.doowon@gmail.com まで。</p></div>
+  <a class="btn btn-ghost btn-sm" href="contact.html">お問い合わせページへ</a>
+</aside>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。AudioFeather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div>
+  <a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>音声ツール</small></a><p>ブラウザだけで動く無料音声ツール8種。ファイルはサーバーに送信されません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">音声ツール</p><nav class="foot-links" aria-label="音声ツール"><a href="mp3-cutter.html">MP3 カット</a><a href="video-to-mp3.html">動画 → MP3 抽出</a><a href="audio-joiner.html">音声 結合</a><a href="audio-converter.html">音声フォーマット変換</a><a href="compress-audio.html">音声圧縮</a><a href="volume-booster.html">音量アップ・ノーマライズ</a><a href="speed-changer.html">速度・ピッチ調整</a><a href="voice-recorder.html">Web 音声レコーダー</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../mp3-cutter.html" hreflang="ko" lang="ko">한국어</a><span aria-hidden="true">·</span><a href="../en/mp3-cutter.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="mp3-cutter.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 AudioFeather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/vendor/lame.min.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/trim.js"></script>
+<script src="../assets/cutter.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

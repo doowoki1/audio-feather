@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-Vb/tNUBVn5i1EEd5hGBk36PQZ+v8JMlOk1KZ9qSalu0=&#x27; &#x27;sha256-B2SlzV0wUb5oWbu4cAelKVUM9OB5+EukFwePddqDAxU=&#x27; &#x27;sha256-bOTyzbqfxxZhHE+pVzzR/B9vlywv1+Sd48bgmIFXMVk=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>무음 구간 자동 제거 — 팟캐스트·강의 공백 자르기 | AudioFeather</title>
+<meta name="description" content="임계값과 최소 무음 길이를 정하면 팟캐스트·강의 녹음의 빈 공백을 자동으로 잘라냅니다. 크로스페이드 연결, WAV·MP3 저장.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/remove-silence.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/remove-silence.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/remove-silence.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/remove-silence.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/remove-silence.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AudioFeather">
+<meta property="og:title" content="무음 구간 자동 제거 — 팟캐스트·강의 공백 자르기 | AudioFeather">
+<meta property="og:description" content="임계값과 최소 무음 길이를 정하면 팟캐스트·강의 녹음의 빈 공백을 자동으로 잘라냅니다. 크로스페이드 연결, WAV·MP3 저장.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/remove-silence.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioFeather — 오디오 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무음 구간 자동 제거 — 팟캐스트·강의 공백 자르기 | AudioFeather">
+<meta name="twitter:description" content="임계값과 최소 무음 길이를 정하면 팟캐스트·강의 녹음의 빈 공백을 자동으로 잘라냅니다. 크로스페이드 연결, WAV·MP3 저장.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "임계값은 어떻게 정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보통 -40 dB에서 -35 dB 사이가 적당합니다. 배경 소음이 많으면 -30 dB 쪽으로 올리고, 조용한 실내 녹음이면 -40 dB 이하로 내려 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "최소 무음 길이는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 길이보다 짧은 무음은 그대로 둡니다. 0.5초로 두면 말 사이의 짧은 숨소리는 유지하고 긴 공백만 잘라냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "앞뒤 여백은 왜 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "말이 시작되기 직전과 끝난 직후의 공기를 조금 남겨 두면 단어가 잘리거나 부자연스럽게 들리지 않습니다. 기본 50ms면 충분합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무음이 전부 제거되면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아무 소리도 없는 빈 파일이 되지 않도록 앞부분만 남기고, 제거된 시간과 줄어든 비율을 결과에 표시합니다. 임계값을 낮춰 다시 시도해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원본 파일은 수정되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 원본은 읽기만 하고 새 파일로 저장합니다. 파일은 서버로 전송되지 않으며 브라우저를 닫으면 사라집니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AudioFeather 무음 구간 제거",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/remove-silence.html",
+  "description": "임계값과 최소 무음 길이를 정하면 팟캐스트·강의 녹음의 빈 공백을 자동으로 잘라냅니다. 크로스페이드 연결, WAV·MP3 저장.",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AudioFeather",
+      "item": "https://doowoki1.github.io/audio-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "무음 구간 제거",
+      "item": "https://doowoki1.github.io/audio-feather/remove-silence.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 전송 0% · 파일이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">로그인 없음 · 무료 · 용량 제한 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>오디오 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">오디오 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">오디오 도구</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 자르기</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">동영상 → MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">오디오 합치기</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">오디오 포맷 변환</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">오디오 압축</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">음량 키우기·노멀라이즈</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">속도·피치 조절</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">웹 음성 녹음기</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">벨소리 만들기</span></a><a href="remove-silence.html" aria-current="page"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">무음 구간 제거</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">오디오 이펙트</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">오디오 거꾸로 재생</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="remove-silence.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/remove-silence.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/remove-silence.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">AudioFeather</a> › <span>무음 구간 제거</span></p>
+    <h1>무음 구간 자동 제거 (팟캐스트·강의)</h1>
+    <p class="lead">RMS 임계값과 최소 무음 길이를 정하면 팟캐스트·강의 녹음의 긴 빈 공백을 자동으로 잘라냅니다. 잘라낸 부분은 10ms 크로스페이드로 부드럽게 이어 붙이고 제거된 시간과 줄어든 비율을 보여 줍니다.</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>무음 제거 설정</h2>
+  <div class="field"><div class="range-row"><span class="field-label" style="margin:0">무음 임계값</span><span class="range-val" id="thr-val">-40 dB</span></div><input class="range" id="thr-range" type="range" min="-45" max="-20" step="1" value="-40" aria-label="무음 임계값"><p class="note" style="margin-top:2px">이 값보다 조용한 부분을 무음으로 봅니다.</p></div>
+  <div class="field"><div class="range-row"><span class="field-label" style="margin:0">최소 무음 길이</span><span class="range-val" id="min-sil-val">0.5 s</span></div><input class="range" id="min-sil-range" type="range" min="0.3" max="2" step="0.1" value="0.5" aria-label="최소 무음 길이"><p class="note" style="margin-top:2px">이보다 짧은 숨소리는 자르지 않습니다.</p></div>
+  <div class="field"><label class="field-label" for="pad-ms">앞뒤 여백 (ms)</label><input class="input" id="pad-ms" type="number" min="0" max="500" step="10" value="50" inputmode="numeric"><p class="note" style="margin-top:4px">말소리 앞뒤에 남겨 둘 무음 길이입니다.</p></div>
+  <div class="field"><label class="field-label" for="out-format">출력 형식</label><select class="select" id="out-format"><option value="wav" selected>WAV · 16-bit PCM</option><option value="mp3">MP3</option></select></div>
+  <div class="field" id="bitrate-field" hidden><label class="field-label" for="mp3-bitrate">MP3 비트레이트</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><div class="summary" id="silence-summary">-</div></div>
+  <p class="note">잘라낸 구간은 10ms 크로스페이드로 부드럽게 이어 붙입니다.</p>
+  <div class="field"><button class="btn btn-ghost btn-block" id="preview-btn" type="button" disabled>미리 듣기</button><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>무음 제거하고 다운로드</button></div></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="무음을 제거할 오디오를 끌어다 놓으세요">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>무음을 제거할 오디오를 끌어다 놓으세요</strong>
+    <span class="hint">MP3 · WAV · OGG · M4A · <b>Ctrl+V</b> 붙여넣기</span>
+    <span class="drop-pill" aria-hidden="true">파일 선택</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 이 기기 안에서만 처리됩니다</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" aria-label="무음을 제거할 오디오를 끌어다 놓으세요">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="editor-panel" hidden>
+  <div class="editor-head"><div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-meta">-</div></div></div></div>
+  <div class="wave-wrap silence-wrap" id="silence-wave-wrap" aria-hidden="true"><canvas class="wave-canvas"></canvas></div>
+  <div class="silence-legend"><span><i class="lg-keep"></i>남김</span><span><i class="lg-cut"></i>제거</span></div>
+  <p class="wave-hint">빨간 음영이 제거될 무음 구간입니다. 값을 바꾸면 바로 다시 계산됩니다.</p>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>결과</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">다시 다운로드</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="결과 미리 듣기" hidden></audio>
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">다음 작업으로 바로 보내기<small>파일을 다시 올리지 않고 이어서 편집</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="mp3-cutter.html" data-target="mp3-cutter">MP3 자르기</a><a class="handoff-chip" href="video-to-mp3.html" data-target="video-to-mp3">동영상 → MP3</a><a class="handoff-chip" href="audio-joiner.html" data-target="audio-joiner">오디오 합치기</a><a class="handoff-chip" href="audio-converter.html" data-target="audio-converter">오디오 포맷 변환</a><a class="handoff-chip" href="compress-audio.html" data-target="compress-audio">오디오 압축</a><a class="handoff-chip" href="volume-booster.html" data-target="volume-booster">음량 키우기·노멀라이즈</a><a class="handoff-chip" href="speed-changer.html" data-target="speed-changer">속도·피치 조절</a><a class="handoff-chip" href="voice-recorder.html" data-target="voice-recorder">웹 음성 녹음기</a><a class="handoff-chip" href="ringtone-maker.html" data-target="ringtone-maker">벨소리 만들기</a><a class="handoff-chip" href="audio-effects.html" data-target="audio-effects">오디오 이펙트</a><a class="handoff-chip" href="reverse-audio.html" data-target="reverse-audio">오디오 거꾸로 재생</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>사용법</h2>
+<ol><li>무음을 제거할 팟캐스트·강의 녹음을 끌어다 놓거나 <b>파일 선택</b>으로 올립니다.</li><li>왼쪽에서 <b>무음 임계값(-45~-20 dB)</b>과 <b>최소 무음 길이(0.3~2.0초)</b>를 정합니다.</li><li>파형에 표시된 빨간 구간이 제거될 무음입니다. <b>앞뒤 여백(기본 50ms)</b>과 결과 길이를 확인합니다.</li><li><b>미리 듣기</b>로 확인한 뒤 <b>무음 제거하고 다운로드</b>를 누르면 WAV 또는 MP3로 저장됩니다.</li></ol>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>인기 작업 모음</h2><p>검색이 많은 조합을 한 번에 열어 보세요.</p></div>
+    <div class="combo-grid"><a class="combo-card" href="video-to-mp3.html"><strong>MP4 → MP3</strong><span>동영상에서 오디오만 뽑기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="audio-converter.html"><strong>WAV → MP3</strong><span>무손실 WAV를 가벼운 MP3로 변환</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="remove-silence.html"><strong>무음 제거</strong><span>팟캐스트·강의의 빈 공백 자동 잘라내기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="audio-effects.html"><strong>Slowed + Reverb</strong><span>틱톡·릴스 바이럴 이펙트 만들기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="ringtone-maker.html"><strong>iPhone 벨소리</strong><span>30초·40초 벨소리를 바로 만들기</span><span class="combo-go">바로 열기 →</span></a></div>
+  </section>
+<section class="section">
+<h2>자주 묻는 질문 — 무음 구간 제거</h2>
+<div class="faq">
+<details open><summary>임계값은 어떻게 정하나요?</summary><p>보통 -40 dB에서 -35 dB 사이가 적당합니다. 배경 소음이 많으면 -30 dB 쪽으로 올리고, 조용한 실내 녹음이면 -40 dB 이하로 내려 보세요.</p></details>
+<details><summary>최소 무음 길이는 무엇인가요?</summary><p>이 길이보다 짧은 무음은 그대로 둡니다. 0.5초로 두면 말 사이의 짧은 숨소리는 유지하고 긴 공백만 잘라냅니다.</p></details>
+<details><summary>앞뒤 여백은 왜 필요한가요?</summary><p>말이 시작되기 직전과 끝난 직후의 공기를 조금 남겨 두면 단어가 잘리거나 부자연스럽게 들리지 않습니다. 기본 50ms면 충분합니다.</p></details>
+<details><summary>무음이 전부 제거되면 어떻게 되나요?</summary><p>아무 소리도 없는 빈 파일이 되지 않도록 앞부분만 남기고, 제거된 시간과 줄어든 비율을 결과에 표시합니다. 임계값을 낮춰 다시 시도해 보세요.</p></details>
+<details><summary>원본 파일은 수정되나요?</summary><p>아니요. 원본은 읽기만 하고 새 파일로 저장합니다. 파일은 서버로 전송되지 않으며 브라우저를 닫으면 사라집니다.</p></details>
+</div>
+</section>
+<aside class="ad-slot" aria-label="광고·제휴 문의">
+  <span class="ad-tag">스폰서 · 광고</span>
+  <div class="ad-body"><h3>광고·제휴 문의</h3><p>이 자리는 광고·스폰서를 받고 있습니다. 배너 노출, 제품 소개, 제휴 문의는 k.doowon@gmail.com으로 보내 주세요.</p></div>
+  <a class="btn btn-ghost btn-sm" href="contact.html">문의 페이지 보기</a>
+</aside>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC, PDF 합치기·압축·서명·OCR까지 29종. AudioFeather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div>
+  <a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>오디오 도구</small></a><p>브라우저에서만 실행되는 무료 오디오 도구 12종. 파일은 서버로 전송되지 않습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">오디오 도구</p><nav class="foot-links" aria-label="오디오 도구"><a href="mp3-cutter.html">MP3 자르기</a><a href="video-to-mp3.html">동영상 → MP3</a><a href="audio-joiner.html">오디오 합치기</a><a href="audio-converter.html">오디오 포맷 변환</a><a href="compress-audio.html">오디오 압축</a><a href="volume-booster.html">음량 키우기·노멀라이즈</a><a href="speed-changer.html">속도·피치 조절</a><a href="voice-recorder.html">웹 음성 녹음기</a><a href="ringtone-maker.html">벨소리 만들기</a><a href="remove-silence.html">무음 구간 제거</a><a href="audio-effects.html">오디오 이펙트</a><a href="reverse-audio.html">오디오 거꾸로 재생</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="remove-silence.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/remove-silence.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/remove-silence.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 AudioFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/i18n.js"></script>
+<script src="assets/vendor/lame.min.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/remove-silence.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

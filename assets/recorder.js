@@ -288,7 +288,7 @@
     AF.encode(outBuf, format, kbps, function (p) {
       st(status, t('msg.encoding', Math.round(p * 100)), 'busy');
     }).then(function (blob) {
-      state.blob = blob; state.outName = outName;
+      state.blob = blob; state.outName = outName; AF.handoffReady(blob, outName);
       AF.download(blob, outName);
       resultPanel.hidden = false;
       resultName.textContent = outName;
@@ -310,6 +310,31 @@
 
   resultDl.addEventListener('click', function () {
     if (state.blob) AF.download(state.blob, state.outName);
+  });
+
+  AF.consumeHandoff(function (file) {
+    stopPreview();
+    st(status, t('msg.decoding'), 'busy');
+    AF.decodeFile(file).then(function (buf) {
+      state.buffer = buf;
+      state.fileName = AF.stripExt(file.name);
+      editor.hidden = false; resultPanel.hidden = true;
+      fileNameEl.textContent = state.fileName;
+      fileMetaEl.textContent = AF.fmtTime(buf.duration, true) + ' · ' + AF.fmtSr(buf.sampleRate) + ' · ' + AF.channelLabel(buf.numberOfChannels);
+      trim.setBuffer(buf);
+      startIn.max = buf.duration.toFixed(2); endIn.max = buf.duration.toFixed(2);
+      startIn.value = '0.00'; endIn.value = buf.duration.toFixed(2);
+      origDur.textContent = AF.fmtTime(buf.duration, true);
+      fadeIn.value = '0'; fadeOut.value = '0';
+      applyBtn.disabled = false; previewBtn.disabled = false;
+      setPhase('done');
+      timerEl.textContent = AF.fmtTime(buf.duration, true);
+      st(status, t('handoff.received'), 'ok');
+      editor.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }).catch(function (e) {
+      console.warn('[AudioFeather] handoff decode failed', e);
+      st(status, t('err.decode'), 'error');
+    });
   });
 
   setPhase('idle');

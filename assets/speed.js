@@ -63,6 +63,7 @@
     });
   }
   AF.bindDrop(drop, input, handleFiles);
+  AF.consumeHandoff(function (file) { handleFiles([file]); });
 
   function stopPreview() {
     AF.stopBuffer();
@@ -106,7 +107,7 @@
       return AF.encode(buf, format, kbps, function (p) {
         st(status, t('msg.encoding', Math.round(p * 100)), 'busy');
       }).then(function (blob) {
-        state.blob = blob; state.outName = outName;
+        state.blob = blob; state.outName = outName; AF.handoffReady(blob, outName);
         AF.download(blob, outName);
         resultPanel.hidden = false;
         resultName.textContent = outName;

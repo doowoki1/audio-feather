@@ -1,4 +1,4 @@
-/* MP3 자르기 — 웨이브폼 구간 선택 + 페이드 + WAV/MP3 저장 */
+/* MP3 자르기 — 웨이브폼 구간 선택 + 남기기/도려내기 + 확대 + 페이드 + WAV/MP3 저장 */
 (function () {
   'use strict';
   var AF = window.AF, t = AF.t;
@@ -9,19 +9,75 @@
   var startIn = $('#start-time'), endIn = $('#end-time'), fadeIn = $('#fade-in'), fadeOut = $('#fade-out');
   var fmtSel = $('#out-format'), brSel = $('#mp3-bitrate'), brField = $('#bitrate-field');
   var selSummary = $('#sel-summary'), origDur = $('#orig-dur');
-  var previewBtn = $('#preview-btn'), applyBtn = $('#apply-btn');
+  var previewBtn = $('#preview-btn'), previewSelBtn = $('#preview-sel-btn'), applyBtn = $('#apply-btn');
+  var modeKeep = $('#mode-keep'), modeCut = $('#mode-cutout');
+  var zoomBtns = AF.$$('.zoom-btn');
+  var scrollWrap = $('#wave-zoom-bar'), scrollRange = $('#wave-scroll');
   var resultPanel = $('#result-panel'), resultName = $('#result-name'), resultSub = $('#result-sub');
   var resultStats = $('#result-stats'), resultAudio = $('#result-audio'), resultDl = $('#result-dl');
 
-  var state = { file: null, buffer: null, blob: null, outName: '', previewing: false, busy: false };
+  var state = { file: null, buffer: null, blob: null, outName: '', previewing: '', busy: false, mode: 'keep' };
   var trim = new AF.Trim($('#wave-wrap'), {
     onChange: function (sel) {
       if (!state.buffer) return;
       if (document.activeElement !== startIn) startIn.value = sel.start.toFixed(2);
       if (document.activeElement !== endIn) endIn.value = sel.end.toFixed(2);
-      selSummary.textContent = AF.fmtTime(sel.end - sel.start, true) + ' / ' + AF.fmtTime(state.buffer.duration, true);
-    }
+      updateSummary();
+    },
+    onViewChange: updateZoomUI
   });
+
+  function updateSummary() {
+    if (!state.buffer) return;
+    var selLen = trim.end - trim.start;
+    if (state.mode === 'cutout') {
+      var remain = Math.max(0, state.buffer.duration - selLen);
+      selSummary.textContent = AF.fmtTime(remain, true) + ' / ' + AF.fmtTime(state.buffer.duration, true);
+    } else {
+      selSummary.textContent = AF.fmtTime(selLen, true) + ' / ' + AF.fmtTime(state.buffer.duration, true);
+    }
+  }
+
+  function updateZoomUI(view) {
+    if (!state.buffer) view = { zoom: trim.zoom || 1, viewStart: 0, viewDur: 0 };
+    var zoom = view.zoom || 1;
+    zoomBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', Math.abs(parseFloat(b.dataset.zoom) - zoom) < 0.001 ? 'true' : 'false');
+    });
+    if (scrollWrap && scrollRange) {
+      scrollWrap.hidden = zoom <= 1 || !state.buffer;
+      var vd = view.viewDur || 0;
+      var maxStart = Math.max(0, (state.buffer ? state.buffer.duration : 0) - vd);
+      scrollRange.max = '1000';
+      scrollRange.value = maxStart > 0 ? String(Math.round(((view.viewStart || 0) / maxStart) * 1000)) : '0';
+    }
+  }
+
+  function setMode(mode) {
+    state.mode = mode === 'cutout' ? 'cutout' : 'keep';
+    if (modeKeep) modeKeep.setAttribute('aria-pressed', state.mode === 'keep' ? 'true' : 'false');
+    if (modeCut) modeCut.setAttribute('aria-pressed', state.mode === 'cutout' ? 'true' : 'false');
+    if (editor) editor.dataset.mode = state.mode;
+    updateSummary();
+  }
+  if (modeKeep) modeKeep.addEventListener('click', function () { setMode('keep'); });
+  if (modeCut) modeCut.addEventListener('click', function () { setMode('cutout'); });
+  setMode('keep');
+
+  zoomBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!state.buffer) return;
+      trim.setZoom(parseFloat(b.dataset.zoom) || 1);
+    });
+  });
+  if (scrollRange) {
+    scrollRange.addEventListener('input', function () {
+      if (!state.buffer) return;
+      var vd = trim.viewDur();
+      var maxStart = Math.max(0, state.buffer.duration - vd);
+      trim.setViewStart((parseFloat(scrollRange.value) || 0) / 1000 * maxStart);
+    });
+  }
 
   function fmtChanged() { brField.hidden = fmtSel.value !== 'mp3'; }
   fmtSel.addEventListener('change', fmtChanged);
@@ -40,8 +96,9 @@
 
   function stopPreview() {
     AF.stopBuffer();
-    state.previewing = false;
+    state.previewing = '';
     previewBtn.textContent = t('preview.play');
+    if (previewSelBtn) previewSelBtn.textContent = t('cutter.previewSel');
   }
 
   function handleFiles(fs) {
@@ -50,6 +107,8 @@
     stopPreview();
     state.file = file; state.buffer = null; state.blob = null;
     applyBtn.disabled = true; previewBtn.disabled = true;
+    if (previewSelBtn) previewSelBtn.disabled = true;
+    AF.handoffReady(null, '');
     st(status, t('msg.decoding'), 'busy');
     AF.decodeFile(file).then(function (buf) {
       state.buffer = buf;
@@ -63,6 +122,9 @@
       origDur.textContent = AF.fmtTime(buf.duration, true);
       fadeIn.value = '0'; fadeOut.value = '0';
       applyBtn.disabled = false; previewBtn.disabled = false;
+      if (previewSelBtn) previewSelBtn.disabled = false;
+      updateZoomUI(trim.getView());
+      updateSummary();
       st(status, '', '');
       editor.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function (e) {
@@ -72,37 +134,70 @@
   }
 
   AF.bindDrop(drop, input, handleFiles);
+  AF.consumeHandoff(function (file) { handleFiles([file]); });
+
+  function playPreview(buf, which) {
+    if (!buf) return;
+    state.previewing = which;
+    if (which === 'main') previewBtn.textContent = t('stop');
+    else if (previewSelBtn) previewSelBtn.textContent = t('stop');
+    AF.playBuffer(buf, {
+      onEnd: function () {
+        if (state.previewing === which) {
+          state.previewing = '';
+          if (which === 'main') previewBtn.textContent = t('preview.play');
+          else if (previewSelBtn) previewSelBtn.textContent = t('cutter.previewSel');
+        }
+      }
+    });
+  }
 
   previewBtn.addEventListener('click', function () {
     if (!state.buffer) return;
     if (state.previewing) { stopPreview(); return; }
-    var s = trim.start, e = trim.end;
-    var out = AF.slice(state.buffer, s, e, numInput(fadeIn, 0), numInput(fadeOut, 0));
-    state.previewing = true;
-    previewBtn.textContent = t('stop');
-    AF.playBuffer(out, {
-      onEnd: function () { state.previewing = false; previewBtn.textContent = t('preview.play'); }
-    });
+    var out;
+    try {
+      if (state.mode === 'cutout') {
+        if (trim.end - trim.start >= state.buffer.duration - 0.01) { st(status, t('cutter.errAll'), 'error'); return; }
+        out = AF.cutOut(state.buffer, trim.start, trim.end, numInput(fadeIn, 0), numInput(fadeOut, 0));
+      } else {
+        out = AF.slice(state.buffer, trim.start, trim.end, numInput(fadeIn, 0), numInput(fadeOut, 0));
+      }
+    } catch (e) { st(status, t('err.general'), 'error'); return; }
+    st(status, '', '');
+    playPreview(out, 'main');
+  });
+
+  if (previewSelBtn) previewSelBtn.addEventListener('click', function () {
+    if (!state.buffer) return;
+    if (state.previewing) { stopPreview(); return; }
+    var out = AF.slice(state.buffer, trim.start, trim.end, 0, 0);
+    st(status, '', '');
+    playPreview(out, 'sel');
   });
 
   applyBtn.addEventListener('click', function () {
     if (!state.buffer || state.busy) return;
     if (trim.end - trim.start < 0.01) { st(status, t('cutter.errShort'), 'error'); return; }
+    var isCut = state.mode === 'cutout';
+    if (isCut && trim.end - trim.start >= state.buffer.duration - 0.01) { st(status, t('cutter.errAll'), 'error'); return; }
     stopPreview();
     state.busy = true; applyBtn.disabled = true;
     var format = fmtSel.value === 'mp3' ? 'mp3' : 'wav';
     var kbps = parseInt(brSel.value, 10) || 192;
-    var outName = AF.stripExt(state.file.name) + '-cut.' + format;
+    var outName = AF.stripExt(state.file.name) + (isCut ? '-cutout.' : '-cut.') + format;
     st(status, t('msg.processing'), 'busy');
     var outBuf;
     try {
-      outBuf = AF.slice(state.buffer, trim.start, trim.end, numInput(fadeIn, 0), numInput(fadeOut, 0));
+      outBuf = isCut
+        ? AF.cutOut(state.buffer, trim.start, trim.end, numInput(fadeIn, 0), numInput(fadeOut, 0))
+        : AF.slice(state.buffer, trim.start, trim.end, numInput(fadeIn, 0), numInput(fadeOut, 0));
     } catch (err) {
       st(status, t('err.general'), 'error'); state.busy = false; applyBtn.disabled = false; return;
     }
     AF.encode(outBuf, format, kbps, function (p) { st(status, t('msg.encoding', Math.round(p * 100)), 'busy'); })
       .then(function (blob) {
-        state.blob = blob; state.outName = outName;
+        state.blob = blob; state.outName = outName; AF.handoffReady(blob, outName);
         AF.download(blob, outName);
         resultPanel.hidden = false;
         resultName.textContent = outName;

@@ -1,4 +1,5 @@
-/* AudioFeather — 웨이브폼 구간 선택 UI (MP3 자르기 · 녹음기 공용) */
+/* AudioFeather — 웨이브폼 구간 선택 UI (MP3 자르기 · 벨소리 · 녹음기 공용)
+   확대(1x/2x/4x/8x)와 보기 구간 이동을 지원합니다. */
 (function () {
   'use strict';
   var AF = window.AF;
@@ -18,8 +19,11 @@
     this.duration = 0;
     this.start = 0;
     this.end = 0;
+    this.zoom = 1;
+    this.viewStart = 0;
     this.drag = null;
     this.onChange = opts.onChange || function () {};
+    this.onViewChange = opts.onViewChange || function () {};
     this._bind();
     var self = this;
     if (window.ResizeObserver) {
@@ -30,17 +34,25 @@
     }
   }
 
+  Trim.prototype.viewDur = function () {
+    if (!this.duration) return 0;
+    return this.duration / Math.max(1, this.zoom);
+  };
+
   Trim.prototype.setBuffer = function (buffer) {
     this.stop();
     this.buffer = buffer;
     this.duration = buffer.duration;
     this.peaks = AF.computePeaks(buffer, 800);
     this.minSec = Math.min(0.05, Math.max(0.005, this.duration / 50));
+    this.zoom = 1;
+    this.viewStart = 0;
     this.start = 0;
     this.end = this.duration;
     this._layout();
     this.draw();
     this._emit();
+    this._viewEmit();
   };
 
   Trim.prototype.clear = function () {
@@ -48,10 +60,54 @@
     this.buffer = null;
     this.peaks = null;
     this.duration = 0;
+    this.zoom = 1;
+    this.viewStart = 0;
     this.start = this.end = 0;
   };
 
   Trim.prototype.get = function () { return { start: this.start, end: this.end }; };
+  Trim.prototype.getView = function () {
+    return { zoom: this.zoom, viewStart: this.viewStart, viewDur: this.viewDur() };
+  };
+
+  Trim.prototype.setViewStart = function (sec) {
+    if (!this.duration) return;
+    var vd = this.viewDur();
+    this.viewStart = clamp(sec, 0, Math.max(0, this.duration - vd));
+    this._layout();
+    this.draw();
+    this._viewEmit();
+  };
+
+  Trim.prototype.setZoom = function (z) {
+    z = clamp(Number(z) || 1, 1, 16);
+    var prevZoom = this.zoom;
+    if (!this.duration) { this.zoom = z; this._viewEmit(); return; }
+    if (Math.abs(z - this.zoom) < 1e-6) return;
+    var vd = this.duration / z;
+    // 선택 구간 가운데를 중심으로 확대·축소한다. 선택이 없으면 현재 보기 중심 유지
+    var selW = this.end - this.start;
+    var center = selW > 0 && selW <= vd ? (this.start + this.end) / 2
+      : this.viewStart + (prevZoom > 1 ? this.viewDur() / 2 : this.duration / 2);
+    this.zoom = z;
+    if (z <= 1) { this.viewStart = 0; }
+    else { this.viewStart = clamp(center - vd / 2, 0, Math.max(0, this.duration - vd)); }
+    this._layout();
+    this.draw();
+    this._viewEmit();
+  };
+
+  Trim.prototype.revealSelection = function () {
+    if (!this.duration || this.zoom <= 1) return;
+    var vd = this.viewDur();
+    if (this.start < this.viewStart || this.end > this.viewStart + vd) {
+      var center = (this.start + this.end) / 2;
+      this.viewStart = clamp(center - vd / 2, 0, Math.max(0, this.duration - vd));
+      this._layout();
+      this.draw();
+      this._viewEmit();
+    }
+  };
 
   Trim.prototype.setSelection = function (s, e, silent) {
     if (!this.duration) return;
@@ -64,6 +120,7 @@
     }
     this.start = s;
     this.end = e;
+    this.revealSelection();
     this._layout();
     this.draw();
     if (!silent) this._emit();
@@ -74,6 +131,13 @@
     this.onChange(this.get());
   };
 
+  Trim.prototype._viewEmit = function () {
+    this.wrap.dataset.zoom = String(this.zoom);
+    this.wrap.dataset.viewStart = this.viewStart.toFixed(3);
+    this.wrap.dataset.viewDur = this.viewDur().toFixed(3);
+    this.onViewChange(this.getView());
+  };
+
   Trim.prototype._aria = function () {
     if (this.hL) this.hL.setAttribute('aria-valuetext', AF.fmtTime(this.start, true));
     if (this.hR) this.hR.setAttribute('aria-valuetext', AF.fmtTime(this.end, true));
@@ -81,10 +145,15 @@
 
   Trim.prototype._layout = function () {
     if (!this.duration) return;
-    var d = this.duration;
-    var l = (this.start / d) * 100, w = ((this.end - this.start) / d) * 100;
-    this.selEl.style.left = l + '%';
-    this.selEl.style.width = w + '%';
+    var vd = this.viewDur() || this.duration;
+    var l = ((this.start - this.viewStart) / vd) * 100;
+    var r = ((this.end - this.viewStart) / vd) * 100;
+    var cl = Math.max(0, Math.min(100, l)), cr = Math.max(0, Math.min(100, r));
+    this.selEl.style.left = cl + '%';
+    this.selEl.style.width = Math.max(0, cr - cl) + '%';
+    this.selEl.style.visibility = (cr - cl) > 0.01 ? 'visible' : 'hidden';
+    this.wrap.dataset.selLeft = cl.toFixed(2);
+    this.wrap.dataset.selWidth = Math.max(0, cr - cl).toFixed(2);
   };
 
   Trim.prototype.draw = function () {
@@ -100,12 +169,15 @@
     if (!this.peaks) return;
     var data = this.peaks.data, b = this.peaks.buckets, max = this.peaks.max;
     var mid = ch / 2;
-    var selL = this.duration ? (this.start / this.duration) * cw : 0;
-    var selR = this.duration ? (this.end / this.duration) * cw : cw;
+    var vd = this.viewDur() || this.duration;
+    var vs = this.viewStart;
+    var selL = this.duration ? ((this.start - vs) / vd) * cw : 0;
+    var selR = this.duration ? ((this.end - vs) / vd) * cw : cw;
     var step = Math.max(1, Math.round(2 * dpr));
     var bw = Math.max(1, step - Math.max(1, Math.round(dpr)));
     for (var x = 0; x < cw; x += step) {
-      var idx = Math.min(b - 1, Math.floor((x / cw) * b));
+      var time = vs + (x / cw) * vd;
+      var idx = Math.min(b - 1, Math.max(0, Math.floor((time / this.duration) * b)));
       var v = data[idx] / max;
       var amp = Math.max(1.5 * dpr, Math.pow(v, 0.72) * (ch * 0.43));
       var inSel = x >= selL - 0.5 && x <= selR + 0.5;
@@ -124,7 +196,8 @@
   Trim.prototype._secFromEvent = function (clientX) {
     var rect = this.wrap.getBoundingClientRect();
     if (!rect.width || !this.duration) return 0;
-    return clamp((clientX - rect.left) / rect.width, 0, 1) * this.duration;
+    var frac = clamp((clientX - rect.left) / rect.width, 0, 1);
+    return this.viewStart + frac * (this.viewDur() || this.duration);
   };
 
   Trim.prototype._bind = function () {
@@ -220,8 +293,11 @@
   Trim.prototype.setPlayhead = function (sec) {
     if (!this.cursor) return;
     if (sec == null || !this.duration) { this.cursor.hidden = true; return; }
+    var vd = this.viewDur() || this.duration;
+    var pct = ((sec - this.viewStart) / vd) * 100;
+    if (pct < 0 || pct > 100) { this.cursor.hidden = true; return; }
     this.cursor.hidden = false;
-    this.cursor.style.left = clamp((sec / this.duration) * 100, 0, 100) + '%';
+    this.cursor.style.left = clamp(pct, 0, 100) + '%';
   };
 
   AF.Trim = Trim;

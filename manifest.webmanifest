@@ -1,7 +1,7 @@
 {
-  "name": "AudioFeather — 무료 오디오 도구 8종",
+  "name": "AudioFeather — 무료 오디오 도구 12종",
   "short_name": "AudioFeather",
-  "description": "MP3 자르기·변환·합치기·음량 증폭·속도 조절·녹음까지 8종. 서버 전송 없이 브라우저에서 바로 처리됩니다.",
+  "description": "MP3 자르기·변환·압축·벨소리·무음 제거·Slowed Reverb·거꾸로 재생까지 무료 오디오 도구 12종. 서버 전송 없이 브라우저에서 바로 처리됩니다.",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

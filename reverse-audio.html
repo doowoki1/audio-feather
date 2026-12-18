@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-tFv1ubClApn0bBAX/zT5HqLv1cybGzVpMqmZuBlTecw=&#x27; &#x27;sha256-VDj9fIZyodorgKdWjLGALKgZoOUQp1NUXpGU/V2Zf3o=&#x27; &#x27;sha256-J4sxBIGSXwIr42U5/8TGYUtKWS8wCwe5n624fD1D1bI=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>오디오 거꾸로 재생 — 숏폼 효과음 리버스 변환 | AudioFeather</title>
+<meta name="description" content="오디오 샘플을 역순으로 뒤집어 거꾸로 재생되는 파일을 만듭니다. 미리 듣기 후 WAV·MP3로 저장. 브라우저에서 바로.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/reverse-audio.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/reverse-audio.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/reverse-audio.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/reverse-audio.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/reverse-audio.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AudioFeather">
+<meta property="og:title" content="오디오 거꾸로 재생 — 숏폼 효과음 리버스 변환 | AudioFeather">
+<meta property="og:description" content="오디오 샘플을 역순으로 뒤집어 거꾸로 재생되는 파일을 만듭니다. 미리 듣기 후 WAV·MP3로 저장. 브라우저에서 바로.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/reverse-audio.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioFeather — 오디오 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오디오 거꾸로 재생 — 숏폼 효과음 리버스 변환 | AudioFeather">
+<meta name="twitter:description" content="오디오 샘플을 역순으로 뒤집어 거꾸로 재생되는 파일을 만듭니다. 미리 듣기 후 WAV·MP3로 저장. 브라우저에서 바로.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "거꾸로 재생은 어떻게 만드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오디오 샘플의 순서를 처음부터 끝까지 뒤집어 새 파일로 저장합니다. 길이는 같고 소리만 반대 방향으로 흐릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어디에 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "숏폼·릴스의 리버스 효과음, 궁금증을 유발하는 티저, 사운드 디자인 등에 쓰입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MP3도 거꾸로 만들 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. MP3를 올리면 디코딩한 뒤 뒤집어서 WAV 또는 MP3로 다시 저장합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원본 파일은 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 원본은 읽기만 하고 새 파일로 저장합니다. 파일은 서버로 전송되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "길이가 달라지지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "샘플 수가 같아 길이는 원본과 같습니다. MP3로 다시 저장할 때는 인코더 지연 때문에 아주 약간 다를 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AudioFeather 오디오 거꾸로 재생",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/reverse-audio.html",
+  "description": "오디오 샘플을 역순으로 뒤집어 거꾸로 재생되는 파일을 만듭니다. 미리 듣기 후 WAV·MP3로 저장. 브라우저에서 바로.",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AudioFeather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "AudioFeather",
+      "item": "https://doowoki1.github.io/audio-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "오디오 거꾸로 재생",
+      "item": "https://doowoki1.github.io/audio-feather/reverse-audio.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 전송 0% · 파일이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">로그인 없음 · 무료 · 용량 제한 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>오디오 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">오디오 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">오디오 도구</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 자르기</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">동영상 → MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">오디오 합치기</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">오디오 포맷 변환</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">오디오 압축</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">음량 키우기·노멀라이즈</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">속도·피치 조절</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">웹 음성 녹음기</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">벨소리 만들기</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">무음 구간 제거</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">오디오 이펙트</span></a><a href="reverse-audio.html" aria-current="page"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">오디오 거꾸로 재생</span></a></div></div></div>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="reverse-audio.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/reverse-audio.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/reverse-audio.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">AudioFeather</a> › <span>오디오 거꾸로 재생</span></p>
+    <h1>오디오 거꾸로 재생하기</h1>
+    <p class="lead">오디오 샘플을 역순으로 뒤집어 거꾸로 재생되는 파일을 만듭니다. 미리 듣기로 확인한 뒤 WAV나 MP3로 저장하세요. 숏폼·릴스의 리버스 효과음이나 사운드 디자인에 쓰기 좋습니다.</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>저장 설정</h2>
+  <div class="field"><label class="field-label" for="out-format">출력 형식</label><select class="select" id="out-format"><option value="wav" selected>WAV · 16-bit PCM</option><option value="mp3">MP3</option></select></div>
+  <div class="field" id="bitrate-field" hidden><label class="field-label" for="mp3-bitrate">MP3 비트레이트</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><button class="btn btn-ghost btn-block" id="preview-btn" type="button" disabled>미리 듣기</button><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>거꾸로 만들어 다운로드</button></div><p class="note">원본은 그대로 두고 샘플을 역순으로 뒤집은 새 파일을 만듭니다. MP3 비트레이트는 MP3를 고를 때만 적용됩니다.</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="거꾸로 재생할 오디오 파일을 끌어다 놓으세요">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>거꾸로 재생할 오디오 파일을 끌어다 놓으세요</strong>
+    <span class="hint">MP3 · WAV · OGG · M4A · <b>Ctrl+V</b> 붙여넣기</span>
+    <span class="drop-pill" aria-hidden="true">파일 선택</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 이 기기 안에서만 처리됩니다</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" aria-label="거꾸로 재생할 오디오 파일을 끌어다 놓으세요">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="file-panel" hidden>
+  <h2>오디오 정보</h2>
+  <div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-sub">-</div></div></div>
+  <dl class="info-grid"><div><dt>길이</dt><dd id="info-dur">-</dd></div><div><dt>샘플레이트</dt><dd id="info-sr">-</dd></div><div><dt>채널</dt><dd id="info-ch">-</dd></div></dl>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>결과</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">다시 다운로드</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="결과 미리 듣기" hidden></audio>
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">다음 작업으로 바로 보내기<small>파일을 다시 올리지 않고 이어서 편집</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="mp3-cutter.html" data-target="mp3-cutter">MP3 자르기</a><a class="handoff-chip" href="video-to-mp3.html" data-target="video-to-mp3">동영상 → MP3</a><a class="handoff-chip" href="audio-joiner.html" data-target="audio-joiner">오디오 합치기</a><a class="handoff-chip" href="audio-converter.html" data-target="audio-converter">오디오 포맷 변환</a><a class="handoff-chip" href="compress-audio.html" data-target="compress-audio">오디오 압축</a><a class="handoff-chip" href="volume-booster.html" data-target="volume-booster">음량 키우기·노멀라이즈</a><a class="handoff-chip" href="speed-changer.html" data-target="speed-changer">속도·피치 조절</a><a class="handoff-chip" href="voice-recorder.html" data-target="voice-recorder">웹 음성 녹음기</a><a class="handoff-chip" href="ringtone-maker.html" data-target="ringtone-maker">벨소리 만들기</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">무음 구간 제거</a><a class="handoff-chip" href="audio-effects.html" data-target="audio-effects">오디오 이펙트</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>사용법</h2>
+<ol><li>거꾸로 재생할 오디오 파일을 끌어다 놓거나 <b>파일 선택</b>으로 올립니다.</li><li>길이·샘플레이트·채널을 확인하고 <b>미리 듣기</b>로 뒤집힌 소리를 들어 봅니다.</li><li>출력 형식(WAV·MP3)을 고릅니다.</li><li><b>거꾸로 만들어 다운로드</b>를 누르면 역순 파일이 저장됩니다.</li></ol>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>인기 작업 모음</h2><p>검색이 많은 조합을 한 번에 열어 보세요.</p></div>
+    <div class="combo-grid"><a class="combo-card" href="video-to-mp3.html"><strong>MP4 → MP3</strong><span>동영상에서 오디오만 뽑기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="audio-converter.html"><strong>WAV → MP3</strong><span>무손실 WAV를 가벼운 MP3로 변환</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="remove-silence.html"><strong>무음 제거</strong><span>팟캐스트·강의의 빈 공백 자동 잘라내기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="audio-effects.html"><strong>Slowed + Reverb</strong><span>틱톡·릴스 바이럴 이펙트 만들기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="ringtone-maker.html"><strong>iPhone 벨소리</strong><span>30초·40초 벨소리를 바로 만들기</span><span class="combo-go">바로 열기 →</span></a></div>
+  </section>
+<section class="section">
+<h2>자주 묻는 질문 — 오디오 거꾸로 재생</h2>
+<div class="faq">
+<details open><summary>거꾸로 재생은 어떻게 만드나요?</summary><p>오디오 샘플의 순서를 처음부터 끝까지 뒤집어 새 파일로 저장합니다. 길이는 같고 소리만 반대 방향으로 흐릅니다.</p></details>
+<details><summary>어디에 쓰나요?</summary><p>숏폼·릴스의 리버스 효과음, 궁금증을 유발하는 티저, 사운드 디자인 등에 쓰입니다.</p></details>
+<details><summary>MP3도 거꾸로 만들 수 있나요?</summary><p>네. MP3를 올리면 디코딩한 뒤 뒤집어서 WAV 또는 MP3로 다시 저장합니다.</p></details>
+<details><summary>원본 파일은 바뀌나요?</summary><p>아니요. 원본은 읽기만 하고 새 파일로 저장합니다. 파일은 서버로 전송되지 않습니다.</p></details>
+<details><summary>길이가 달라지지 않나요?</summary><p>샘플 수가 같아 길이는 원본과 같습니다. MP3로 다시 저장할 때는 인코더 지연 때문에 아주 약간 다를 수 있습니다.</p></details>
+</div>
+</section>
+<aside class="ad-slot" aria-label="광고·제휴 문의">
+  <span class="ad-tag">스폰서 · 광고</span>
+  <div class="ad-body"><h3>광고·제휴 문의</h3><p>이 자리는 광고·스폰서를 받고 있습니다. 배너 노출, 제품 소개, 제휴 문의는 k.doowon@gmail.com으로 보내 주세요.</p></div>
+  <a class="btn btn-ghost btn-sm" href="contact.html">문의 페이지 보기</a>
+</aside>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC, PDF 합치기·압축·서명·OCR까지 29종. AudioFeather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div>
+  <a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6-.8-10.4 1.8-12.2 5.8-1.3 2.9.2 6.2 3.1 7.2 3 1 6.4-.7 7.8-3.8C20 10 20 6.6 19.7 4z"/><path d="M15 8.2 4.6 18.6"/><path d="M4.6 18.6 4 21l2.4-.6"/></svg></span>AudioFeather <small>오디오 도구</small></a><p>브라우저에서만 실행되는 무료 오디오 도구 12종. 파일은 서버로 전송되지 않습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">오디오 도구</p><nav class="foot-links" aria-label="오디오 도구"><a href="mp3-cutter.html">MP3 자르기</a><a href="video-to-mp3.html">동영상 → MP3</a><a href="audio-joiner.html">오디오 합치기</a><a href="audio-converter.html">오디오 포맷 변환</a><a href="compress-audio.html">오디오 압축</a><a href="volume-booster.html">음량 키우기·노멀라이즈</a><a href="speed-changer.html">속도·피치 조절</a><a href="voice-recorder.html">웹 음성 녹음기</a><a href="ringtone-maker.html">벨소리 만들기</a><a href="remove-silence.html">무음 구간 제거</a><a href="audio-effects.html">오디오 이펙트</a><a href="reverse-audio.html">오디오 거꾸로 재생</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="reverse-audio.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/reverse-audio.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/reverse-audio.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 AudioFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/i18n.js"></script>
+<script src="assets/vendor/lame.min.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/reverse-audio.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -562,4 +562,503 @@
     }
     if (opts.audio && opts.blob) AF.setAudio(opts.audio, opts.blob);
   };
+
+  /* ── 거꾸로 재생: 샘플 역순 뒤집기 ──────────────────── */
+  AF.reverse = function (buffer) {
+    var nCh = buffer.numberOfChannels, n = buffer.length;
+    var out = [];
+    for (var c = 0; c < nCh; c++) {
+      var src = buffer.getChannelData(c), dst = new Float32Array(n);
+      for (var i = 0; i < n; i++) dst[i] = src[n - 1 - i];
+      out.push(dst);
+    }
+    return AF.makeBuffer(out, buffer.sampleRate);
+  };
+
+  /* ── 중간 구간 도려내기(Cut Out): 앞 + 뒤를 짧은 크로스페이드로 연결 ── */
+  AF.cutOut = function (buffer, startSec, endSec, fadeInSec, fadeOutSec) {
+    var sr = buffer.sampleRate, n = buffer.length, nCh = buffer.numberOfChannels;
+    var s = Math.max(0, Math.min(n, Math.floor(startSec * sr)));
+    var e = Math.max(s, Math.min(n, Math.round(endSec * sr)));
+    var pre = s, suf = n - e;
+    if (pre + suf < 1) throw new Error('empty-result');
+    var xf = Math.min(Math.round(0.01 * sr), pre, suf);
+    var len = pre + suf - xf;
+    var fi = Math.max(0, Math.min(len, Math.round((fadeInSec || 0) * sr)));
+    var fo = Math.max(0, Math.min(len, Math.round((fadeOutSec || 0) * sr)));
+    var out = [];
+    for (var c = 0; c < nCh; c++) {
+      var src = buffer.getChannelData(c), dst = new Float32Array(len);
+      for (var i = 0; i < pre; i++) dst[i] = src[i];
+      if (xf > 0) {
+        for (var k = 0; k < xf; k++) {
+          var a = k / xf;
+          var pv = src[pre - xf + k], sv = src[e + k];
+          dst[pre - xf + k] = pv * Math.cos(a * Math.PI / 2) + sv * Math.sin(a * Math.PI / 2);
+        }
+        for (var j = xf; j < suf; j++) dst[pre - xf + j] = src[e + j];
+      } else {
+        for (var j2 = 0; j2 < suf; j2++) dst[pre + j2] = src[e + j2];
+      }
+      for (var f = 0; f < fi; f++) dst[f] *= f / fi;
+      for (var g = 0; g < fo; g++) dst[len - 1 - g] *= g / fo;
+      out.push(dst);
+    }
+    return AF.makeBuffer(out, sr);
+  };
+
+  AF.normalize = function (buffer) {
+    return AF.processGain(buffer, 0, true, false).buffer;
+  };
+
+  /* ── 무음 구간 분석 · 자동 제거 ─────────────────────── */
+  AF.analyzeSilence = function (buffer, thresholdDb, minSilenceSec, padSec) {
+    var sr = buffer.sampleRate, n = buffer.length, nCh = buffer.numberOfChannels;
+    var frame = Math.max(1, Math.round(sr * 0.01));
+    var frames = Math.ceil(n / frame);
+    var silent = new Uint8Array(frames);
+    for (var f = 0; f < frames; f++) {
+      var s = f * frame, e = Math.min(n, s + frame);
+      var sum = 0, cnt = 0;
+      for (var c = 0; c < nCh; c++) {
+        var d = buffer.getChannelData(c);
+        for (var i = s; i < e; i += 2) { sum += d[i] * d[i]; cnt++; }
+      }
+      var rms = cnt ? Math.sqrt(sum / cnt) : 0;
+      var db = rms > 1e-9 ? 20 * Math.log10(rms) : -Infinity;
+      silent[f] = db < thresholdDb ? 1 : 0;
+    }
+    var runs = [];
+    var startF = -1;
+    for (var f2 = 0; f2 <= frames; f2++) {
+      var isSil = f2 < frames ? silent[f2] : 0;
+      if (isSil && startF < 0) startF = f2;
+      else if (!isSil && startF >= 0) {
+        var ss = startF * frame / sr;
+        var ee = Math.min(n, f2 * frame) / sr;
+        if (ee - ss >= minSilenceSec) runs.push({ start: ss, end: ee });
+        startF = -1;
+      }
+    }
+    var pad = Math.max(0, padSec || 0);
+    var removals = [];
+    runs.forEach(function (r) {
+      var rs = r.start + pad, re = r.end - pad;
+      if (re - rs > 0.001) removals.push({ start: rs, end: re, fullStart: r.start, fullEnd: r.end });
+    });
+    return { runs: runs, removals: removals, thresholdDb: thresholdDb, minSilenceSec: minSilenceSec, padSec: pad };
+  };
+
+  AF.removeSilence = function (buffer, thresholdDb, minSilenceSec, padSec, xfadeSec) {
+    var an = AF.analyzeSilence(buffer, thresholdDb, minSilenceSec, padSec);
+    var dur = buffer.duration;
+    var kept = [], cursor = 0;
+    an.removals.forEach(function (r) {
+      var rs = Math.max(0, Math.min(dur, r.start));
+      if (rs > cursor + 0.002) kept.push({ start: cursor, end: rs });
+      cursor = Math.max(cursor, Math.min(dur, r.end));
+    });
+    if (cursor < dur - 0.002) kept.push({ start: cursor, end: dur });
+    if (!kept.length) kept.push({ start: 0, end: Math.max(Math.min(dur, padSec || 0.05), Math.min(dur, 0.05)) || dur });
+    var sr = buffer.sampleRate, nCh = buffer.numberOfChannels;
+    var xf = Math.max(0, Math.round((xfadeSec || 0) * sr));
+    var segs = kept.map(function (k) {
+      return { s: Math.max(0, Math.floor(k.start * sr)), e: Math.min(buffer.length, Math.round(k.end * sr)) };
+    }).filter(function (k) { return k.e > k.s; });
+    if (!segs.length) segs = [{ s: 0, e: Math.min(buffer.length, Math.max(1, Math.round(sr * 0.05))) }];
+    var pos = 0;
+    segs.forEach(function (seg, i) {
+      var segLen = seg.e - seg.s;
+      if (i === 0) pos = segLen;
+      else pos = pos + segLen - Math.min(xf, pos, segLen);
+    });
+    var totalLen = Math.max(1, pos);
+    var out = [];
+    for (var c = 0; c < nCh; c++) {
+      var src = buffer.getChannelData(c);
+      var dst = new Float32Array(totalLen);
+      var p = 0;
+      segs.forEach(function (seg, i) {
+        var segLen = seg.e - seg.s;
+        if (i === 0) {
+          for (var j = 0; j < segLen && j < totalLen; j++) dst[j] = src[seg.s + j];
+          p = Math.min(segLen, totalLen);
+        } else {
+          var x = Math.min(xf, p, segLen);
+          for (var k = 0; k < x; k++) {
+            var a = k / x;
+            dst[p - x + k] = dst[p - x + k] * Math.cos(a * Math.PI / 2) + src[seg.s + k] * Math.sin(a * Math.PI / 2);
+          }
+          for (var j2 = x; j2 < segLen && (p - x + j2) < totalLen; j2++) dst[p - x + j2] = src[seg.s + j2];
+          p = p - x + segLen;
+        }
+      });
+      out.push(dst);
+    }
+    var result = AF.makeBuffer(out, sr);
+    var removed = Math.max(0, dur - result.duration);
+    return {
+      buffer: result, analysis: an, kept: kept,
+      removedSec: removed, ratio: dur > 0 ? removed / dur : 0, originalDur: dur
+    };
+  };
+
+  /* ── 바이럴 오디오 이펙트 (Slowed+Reverb · Nightcore · Bass · 보컬 줄이기 · 8D) ── */
+  function resampleByRate(buffer, rate) {
+    var sr = buffer.sampleRate, nCh = buffer.numberOfChannels, n = buffer.length;
+    var outLen = Math.max(1, Math.floor(n / rate));
+    var out = [];
+    for (var c = 0; c < nCh; c++) {
+      var src = buffer.getChannelData(c), dst = new Float32Array(outLen);
+      for (var i = 0; i < outLen; i++) {
+        var pos = i * rate;
+        var i0 = Math.floor(pos), frac = pos - i0;
+        var a = src[Math.min(i0, n - 1)];
+        var b = src[Math.min(i0 + 1, n - 1)];
+        dst[i] = a + (b - a) * frac;
+      }
+      out.push(dst);
+    }
+    return AF.makeBuffer(out, sr);
+  }
+
+  function makeImpulse(sr, seconds, decay) {
+    var len = Math.max(1, Math.round(sr * seconds));
+    var chs = [];
+    for (var c = 0; c < 2; c++) {
+      var d = new Float32Array(len);
+      var last = 0;
+      for (var i = 0; i < len; i++) {
+        var env = Math.exp(-i / len * decay);
+        var noise = Math.random() * 2 - 1;
+        last = last * 0.62 + noise * 0.38;
+        d[i] = last * env;
+      }
+      chs.push(d);
+    }
+    return AF.makeBuffer(chs, sr);
+  }
+
+  function offlineRender(buffer, buildGraph) {
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var oc = new OAC(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
+    var src = oc.createBufferSource();
+    src.buffer = buffer;
+    buildGraph(oc, src);
+    return Promise.resolve(oc.startRendering());
+  }
+
+  AF.effectPresets = ['slowed', 'nightcore', 'bass', 'vocal', '8d'];
+  AF.applyEffect = function (buffer, preset) {
+    if (AF.effectPresets.indexOf(preset) < 0) return Promise.reject(new Error('unknown-preset'));
+    if (preset === 'vocal') {
+      if (buffer.numberOfChannels < 2) return Promise.reject(new Error('stereo-only'));
+      var n = buffer.length, L = buffer.getChannelData(0), R = buffer.getChannelData(1);
+      var ol = new Float32Array(n), or = new Float32Array(n);
+      var pk = 0;
+      for (var i = 0; i < n; i++) {
+        var d = (L[i] - R[i]) * 0.7071;
+        ol[i] = d; or[i] = -d;
+        var ad = d < 0 ? -d : d;
+        if (ad > pk) pk = ad;
+      }
+      var vb = AF.makeBuffer([ol, or], buffer.sampleRate);
+      return Promise.resolve(pk > 1e-4 ? AF.normalize(vb) : vb);
+    }
+    if (preset === '8d') {
+      var n2 = buffer.length, ch = buffer.numberOfChannels, sr = buffer.sampleRate;
+      var l2 = buffer.getChannelData(0), r2 = ch > 1 ? buffer.getChannelData(1) : l2;
+      var aL = new Float32Array(n2), aR = new Float32Array(n2);
+      var period = 8.0;
+      for (var j = 0; j < n2; j++) {
+        var mono = (l2[j] + r2[j]) * 0.5;
+        var th = (j / sr) / period * Math.PI * 2;
+        aL[j] = mono * Math.cos(th);
+        aR[j] = mono * Math.sin(th);
+      }
+      var panned = AF.makeBuffer([aL, aR], sr);
+      return offlineRender(panned, function (oc, src) {
+        var conv = oc.createConvolver(); conv.buffer = makeImpulse(sr, 1.6, 7);
+        var wet = oc.createGain(); wet.gain.value = 0.18;
+        var dry = oc.createGain(); dry.gain.value = 0.92;
+        src.connect(dry); dry.connect(oc.destination);
+        src.connect(conv); conv.connect(wet); wet.connect(oc.destination);
+        src.start(0);
+      }).then(function (out) { return AF.normalize(out); });
+    }
+    var work;
+    if (preset === 'slowed') work = Promise.resolve(resampleByRate(buffer, 0.85));
+    else if (preset === 'nightcore') work = Promise.resolve(resampleByRate(buffer, 1.3));
+    else work = Promise.resolve(buffer);
+    return work.then(function (buf) {
+      if (preset === 'slowed') {
+        return offlineRender(buf, function (oc, src) {
+          var lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7500;
+          var ls = oc.createBiquadFilter(); ls.type = 'lowshelf'; ls.frequency.value = 140; ls.gain.value = 4;
+          var conv = oc.createConvolver(); conv.buffer = makeImpulse(buf.sampleRate, 2.4, 6);
+          var wet = oc.createGain(); wet.gain.value = 0.42;
+          var dry = oc.createGain(); dry.gain.value = 0.8;
+          src.connect(lp); lp.connect(ls); ls.connect(dry); dry.connect(oc.destination);
+          ls.connect(conv); conv.connect(wet); wet.connect(oc.destination);
+          src.start(0);
+        });
+      }
+      if (preset === 'nightcore') {
+        return offlineRender(buf, function (oc, src) {
+          var hp = oc.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 30;
+          var hs = oc.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 3500; hs.gain.value = 4;
+          src.connect(hp); hp.connect(hs); hs.connect(oc.destination);
+          src.start(0);
+        });
+      }
+      return offlineRender(buf, function (oc, src) {
+        var ls = oc.createBiquadFilter(); ls.type = 'lowshelf'; ls.frequency.value = 110; ls.gain.value = 12;
+        var hs = oc.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 6000; hs.gain.value = 2;
+        var comp = oc.createDynamicsCompressor();
+        comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.12;
+        src.connect(ls); ls.connect(hs); hs.connect(comp); comp.connect(oc.destination);
+        src.start(0);
+      });
+    }).then(function (out) { return AF.normalize(out); });
+  };
+
+  /* ── M4A(AAC) — MediaRecorder가 audio/mp4를 지원할 때만 ── */
+  AF.m4aMime = function () {
+    if (!window.MediaRecorder || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+    var list = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/x-m4a'];
+    for (var i = 0; i < list.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+    }
+    return '';
+  };
+  AF.m4aBlob = function (buffer, onProgress) {
+    var mime = AF.m4aMime();
+    if (!mime) return Promise.reject(new Error('m4a-unavailable'));
+    return new Promise(function (resolve, reject) {
+      var ac = AF.ctx();
+      var src = ac.createBufferSource();
+      src.buffer = buffer;
+      var dest = ac.createMediaStreamDestination();
+      src.connect(dest);
+      var rec;
+      try { rec = new MediaRecorder(dest.stream, { mimeType: mime }); }
+      catch (e) { try { rec = new MediaRecorder(dest.stream); } catch (e2) { reject(new Error('m4a-unavailable')); return; } }
+      var chunks = [];
+      var timer = 0;
+      var done = false;
+      function cleanup() {
+        if (timer) clearInterval(timer);
+        try { src.disconnect(); } catch (e) {}
+        try { dest.disconnect(); } catch (e) {}
+      }
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onerror = function (e) { if (done) return; done = true; cleanup(); reject((e && e.error) || new Error('m4a')); };
+      rec.onstop = function () {
+        if (done) return; done = true; cleanup();
+        var blob = new Blob(chunks, { type: mime.split(';')[0] });
+        if (blob.size) resolve(blob); else reject(new Error('m4a'));
+      };
+      var t0 = ac.currentTime;
+      timer = setInterval(function () {
+        if (onProgress) onProgress(Math.max(0, Math.min(1, (ac.currentTime - t0) / Math.max(0.05, buffer.duration))));
+      }, 150);
+      src.onended = function () { try { rec.stop(); } catch (e) {} };
+      try { rec.start(100); } catch (e) { done = true; cleanup(); reject(new Error('m4a-unavailable')); return; }
+      try { src.start(0); } catch (e) { done = true; cleanup(); reject(new Error('m4a')); }
+    });
+  };
+
+  var _afEncode = AF.encode;
+  AF.encode = function (buffer, format, kbps, onProgress) {
+    if (format === 'm4a') return AF.m4aBlob(buffer, onProgress);
+    return _afEncode(buffer, format, kbps, onProgress);
+  };
+
+  /* ── 토스트 ─────────────────────────────────────────── */
+  AF.toast = function (msg, isErr) {
+    if (!msg) return;
+    var el = document.getElementById('af-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'af-toast';
+      el.className = 'af-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.toggle('is-error', !!isErr);
+    el.classList.add('is-show');
+    clearTimeout(AF._toastTimer);
+    AF._toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 3200);
+  };
+
+  /* ── 도구 간 바로 보내기(핸드오프) — IndexedDB(af_handoff) + sessionStorage 폴백 ── */
+  var HD_DB = 'af_handoff', HD_STORE = 'files', HD_TTL = 60 * 60 * 1000, HD_MAX_FALLBACK = 4500000;
+  var hdSrc = null, hdBusy = false;
+
+  function hdOpen() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error('no-idb')); return; }
+      var req;
+      try { req = window.indexedDB.open(HD_DB, 1); } catch (e) { reject(e); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(HD_STORE)) db.createObjectStore(HD_STORE, { keyPath: 'id' });
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('idb-open')); };
+      req.onblocked = function () { reject(new Error('idb-blocked')); };
+    });
+  }
+
+  function hdReq(mode, run) {
+    return hdOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx;
+        try { tx = db.transaction(HD_STORE, mode); } catch (e) { db.close(); reject(e); return; }
+        var store = tx.objectStore(HD_STORE);
+        var out;
+        try { out = run(store); } catch (e2) { db.close(); reject(e2); return; }
+        tx.oncomplete = function () { db.close(); resolve(out && out.result); };
+        tx.onerror = function () { db.close(); reject(tx.error || new Error('idb-tx')); };
+        tx.onabort = function () { db.close(); reject(tx.error || new Error('idb-abort')); };
+      });
+    });
+  }
+
+  function hdPurge() {
+    var limit = Date.now() - HD_TTL;
+    return hdReq('readwrite', function (store) {
+      var req = store.openCursor();
+      req.onsuccess = function () {
+        var cur = req.result;
+        if (!cur) return;
+        if (!cur.value || (cur.value.at || 0) < limit) cur.delete();
+        cur.continue();
+      };
+      return req;
+    }).catch(function () {});
+    try {
+      for (var i = sessionStorage.length - 1; i >= 0; i--) {
+        var k = sessionStorage.key(i);
+        if (k && k.indexOf('af_handoff:') === 0) {
+          try {
+            var rec = JSON.parse(sessionStorage.getItem(k) || 'null');
+            if (!rec || (rec.at || 0) < limit) sessionStorage.removeItem(k);
+          } catch (e) { sessionStorage.removeItem(k); }
+        }
+      }
+    } catch (e2) {}
+  }
+  hdPurge();
+
+  function blobToDataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result || '')); };
+      fr.onerror = function () { reject(fr.error || new Error('read')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  function dataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl).split(',');
+    var meta = parts[0] || '';
+    var mime = (meta.match(/^data:([^;]+)/) || [])[1] || 'application/octet-stream';
+    var bin = atob(parts[1] || '');
+    var len = bin.length, arr = new Uint8Array(len);
+    for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  AF.handoffPut = function (blob, name) {
+    var id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    var rec = {
+      id: id, at: Date.now(), name: name || 'audio',
+      type: blob.type || 'application/octet-stream', size: blob.size, blob: blob
+    };
+    var idb;
+    try { idb = hdReq('readwrite', function (store) { return store.put(rec); }); }
+    catch (e) { idb = Promise.reject(e); }
+    return idb.then(function () {
+      hdPurge();
+      return id;
+    }).catch(function () {
+      return blobToDataUrl(blob).then(function (dataUrl) {
+        if (dataUrl.length > HD_MAX_FALLBACK) throw new Error('handoff-too-large');
+        try {
+          sessionStorage.setItem('af_handoff:' + id, JSON.stringify({
+            id: id, at: Date.now(), name: rec.name, type: rec.type, dataUrl: dataUrl
+          }));
+        } catch (e2) { throw new Error('handoff-storage'); }
+        return id;
+      });
+    });
+  };
+
+  AF.handoffGet = function (id) {
+    if (!id) return Promise.resolve(null);
+    var raw = null;
+    try { raw = sessionStorage.getItem('af_handoff:' + id); } catch (e) {}
+    if (raw) {
+      try {
+        var rec = JSON.parse(raw);
+        sessionStorage.removeItem('af_handoff:' + id);
+        if (rec && rec.dataUrl) return Promise.resolve({ name: rec.name, type: rec.type, blob: dataUrlToBlob(rec.dataUrl) });
+      } catch (e2) {}
+    }
+    return hdReq('readonly', function (store) { return store.get(id); }).then(function (rec2) {
+      if (!rec2 || !rec2.blob) return null;
+      hdReq('readwrite', function (store) { return store.delete(id); }).catch(function () {});
+      return { name: rec2.name, type: rec2.type, blob: rec2.blob };
+    }).catch(function () { return null; });
+  };
+
+  AF.handoffReady = function (blob, name) {
+    hdSrc = (blob && blob.size) ? { blob: blob, name: name || 'audio' } : null;
+  };
+
+  function hdInitChips() {
+    AF.$$('.handoff-chip').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!hdSrc) { e.preventDefault(); return; }
+        e.preventDefault();
+        if (hdBusy) return;
+        hdBusy = true;
+        var href = a.getAttribute('href') || '';
+        AF.handoffPut(hdSrc.blob, hdSrc.name).then(function (id) {
+          var sep = href.indexOf('?') >= 0 ? '&' : '?';
+          window.location.href = href + sep + 'h=' + encodeURIComponent(id);
+        }).catch(function (err) {
+          hdBusy = false;
+          console.warn('[AudioFeather] handoff failed', err);
+          AF.toast(AF.t('handoff.fail'), true);
+        });
+      });
+    });
+  }
+  hdInitChips();
+
+  AF.consumeHandoff = function (onFile) {
+    var id = '';
+    try { id = new URLSearchParams(window.location.search).get('h') || ''; } catch (e) {}
+    if (!id) return Promise.resolve(false);
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.delete('h');
+      window.history.replaceState(null, '', url.pathname + (url.search || '') + (url.hash || ''));
+    } catch (e2) {}
+    return AF.handoffGet(id).then(function (rec) {
+      if (!rec || !rec.blob) { AF.toast(AF.t('handoff.notFound'), true); return false; }
+      var file;
+      try { file = new File([rec.blob], rec.name || 'audio', { type: rec.type || rec.blob.type || 'audio/wav' }); }
+      catch (e3) { file = rec.blob; try { file.name = rec.name || 'audio'; } catch (e4) {} }
+      onFile(file);
+      AF.toast(AF.t('handoff.received'));
+      return true;
+    }).catch(function () {
+      AF.toast(AF.t('handoff.notFound'), true);
+      return false;
+    });
+  };
 })();

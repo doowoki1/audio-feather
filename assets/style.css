@@ -540,3 +540,85 @@ p { margin: 0 0 12px; }
 .foot-legal { margin-top: 20px; padding-top: 16px; border-top: 1px solid #2e2866; }
 .foot-lang { margin-top: 8px; }
 .foot-copy { margin: 14px 0 0; font-size: 12px; color: #8f89cf; }
+
+/* ── v1.1.0: 신규 도구 색상 ─────────────────────────── */
+.tone-9 { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+.tone-10 { background: linear-gradient(135deg, #4338ca, #0ea5e9); }
+.tone-11 { background: linear-gradient(135deg, #be185d, #f43f5e); }
+.tone-12 { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+
+/* ── 자르기 모드 전환 · 파형 확대 ──────────────────── */
+.mode-toggle { display: inline-flex; gap: 4px; padding: 3px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); flex-wrap: wrap; }
+.mode-btn {
+  border: 1px solid transparent; background: transparent; color: var(--ink-2);
+  border-radius: 9px; padding: 6px 11px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.mode-btn:hover { color: var(--brand-ink); }
+.mode-btn[aria-pressed="true"] { background: var(--card); border-color: var(--brand-line); color: var(--brand-ink); box-shadow: var(--shadow); }
+.zoom-group { display: inline-flex; gap: 4px; align-items: center; }
+.zoom-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+.zoom-btn {
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2);
+  border-radius: 8px; padding: 4px 9px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--mono);
+}
+.zoom-btn:hover { border-color: var(--brand-line); color: var(--brand-ink); }
+.zoom-btn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.zoom-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.zoom-bar span { font-size: 12px; font-weight: 700; color: var(--muted); flex: 0 0 auto; }
+.zoom-bar .range { flex: 1 1 auto; }
+.editor-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ── 결과 → 다음 작업으로 바로 보내기 (핸드오프) ────── */
+.handoff { margin-top: 14px; padding-top: 13px; border-top: 1px dashed var(--line-2); }
+.handoff-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+.handoff-title small { font-weight: 600; color: var(--muted); margin-left: 6px; }
+.handoff-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.handoff-chip {
+  display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+  border: 1px solid var(--brand-line); background: var(--brand-soft); color: var(--brand-ink);
+  border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.handoff-chip::after { content: "→"; font-size: 11px; opacity: .7; }
+.handoff-chip:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* ── 이펙트 프리셋 카드 ────────────────────────────── */
+.fx-list { display: grid; gap: 7px; }
+.fx-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2);
+  border-radius: 12px; padding: 9px 12px; font: inherit; cursor: pointer;
+}
+.fx-card strong { font-size: 13.5px; }
+.fx-card small { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.fx-card:hover { border-color: var(--brand-line); }
+.fx-card[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand); }
+.fx-card[aria-pressed="true"] small { color: var(--brand-ink); opacity: .8; }
+
+/* ── 무음 제거 파형 ─────────────────────────────────── */
+.silence-wrap { cursor: default; }
+.silence-legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 2px 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+.silence-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.silence-legend .lg-keep { background: #4338ca; }
+.silence-legend .lg-cut { background: rgba(251, 111, 92, .55); }
+
+/* ── 토스트 ─────────────────────────────────────────── */
+.af-toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+  background: var(--deep); color: #fff; font-size: 13.5px; font-weight: 700;
+  padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow-lift);
+  opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 200; max-width: 90vw; text-align: center;
+}
+.af-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+.af-toast.is-error { background: #8f1d14; }
+
+/* ── 인기 조합 안내 (홈 · 도구 페이지) ─────────────── */
+.combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.combo-card {
+  display: flex; flex-direction: column; gap: 3px; padding: 13px 15px; border-radius: 13px;
+  background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink);
+  box-shadow: var(--shadow); transition: transform .12s, border-color .12s, box-shadow .12s;
+}
+.combo-card:hover { transform: translateY(-1px); border-color: var(--brand-line); box-shadow: var(--shadow-lift); color: var(--ink); }
+.combo-card strong { font-size: 14px; letter-spacing: -.01em; }
+.combo-card span { font-size: 12.5px; color: var(--muted); }
+.combo-card .combo-go { font-size: 12px; font-weight: 700; color: var(--brand); margin-top: 3px; }

@@ -155,7 +155,7 @@
       }
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onerror = function (e) {
-        console.warn('[AudioFeather] recorder error', e);
+        console.warn('[MP3Feather] recorder error', e);
         releaseStream();
         setPhase('idle');
         st(status, t('rec.disconnected'), 'error');
@@ -178,7 +178,7 @@
       tickTimer();
       if (analyser) rafId = requestAnimationFrame(meterLoop);
     }).catch(function (e) {
-      console.warn('[AudioFeather] getUserMedia failed', e);
+      console.warn('[MP3Feather] getUserMedia failed', e);
       var name = e && e.name;
       if (name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'OverconstrainedError') st(status, t('rec.nomedia'), 'error');
       else if (name === 'SecurityError') st(status, t('rec.insecure'), 'error');
@@ -244,7 +244,7 @@
       st(status, t('rec.recorded', buf.duration.toFixed(1)), 'ok');
       editor.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function (e) {
-      console.warn('[AudioFeather] decode recording failed', e);
+      console.warn('[MP3Feather] decode recording failed', e);
       setPhase('idle');
       st(status, t('err.decode'), 'error');
     });
@@ -301,7 +301,7 @@
       st(status, t('msg.done'), 'ok');
       resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function (e) {
-      console.warn('[AudioFeather] save recording failed', e);
+      console.warn('[MP3Feather] save recording failed', e);
       st(status, e && e.message === 'mp3-unavailable' ? t('err.mp3') : t('err.encode'), 'error');
     }).then(function () {
       state.busy = false; applyBtn.disabled = !state.buffer;
@@ -332,7 +332,7 @@
       st(status, t('handoff.received'), 'ok');
       editor.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function (e) {
-      console.warn('[AudioFeather] handoff decode failed', e);
+      console.warn('[MP3Feather] handoff decode failed', e);
       st(status, t('err.decode'), 'error');
     });
   });

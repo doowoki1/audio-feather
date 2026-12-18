@@ -1,12 +1,12 @@
 {
-  "name": "AudioFeather — 무료 오디오 도구 14종",
-  "short_name": "AudioFeather",
+  "name": "MP3Feather — 무료 오디오 도구 14종",
+  "short_name": "MP3Feather",
   "description": "MP3 자르기·변환·압축·벨소리·무음 제거·이펙트·태그 편집·10밴드 이퀄라이저까지 무료 오디오 도구 14종. 서버 전송 없이 브라우저에서 바로 처리됩니다.",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f6fc",
+  "background_color": "#f5f5fb",
   "theme_color": "#312e81",
   "icons": [
     {

@@ -57,7 +57,7 @@
       st(status, '', '');
       updateUI();
     }).catch(function (e) {
-      console.warn('[AudioFeather] decode failed', e);
+      console.warn('[MP3Feather] decode failed', e);
       infoDur.textContent = '-';
       st(status, t('err.decode'), 'error');
     });
@@ -83,7 +83,7 @@
       if (!state.previewing) return;
       AF.playBuffer(buf, { onEnd: function () { state.previewing = false; previewBtn.textContent = t('preview.play'); } });
     }).catch(function (e) {
-      console.warn('[AudioFeather] preview failed', e);
+      console.warn('[MP3Feather] preview failed', e);
       state.previewing = false; previewBtn.textContent = t('preview.play');
       st(status, t('err.general'), 'error');
     });
@@ -125,7 +125,7 @@
         resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
     }).catch(function (e) {
-      console.warn('[AudioFeather] speed change failed', e);
+      console.warn('[MP3Feather] speed change failed', e);
       st(status, e && e.message === 'mp3-unavailable' ? t('err.mp3') : t('err.general'), 'error');
     }).then(function () {
       state.busy = false; applyBtn.disabled = !state.buffer; previewBtn.disabled = !state.buffer;

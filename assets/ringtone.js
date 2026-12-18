@@ -150,7 +150,7 @@
       st(status, '', '');
       editor.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function (e) {
-      console.warn('[AudioFeather] decode failed', e);
+      console.warn('[MP3Feather] decode failed', e);
       st(status, t('err.decode'), 'error');
     });
   }
@@ -207,7 +207,7 @@
         resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       })
       .catch(function (e) {
-        console.warn('[AudioFeather] ringtone failed', e);
+        console.warn('[MP3Feather] ringtone failed', e);
         var msg = t('err.encode');
         if (e && e.message === 'mp3-unavailable') msg = t('err.mp3');
         else if (e && e.message === 'm4a-unavailable') msg = t('ring.m4aUnsupported');

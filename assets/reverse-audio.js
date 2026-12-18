@@ -45,7 +45,7 @@
       applyBtn.disabled = false; previewBtn.disabled = false;
       st(status, '', '');
     }).catch(function (e) {
-      console.warn('[AudioFeather] decode failed', e);
+      console.warn('[MP3Feather] decode failed', e);
       infoDur.textContent = '-';
       st(status, t('err.decode'), 'error');
     });
@@ -88,7 +88,7 @@
         resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       })
       .catch(function (e) {
-        console.warn('[AudioFeather] reverse failed', e);
+        console.warn('[MP3Feather] reverse failed', e);
         st(status, e && e.message === 'mp3-unavailable' ? t('err.mp3') : t('err.encode'), 'error');
       })
       .then(function () { state.busy = false; applyBtn.disabled = false; });

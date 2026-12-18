@@ -1,4 +1,4 @@
-/* AudioFeather — 공통 스타일
+/* MP3Feather — 공통 스타일
    컨셉: 딥 인디고·바이올렛 + 코랄 포인트, 가볍고 깔끔한 오디오 워크벤치 */
 :root {
   --bg: #f6f6fc;
@@ -747,3 +747,191 @@ kbd {
 .batch-cta-box h2 { margin: 0 0 4px; font-size: 18px; }
 .batch-cta-box p { margin: 0; font-size: 13.5px; color: var(--ink-2); max-width: 720px; }
 .batch-cta-box .btn { flex: 0 0 auto; text-decoration: none; }
+
+/* ════════════════════════════════════════════════════════════
+   v1.3.0 — MP3Feather 브랜드 리브랜딩 · 디자인 폴리시
+   딥 인디고·바이올렛 + 코랄 포인트, ImgFeather 남매 사이트 톤
+   ════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #f5f5fb;
+  --bg-2: #ebedfa;
+  --line: #e3e1f4;
+  --brand-line: #c3c5fb;
+  --radius: 15px;
+  --radius-lg: 20px;
+  --shadow-lift: 0 2px 4px rgba(23, 19, 58, .04), 0 20px 38px -24px rgba(23, 19, 58, .55);
+  --shadow-glow: 0 12px 26px -14px rgba(67, 56, 202, .72);
+}
+
+body {
+  background:
+    radial-gradient(1100px 520px at 88% -8%, rgba(251, 111, 92, .10), transparent 62%),
+    radial-gradient(900px 560px at 6% -4%, rgba(109, 40, 217, .10), transparent 60%),
+    var(--bg);
+  background-repeat: no-repeat;
+  line-height: 1.64;
+}
+
+/* ── 상단 띠 · 헤더 ─────────────────────────────────── */
+.topline { background: linear-gradient(90deg, #15113a 0%, #231a63 55%, #3a237f 100%); letter-spacing: .012em; }
+.topline b { color: #ffc1b5; }
+.site-header { box-shadow: 0 12px 30px -26px rgba(23, 19, 58, .7); border-bottom-color: rgba(207, 204, 235, .85); }
+.nav-bar { min-height: 66px; padding: 11px 20px; gap: 8px 16px; }
+.brand { font-size: 18.5px; gap: 10px; letter-spacing: -.035em; }
+.brand-mark {
+  width: 35px; height: 35px; border-radius: 11px;
+  background: linear-gradient(135deg, #4338ca 0%, #6d28d9 58%, #3b1d9e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 8px 18px -8px rgba(67, 56, 202, .8);
+  position: relative; overflow: hidden;
+}
+.brand-mark::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 110% at 88% 4%, rgba(251, 111, 92, .6), transparent 58%);
+}
+.brand-mark svg { position: relative; z-index: 1; }
+.brand small {
+  font-weight: 700; font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+  margin-left: 3px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(238, 240, 255, .92); border: 1px solid var(--line);
+}
+@media (max-width: 640px) { .brand small { font-size: 10.5px; padding: 2px 7px; } }
+.nav-dd-btn, .nav-link { border-radius: 11px; }
+.lang-switch { background: #fff; box-shadow: 0 1px 2px rgba(23, 19, 58, .05); }
+
+/* ── 버튼 · 드롭 영역 · 패널 ─────────────────────────── */
+.btn { border-radius: 12px; }
+.btn-primary { box-shadow: var(--shadow-glow); }
+.btn-primary:hover:not([disabled]) { box-shadow: 0 14px 28px -14px rgba(67, 56, 202, .9); }
+.panel {
+  border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: 0 1px 2px rgba(23, 19, 58, .04), 0 12px 28px -28px rgba(23, 19, 58, .55);
+}
+.drop {
+  border-radius: 18px; padding: 34px 18px;
+  background: linear-gradient(180deg, #fcfcff 0%, var(--brand-soft) 100%);
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.drop:hover, .drop.is-drag { box-shadow: inset 0 0 0 1px var(--brand-line); }
+.drop .ico { width: 58px; height: 58px; border-radius: 17px; }
+.drop-pill { background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow-glow); padding: 8px 20px; }
+.hero-cta .btn { padding: 12px 20px; font-size: 15px; }
+
+/* ── 페이지 헤드 · 섹션 타이포 ───────────────────────── */
+.page-head { padding: 34px 0 8px; }
+.page-head h1 { font-size: clamp(27px, 4vw, 38px); letter-spacing: -.04em; }
+.page-head .lead { font-size: 16px; line-height: 1.66; }
+.home-sec { padding: 38px 0 4px; }
+.section { padding: 32px 0 4px; }
+.sec-head { align-items: flex-end; margin-bottom: 16px; }
+.sec-head h2, .section > h2 {
+  position: relative; padding-left: 14px; font-size: 24px; letter-spacing: -.03em;
+}
+.sec-head h2::before, .section > h2::before {
+  content: ""; position: absolute; left: 0; top: .16em; bottom: .16em; width: 4px; border-radius: 999px;
+  background: linear-gradient(180deg, var(--coral), var(--brand-2));
+}
+.sec-head p { font-size: 13.5px; }
+
+/* ── 홈 히어로 ──────────────────────────────────────── */
+.hero { gap: 38px; padding: 48px 0 16px; }
+@media (max-width: 880px) { .hero { padding-top: 30px; gap: 24px; } }
+.hero-badge {
+  padding: 6px 14px; margin-bottom: 16px;
+  background: linear-gradient(135deg, #eef0ff, #f5f1ff);
+  box-shadow: 0 8px 18px -14px rgba(67, 56, 202, .55);
+}
+.hero h1 { font-size: clamp(32px, 5.4vw, 56px); line-height: 1.1; letter-spacing: -.05em; margin-bottom: 14px; }
+.hero h1 em { background: linear-gradient(100deg, var(--brand) 8%, var(--brand-2) 50%, var(--coral-2) 96%); -webkit-background-clip: text; background-clip: text; }
+.hero .lead { font-size: 17px; line-height: 1.68; max-width: 590px; margin-bottom: 22px; }
+.hero-cta { gap: 12px; }
+.hero-art {
+  position: relative; overflow: hidden; padding: 26px 24px 18px; border-radius: 26px;
+  background: radial-gradient(120% 140% at 100% 0%, #4a37b8 0%, var(--deep-2) 48%, var(--deep) 100%);
+  box-shadow: 0 28px 56px -30px rgba(23, 19, 58, .75), inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+.hero-art::before {
+  content: ""; position: absolute; width: 280px; height: 280px; right: -100px; top: -120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 111, 92, .45), transparent 68%); pointer-events: none;
+}
+.hero-art svg { position: relative; }
+.hero-art .art-cap {
+  position: relative; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+/* ── 도구 카드 · 인기 조합 · 포맷 카드 ──────────────── */
+.tools-grid { gap: 16px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.tool-card {
+  position: relative; overflow: hidden; gap: 9px; padding: 20px 20px 18px; border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(23, 19, 58, .04);
+}
+.tool-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; opacity: 0; transition: opacity .15s;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2), var(--coral));
+}
+.tool-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.tool-card:hover::before { opacity: 1; }
+.tool-card .tool-ico { width: 48px; height: 48px; border-radius: 14px; box-shadow: 0 8px 16px -10px rgba(23, 19, 58, .55); }
+.tool-card h3 { margin-top: 6px; font-size: 17px; letter-spacing: -.025em; }
+.tool-card p { font-size: 13.5px; line-height: 1.58; }
+.tool-open { margin-top: 4px; }
+.tool-card:hover .tool-open { color: var(--coral-2); }
+
+.combo-grid, .fmt-grid { gap: 12px; }
+.combo-card, .fmt-card { border-radius: 16px; padding: 15px 17px; }
+.combo-card:hover, .fmt-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.combo-card:hover .combo-go { color: var(--coral-2); }
+
+/* ── 이유 · 사용법 카드 ─────────────────────────────── */
+.why-grid, .how-grid { gap: 16px; }
+.why-card, .how-card {
+  border-radius: 20px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(23, 19, 58, .04);
+  transition: border-color .15s, box-shadow .15s;
+}
+.why-card:hover, .how-card:hover { border-color: var(--brand-line); box-shadow: var(--shadow-lift); }
+.how-card { padding-left: 62px; }
+.why-card .ico {
+  width: 42px; height: 42px; border-radius: 13px; border: 1px solid var(--brand-line);
+  background: linear-gradient(135deg, var(--brand-soft), #fff);
+}
+.how-num { width: 32px; height: 32px; border-radius: 11px; box-shadow: 0 8px 16px -10px rgba(67, 56, 202, .75); }
+
+/* ── 사용법 목록 · FAQ ──────────────────────────────── */
+.steps li { border-radius: 14px; padding: 14px 16px 14px 52px; }
+.steps li::before { left: 14px; top: 13px; width: 28px; height: 28px; border-radius: 10px; }
+.faq details { border-radius: 14px; padding: 0 17px; transition: border-color .15s, box-shadow .15s; }
+.faq details[open] { border-color: var(--brand-line); box-shadow: var(--shadow-lift); }
+.faq summary { padding: 15px 26px 15px 0; }
+
+/* ── 자매 사이트 배너 ───────────────────────────────── */
+.sister {
+  margin-top: 22px; padding: 26px; border-radius: 22px;
+  background: radial-gradient(130% 160% at 100% 0%, #4a37b8 0%, var(--deep-2) 44%, var(--deep) 100%);
+}
+.sister h2 { font-size: 20px; }
+.sister .btn { border-radius: 12px; padding: 11px 18px; }
+
+/* ── 푸터 ───────────────────────────────────────────── */
+.site-footer {
+  position: relative; margin-top: 56px; padding: 46px 0 30px; font-size: 13.5px;
+  background: linear-gradient(180deg, #1b1548 0%, var(--deep) 52%);
+}
+.site-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2) 55%, var(--coral));
+}
+.foot-top { gap: 34px; }
+.foot-brand .brand { font-size: 18px; }
+.foot-brand p { margin-top: 12px; color: #b0ace0; font-size: 13px; line-height: 1.62; }
+.foot-title { margin-bottom: 10px; letter-spacing: .09em; color: #9a94da; }
+.foot-links { gap: 8px 16px; }
+.foot-legal { margin-top: 26px; padding-top: 18px; border-top-color: rgba(255, 255, 255, .1); }
+.foot-lang { margin-top: 10px; }
+.foot-copy { margin-top: 16px; color: #8d87cc; }
+.site-footer .foot-brand .brand small {
+  background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); color: #c9c5f5;
+}
+@media (max-width: 640px) {
+  .site-footer { padding: 38px 0 26px; margin-top: 44px; }
+  .home-sec { padding-top: 30px; }
+}

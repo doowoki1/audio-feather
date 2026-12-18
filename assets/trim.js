@@ -1,4 +1,4 @@
-/* AudioFeather — 웨이브폼 구간 선택 UI (MP3 자르기 · 벨소리 · 녹음기 공용)
+/* MP3Feather — 웨이브폼 구간 선택 UI (MP3 자르기 · 벨소리 · 녹음기 공용)
    확대(1x/2x/4x/8x)와 보기 구간 이동을 지원합니다. */
 (function () {
   'use strict';

@@ -374,7 +374,7 @@
       st(status, t('tag.msg.loaded'), 'ok');
       editor.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function (e) {
-      console.warn('[AudioFeather] tag read failed', e);
+      console.warn('[MP3Feather] tag read failed', e);
       st(status, t('err.decode'), 'error');
     });
   }

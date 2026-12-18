@@ -219,7 +219,7 @@
       st(status, '', '');
       eqPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function (e) {
-      console.warn('[AudioFeather] decode failed', e);
+      console.warn('[MP3Feather] decode failed', e);
       infoDur.textContent = '-';
       st(status, t('err.decode'), 'error');
     });
@@ -260,7 +260,7 @@
         resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
     }).catch(function (e) {
-      console.warn('[AudioFeather] eq failed', e);
+      console.warn('[MP3Feather] eq failed', e);
       st(status, e && e.message === 'mp3-unavailable' ? t('err.mp3') : t('err.encode'), 'error');
     }).then(function () {
       state.busy = false; applyBtn.disabled = !state.buffer;

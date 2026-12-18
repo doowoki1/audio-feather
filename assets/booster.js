@@ -84,7 +84,7 @@
       st(status, '', '');
       updateUI();
     }).catch(function (e) {
-      console.warn('[AudioFeather] decode failed', e);
+      console.warn('[MP3Feather] decode failed', e);
       infoDur.textContent = '-';
       st(status, t('err.decode'), 'error');
     });
@@ -141,7 +141,7 @@
       st(status, t('msg.done'), 'ok');
       resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }).catch(function (e) {
-      console.warn('[AudioFeather] boost failed', e);
+      console.warn('[MP3Feather] boost failed', e);
       st(status, e && e.message === 'mp3-unavailable' ? t('err.mp3') : t('err.encode'), 'error');
     }).then(function () {
       state.busy = false; applyBtn.disabled = !state.buffer;

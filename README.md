@@ -1,4 +1,4 @@
-# AudioFeather 🎧
+# MP3Feather 🎧
 
 **브라우저 안에서만 끝내는 무료 오디오 도구 14종** — 서버비 0원, 100% 클라이언트 처리.
 도구끼리 파일을 다시 올리지 않고 이어서 작업하는 **도구 간 바로 보내기(Zero Re-upload)** 파이프라인과, 검색 수요가 높은 포맷 조합을 위한 **포맷별 전용 랜딩 페이지 6종**(한·영·일)을 제공합니다. (v1.2.0)
@@ -41,7 +41,7 @@
 
 ### 일괄 변환 + ZIP (v1.2.0, `audio-converter` · `compress-audio`)
 - 파일 선택·드래그 모두 여러 파일을 한 번에 받습니다(1개면 기존처럼 바로 다운로드).
-- 여러 개면 같은 설정으로 순서대로 변환하고, 순수 JS **ZIP 작성기**(`AF.zipBlob`, STORE + CRC32, UTF-8 파일 이름, 외부 라이브러리·CDN 없음)로 묶어 `audiofeather-audio.zip` / `audiofeather-compressed.zip`을 저장합니다. 목록의 각 행에서 개별 파일만 받거나 목록에서 뺄 수도 있습니다.
+- 여러 개면 같은 설정으로 순서대로 변환하고, 순수 JS **ZIP 작성기**(`AF.zipBlob`, STORE + CRC32, UTF-8 파일 이름, 외부 라이브러리·CDN 없음)로 묶어 `mp3feather-audio.zip` / `mp3feather-compressed.zip`을 저장합니다. 목록의 각 행에서 개별 파일만 받거나 목록에서 뺄 수도 있습니다.
 
 ## 처리 방식 (프라이버시)
 
@@ -103,5 +103,5 @@ python3 -m http.server 8000
 
 ## 라이선스
 
-- 사이트 코드·디자인: © 2026 AudioFeather
+- 사이트 코드·디자인: © 2026 MP3Feather
 - MP3 인코더: [lamejs](https://github.com/zhuker/lamejs) (LGPL-3.0) — `assets/vendor/lamejs-LICENSE.txt`

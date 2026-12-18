@@ -1,4 +1,4 @@
-/* AudioFeather — 헤더 메뉴 등 공통 동작 (엔진 없는 페이지에서도 로드) */
+/* MP3Feather — 헤더 메뉴 등 공통 동작 (엔진 없는 페이지에서도 로드) */
 (function () {
   'use strict';
   var dds = Array.prototype.slice.call(document.querySelectorAll('.nav-dd'));

@@ -1,4 +1,4 @@
-/* AudioFeather — 브라우저 로컬 오디오 엔진
+/* MP3Feather — 브라우저 로컬 오디오 엔진
    100% 클라이언트 처리: Web Audio API 디코딩/리샘플 + WAV 인코더 + lamejs MP3 인코더.
    모든 함수는 파일을 네트워크로 보내지 않습니다. */
 (function () {
@@ -1031,7 +1031,7 @@
           window.location.href = href + sep + 'h=' + encodeURIComponent(id);
         }).catch(function (err) {
           hdBusy = false;
-          console.warn('[AudioFeather] handoff failed', err);
+          console.warn('[MP3Feather] handoff failed', err);
           AF.toast(AF.t('handoff.fail'), true);
         });
       });

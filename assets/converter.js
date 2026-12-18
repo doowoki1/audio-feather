@@ -18,7 +18,7 @@
   var handoffBox = $('#handoff');
   var presetEl = $('#conv-preset');
 
-  var state = { items: [], busy: false, blob: null, outName: '', seq: 0, zipName: 'audiofeather-audio.zip' };
+  var state = { items: [], busy: false, blob: null, outName: '', seq: 0, zipName: 'mp3feather-audio.zip' };
 
   function fmtChanged() { brField.hidden = fmtSel.value !== 'mp3'; }
   fmtSel.addEventListener('change', fmtChanged);
@@ -180,7 +180,7 @@
       AF.decodeFile(it.file).then(function (buf) {
         it.buffer = buf; it.state = 'ready';
       }).catch(function (e) {
-        console.warn('[AudioFeather] decode failed', it.name, e);
+        console.warn('[MP3Feather] decode failed', it.name, e);
         it.error = t('err.decode'); it.state = 'error';
       }).then(function () {
         idx++;
@@ -239,7 +239,7 @@
         it.outBlob = blob; it.outName = nm; it.state = 'done';
         entries.push({ name: nm, blob: blob });
       }).catch(function (e) {
-        console.warn('[AudioFeather] convert failed', it.name, e);
+        console.warn('[MP3Feather] convert failed', it.name, e);
         it.error = (e && e.message === 'mp3-unavailable') ? t('err.mp3') : t('err.encode');
         it.state = 'error';
         failed++;
@@ -281,7 +281,7 @@
     st(status, t('msg.processing'), 'busy');
     var job = ready.length === 1 ? runSingle(ready[0], format, kbps) : runBatch(ready, format, kbps);
     job.catch(function (e) {
-      console.warn('[AudioFeather] convert failed', e);
+      console.warn('[MP3Feather] convert failed', e);
       st(status, e && e.message === 'mp3-unavailable' ? t('err.mp3') : t('err.encode'), 'error');
     }).then(function () {
       state.busy = false;

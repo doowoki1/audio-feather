@@ -17,7 +17,7 @@
   var resultCompare = $('#result-compare'), resultStats = $('#result-stats'), resultAudio = $('#result-audio'), resultDl = $('#result-dl');
   var handoffBox = $('#handoff');
 
-  var state = { items: [], busy: false, blob: null, outName: '', seq: 0, zipName: 'audiofeather-compressed.zip' };
+  var state = { items: [], busy: false, blob: null, outName: '', seq: 0, zipName: 'mp3feather-compressed.zip' };
 
   function fmtChanged() { brField.hidden = fmtSel.value !== 'mp3'; }
   fmtSel.addEventListener('change', fmtChanged);
@@ -155,7 +155,7 @@
       AF.decodeFile(it.file).then(function (buf) {
         it.buffer = buf; it.state = 'ready';
       }).catch(function (e) {
-        console.warn('[AudioFeather] decode failed', it.name, e);
+        console.warn('[MP3Feather] decode failed', it.name, e);
         it.error = t('err.decode'); it.state = 'error';
       }).then(function () {
         idx++;
@@ -233,7 +233,7 @@
         entries.push({ name: nm, blob: blob });
         origTotal += it.size; newTotal += blob.size;
       }).catch(function (e) {
-        console.warn('[AudioFeather] compress failed', it.name, e);
+        console.warn('[MP3Feather] compress failed', it.name, e);
         it.error = (e && e.message === 'mp3-unavailable') ? t('err.mp3') : t('err.encode');
         it.state = 'error';
         failed++;
@@ -278,7 +278,7 @@
     st(status, t('msg.processing'), 'busy');
     var job = ready.length === 1 ? runSingle(ready[0], cfg) : runBatch(ready, cfg);
     job.catch(function (e) {
-      console.warn('[AudioFeather] compress failed', e);
+      console.warn('[MP3Feather] compress failed', e);
       st(status, e && e.message === 'mp3-unavailable' ? t('err.mp3') : t('err.encode'), 'error');
     }).then(function () {
       state.busy = false;

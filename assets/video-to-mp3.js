@@ -144,7 +144,7 @@
         resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
     }).catch(function (e) {
-      console.warn('[AudioFeather] video extract failed', e);
+      console.warn('[MP3Feather] video extract failed', e);
       if (e && e.message === 'mp3-unavailable') st(status, t('err.mp3'), 'error');
       else st(status, t('err.decodeVideo'), 'error');
     }).then(function () {

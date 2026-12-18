@@ -111,7 +111,7 @@
         it.buffer = buf;
         it.file = null;
       }).catch(function (e) {
-        console.warn('[AudioFeather] decode failed', it.name, e);
+        console.warn('[MP3Feather] decode failed', it.name, e);
         it.error = t('err.decode');
         var pos = items.indexOf(it);
         if (pos >= 0) items.splice(pos, 1);
@@ -158,7 +158,7 @@
         resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
     }).catch(function (e) {
-      console.warn('[AudioFeather] join failed', e);
+      console.warn('[MP3Feather] join failed', e);
       st(status, e && e.message === 'mp3-unavailable' ? t('err.mp3') : t('err.general'), 'error');
     }).then(function () {
       state.busy = false; refreshTotals();

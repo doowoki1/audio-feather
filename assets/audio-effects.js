@@ -73,7 +73,7 @@
       applyBtn.disabled = false; previewBtn.disabled = false;
       st(status, '', '');
     }).catch(function (e) {
-      console.warn('[AudioFeather] decode failed', e);
+      console.warn('[MP3Feather] decode failed', e);
       infoDur.textContent = '-';
       st(status, t('err.decode'), 'error');
     });
@@ -141,7 +141,7 @@
         resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
     }).catch(function (e) {
-      console.warn('[AudioFeather] effect failed', e);
+      console.warn('[MP3Feather] effect failed', e);
       var msg = t('err.general');
       if (e && e.message === 'stereo-only') msg = t('fx.errMono');
       else if (e && e.message === 'mp3-unavailable') msg = t('err.mp3');

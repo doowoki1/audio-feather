@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-QR1JbWWbEmaSk4ZB4uhkK9FRq2C1Tk6+o5VFzJKIwLY=&#x27; &#x27;sha256-S4Y9n472G+zYy2QqTri+t1G9DhJVs0bdcq4nsxFHahk=&#x27; &#x27;sha256-e3d/Tpo2xpBAnjlllS4cN99LARvnin4Q+tQozNLvPZo=&#x27; &#x27;sha256-YcdlB99TSdubj6UT5uIp9IvzvUjOunaPm7WbWoyGUbo=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How to Reduce Background Noise in Recordings | MP3Feather</title>
+<meta name="description" content="Five recording tips to reduce background noise, plus the right order for spectral gate reduction, sensitivity, high-pass, low-pass and clarity settings.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MP3Feather">
+<meta property="og:title" content="How to Reduce Background Noise in Recordings | MP3Feather">
+<meta property="og:description" content="Five recording tips to reduce background noise, plus the right order for spectral gate reduction, sensitivity, high-pass, low-pass and clarity settings.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MP3Feather — Audio Tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Reduce Background Noise in Recordings | MP3Feather">
+<meta name="twitter:description" content="Five recording tips to reduce background noise, plus the right order for spectral gate reduction, sensitivity, high-pass, low-pass and clarity settings.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens if noise reduction is too strong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Breath and soft consonants disappear with the noise and the voice sounds underwater. Start at 12–18 dB and raise only as needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to select a silent section?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Quiet frames across the whole file are chosen automatically to build the per-band noise profile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I use high-pass and low-pass?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use high-pass 80–100 Hz for low rumble and low-pass 8–12 kHz for high hiss. Avoid cutting into the core range of speech."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I clean up an hour-long lecture?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Split it into 10–20 minute pieces first; noise removal then runs with less memory and is more stable."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Reduce Background Noise",
+  "name": "How to Reduce Background Noise in Recordings | MP3Feather",
+  "description": "Five recording tips to reduce background noise, plus the right order for spectral gate reduction, sensitivity, high-pass, low-pass and clarity settings.",
+  "inLanguage": "en",
+  "url": "https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html",
+  "mainEntityOfPage": "https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html",
+  "author": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "about": "Recording & noise"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "How to Reduce Background Noise in Recordings | MP3Feather",
+  "description": "Five recording tips to reduce background noise, plus the right order for spectral gate reduction, sensitivity, high-pass, low-pass and clarity settings.",
+  "url": "https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/en/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MP3Feather",
+      "item": "https://doowoki1.github.io/audio-feather/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://doowoki1.github.io/audio-feather/en/guides.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Reduce Background Noise: Recording Tips & Settings",
+      "item": "https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html"
+    }
+  ]
+}
+</script>
+</head>
+<body data-splitter="audio-splitter.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline"><div class="wrap"><span><b>0% uploaded · files never leave your device</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">No sign-up · Free · No size limits</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/en/" rel="noopener">Sister site ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>Audio Tools</small></a>
+    <nav class="nav-links" aria-label="Tool menu">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">Audio tools <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">Audio tools</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 Cutter</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">Video to MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">Audio Joiner</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">Audio Converter</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">Compress Audio</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">Volume Booster</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">Speed Changer</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">Voice Recorder</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">Ringtone Maker</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">Remove Silence</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">Audio Effects</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">Reverse Audio</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 Tag Editor</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10-Band Equalizer</span></a><a href="noise-remover.html"><span class="dd-ico tone-15" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M6.5 7.5v9M10 4.5v15M13.5 9v6"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></span><span class="dd-label">Noise Remover</span></a><a href="voice-changer.html"><span class="dd-ico tone-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3" width="7" height="11" rx="3.5"/><path d="M4.5 11a6.5 6.5 0 0 0 13 0M11 17v3.5M8 20.5h6"/><path d="M19 3.5v4M17 5.5h4"/></svg></span><span class="dd-label">Voice Changer</span></a><a href="audio-splitter.html"><span class="dd-ico tone-17" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="7" height="12" rx="1.5"/><rect x="14" y="6" width="7" height="12" rx="1.5"/><path d="M12 3.5v17" stroke-dasharray="2.2 2.4"/></svg></span><span class="dd-label">Audio Splitter</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">Guides</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a class="lang-link" href="../guide-reduce-background-noise.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link is-on" href="guide-reduce-background-noise.html" hreflang="en" lang="en" aria-current="true"><span class="lg-full">EN</span></a><a class="lang-link" href="../ja/guide-reduce-background-noise.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">MP3Feather</a> › <a href="guides.html">Guides</a> › <span>How to Reduce Background Noise: Recording Tips & Settings</span></p>
+    <span class="guide-kicker">Recording & noise · 5 min read</span>
+    <h1>How to Reduce Background Noise</h1>
+    <p class="lead">Where you record matters more than post-processing. Here are five recording tips and the order to adjust a spectral gate.</p>
+  </div>
+  <article class="doc guide-body">
+<h2>Why background noise gets in the way</h2><p>Even noise quieter than the voice — air conditioning, a fan, hiss, low rumble — makes speech harder to follow, especially when it falls in the same range as the voice (500 Hz–3 kHz). Noise removal does not bring missing sound back; it <b>turns down noise where nobody is speaking and keeps the voice intact</b>.</p><h2>Five things to do while recording</h2><ol><li><b>Keep the mic 15–25 cm from your mouth.</b> A stronger voice lets you lower the background, and the voice stands out more.</li><li><b>Turn off the air conditioner or fan while recording.</b> The less there is, the easier the clean-up.</li><li><b>Close the window and use curtains or a desk.</b> Less room echo means noise is less noticeable.</li><li><b>Leave 2–3 seconds of silence at the start and end.</b> It gives the noise profile a clean section to learn from.</li><li><b>Record as 16-bit WAV when you can.</b> Cleaning up before any MP3 encoding avoids one round of loss.</li></ol><h2>Order for adjusting noise removal</h2><p>MP3Feather's <b>Background Noise Remover</b> uses a spectral gate. It picks quiet frames across the whole file to build a per-band noise profile, then keeps sounds above the profile and turns down the rest. You do not need to select a silent section.</p><ul><li><b>Noise reduction (dB)</b>: how far to turn down noise in quiet moments. Start at 12–18 dB and raise only if needed — above 24 dB the voice can sound underwater.</li><li><b>Sensitivity (dB)</b>: how far above the noise floor still counts as noise. Lower it to remove more cautiously.</li><li><b>High-pass (e.g. 80–100 Hz)</b>: removes low rumble from desks and wind.</li><li><b>Low-pass (e.g. 8–12 kHz)</b>: softens high hiss and sibilance.</li><li><b>Voice clarity boost (around 2.6 kHz)</b>: gently lifts consonants. Keep it within 3–6 dB so it does not get harsh.</li></ul><h2>Check with before and after</h2><p>Every time you change a setting, listen with <b>Play original</b>, <b>Play processed</b> and <b>Compare A/B</b>. Judge by whether the voice still sounds natural rather than by how high the number is.</p>
+  </article>
+<section class="home-sec" id="guide-tools">
+    <div class="sec-head"><h2>Tools used in this guide</h2><p>Open the tool that fits and process your file right away.</p></div>
+    <div class="fmt-grid"><a class="fmt-card" href="noise-remover.html"><span class="fmt-tag"><b class="to">Noise Remover</b></span><strong>Background Noise Remover</strong><span class="fmt-desc">Cut background noise and hiss with a spectral gate plus clarity boost</span></a><a class="fmt-card" href="background-noise-remover.html"><span class="fmt-tag"><b class="to">DENOISE</b></span><strong>Background Noise Remover</strong><span class="fmt-desc">Reduce background noise in recordings and interviews</span></a><a class="fmt-card" href="remove-silence.html"><span class="fmt-tag"><b class="to">Remove Silence</b></span><strong>Remove Silence Automatically</strong><span class="fmt-desc">Auto-trim dead air with threshold and minimum length</span></a><a class="fmt-card" href="volume-booster.html"><span class="fmt-tag"><b class="to">Volume Booster</b></span><strong>Volume Booster & Normalizer</strong><span class="fmt-desc">Gain boost, normalize and clipping protection limiter</span></a><a class="fmt-card" href="equalizer.html"><span class="fmt-tag"><b class="to">10-Band Equalizer</b></span><strong>10-Band Audio Equalizer</strong><span class="fmt-desc">Shape 31 Hz–16 kHz in ten bands with six presets and live preview</span></a></div>
+  </section>
+<section class="section">
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details open><summary>What happens if noise reduction is too strong?</summary><p>Breath and soft consonants disappear with the noise and the voice sounds underwater. Start at 12–18 dB and raise only as needed.</p></details>
+<details><summary>Do I need to select a silent section?</summary><p>No. Quiet frames across the whole file are chosen automatically to build the per-band noise profile.</p></details>
+<details><summary>When should I use high-pass and low-pass?</summary><p>Use high-pass 80–100 Hz for low rumble and low-pass 8–12 kHz for high hiss. Avoid cutting into the core range of speech.</p></details>
+<details><summary>Can I clean up an hour-long lecture?</summary><p>Split it into 10–20 minute pieces first; noise removal then runs with less memory and is more stable.</p></details>
+</div>
+</section>
+<p class="guide-back"><a href="guides.html">← All guides</a></p>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">Sister site</span><h2>ImgFeather — 29 free image & PDF tools</h2><p>Image compression, conversion and HEIC plus PDF merge, compress, sign and OCR — 29 tools in all. Like MP3Feather, every file is processed in your browser and never uploaded.</p></div>
+  <a class="btn" href="https://imgfeather.com/en/" target="_blank" rel="noopener noreferrer">Visit imgfeather.com ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>Audio Tools</small></a><p>Seventeen free audio tools that run only in your browser. Files are never uploaded.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">Audio tools</p><nav class="foot-links" aria-label="Audio tools"><a href="mp3-cutter.html">MP3 Cutter</a><a href="video-to-mp3.html">Video to MP3</a><a href="audio-joiner.html">Audio Joiner</a><a href="audio-converter.html">Audio Converter</a><a href="compress-audio.html">Compress Audio</a><a href="volume-booster.html">Volume Booster</a><a href="speed-changer.html">Speed Changer</a><a href="voice-recorder.html">Voice Recorder</a><a href="ringtone-maker.html">Ringtone Maker</a><a href="remove-silence.html">Remove Silence</a><a href="audio-effects.html">Audio Effects</a><a href="reverse-audio.html">Reverse Audio</a><a href="tag-editor.html">MP3 Tag Editor</a><a href="equalizer.html">10-Band Equalizer</a><a href="noise-remover.html">Noise Remover</a><a href="voice-changer.html">Voice Changer</a><a href="audio-splitter.html">Audio Splitter</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="Legal"><a href="guides.html">Guides</a><span aria-hidden="true">·</span><a href="privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="terms.html">Terms of Use</a><span aria-hidden="true">·</span><a href="contact.html">Contact</a><span aria-hidden="true">·</span><a href="contact.html#ad">Advertising & partnerships</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/en/" rel="noopener">Sister site · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="Language"><a href="../guide-reduce-background-noise.html" hreflang="ko" lang="ko">Korean</a><span aria-hidden="true">·</span><a href="guide-reduce-background-noise.html" hreflang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a href="../ja/guide-reduce-background-noise.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 MP3Feather · Everything runs in your browser.</p>
+ </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

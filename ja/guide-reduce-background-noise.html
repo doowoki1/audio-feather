@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-WsCJ+usYV1c8Nln+adpK59ighCRJaBlNKX4NwRafxKM=&#x27; &#x27;sha256-+/F7q+lByP+FLtEmsCnUKihY/wpP0sJK/j0FGwsE0EE=&#x27; &#x27;sha256-3wDmD84oGoSVULDM1r01MZsiqFpuOj8nwJ8Bl2Pjs4E=&#x27; &#x27;sha256-P3xoCeHwAflVKVPPYDu4i+MNJc0dLvcEwuTc7iBzvoM=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>背景ノイズを減らす方法 — 録音のコツ・ノイズ除去設定 | MP3Feather</title>
+<meta name="description" content="録音時に背景ノイズを減らす 5 つのコツと、スペクトラルゲートの減衰量・感度・ハイパス・ローパス・明瞭度の設定手順をまとめました。">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MP3Feather">
+<meta property="og:title" content="背景ノイズを減らす方法 — 録音のコツ・ノイズ除去設定 | MP3Feather">
+<meta property="og:description" content="録音時に背景ノイズを減らす 5 つのコツと、スペクトラルゲートの減衰量・感度・ハイパス・ローパス・明瞭度の設定手順をまとめました。">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MP3Feather — 音声ツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="背景ノイズを減らす方法 — 録音のコツ・ノイズ除去設定 | MP3Feather">
+<meta name="twitter:description" content="録音時に背景ノイズを減らす 5 つのコツと、スペクトラルゲートの減衰量・感度・ハイパス・ローパス・明瞭度の設定手順をまとめました。">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ノイズ除去を強くしすぎるとどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "息づかいや弱い子音も声と一緒に消え、水中のように聞こえます。12〜18 dB から始めて、必要な分だけ上げましょう。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "無音区間を自分で選ぶ必要はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。ファイル全体から静かなフレームを自動で選び、帯域ごとのノイズプロファイルを作ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ハイパス・ローパスはどんなときに使いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "低いゴロゴロ音にはハイパス 80〜100 Hz、高いヒスにはローパス 8〜12 kHz を試してください。話し声の中心帯域には触れないよう注意します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1 時間の講義録音も整えられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "分割ツールで 10〜20 分ずつに分けてからノイズ除去すると、メモリの負担が減って安定します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ノイズ除去のあとに音量をそろえたいときは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ノイズ除去で保存したファイルを音量アップ・ノーマライズのページに渡すと、ピークを -1 dBFS にそろえて聞きやすくできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ステレオとモノラルで結果は変わりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "スペクトラルゲートはチャンネルごとに適用されるため、どちらでも動作します。モノラルのほうがメモリ使用量は少なくなります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ノイズフロアが -60 dBFS より低いのに、ノイズが気になります。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ノイズフロアは最も静かな 10% の区間の音量です。話し声の途中に混ざるノイズは数値に表れにくいため、ビフォー・アフター比較で実際に聴いて判断してください。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "背景ノイズを減らす方法",
+  "name": "背景ノイズを減らす方法 — 録音のコツ・ノイズ除去設定 | MP3Feather",
+  "description": "録音時に背景ノイズを減らす 5 つのコツと、スペクトラルゲートの減衰量・感度・ハイパス・ローパス・明瞭度の設定手順をまとめました。",
+  "inLanguage": "ja",
+  "url": "https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html",
+  "mainEntityOfPage": "https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html",
+  "author": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "about": "録音・ノイズ"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "背景ノイズを減らす方法 — 録音のコツ・ノイズ除去設定 | MP3Feather",
+  "description": "録音時に背景ノイズを減らす 5 つのコツと、スペクトラルゲートの減衰量・感度・ハイパス・ローパス・明瞭度の設定手順をまとめました。",
+  "url": "https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/ja/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MP3Feather",
+      "item": "https://doowoki1.github.io/audio-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ガイド",
+      "item": "https://doowoki1.github.io/audio-feather/ja/guides.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "背景ノイズを減らす方法 — 録音のコツとノイズ除去の設定",
+      "item": "https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html"
+    }
+  ]
+}
+</script>
+</head>
+<body data-splitter="audio-splitter.html">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>サーバー送信 0%・ファイルは端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">ログイン不要・無料・容量制限なし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>音声ツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">音声ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">音声ツール</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 カット</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">動画 → MP3 抽出</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">音声 結合</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">音声フォーマット変換</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">音声圧縮</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">音量アップ・ノーマライズ</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">速度・ピッチ調整</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">Web 音声レコーダー</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">着信音メーカー</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">無音を除去</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">音声エフェクト</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">音声を逆再生</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 タグ編集</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10バンドイコライザー</span></a><a href="noise-remover.html"><span class="dd-ico tone-15" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M6.5 7.5v9M10 4.5v15M13.5 9v6"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></span><span class="dd-label">ノイズ除去</span></a><a href="voice-changer.html"><span class="dd-ico tone-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3" width="7" height="11" rx="3.5"/><path d="M4.5 11a6.5 6.5 0 0 0 13 0M11 17v3.5M8 20.5h6"/><path d="M19 3.5v4M17 5.5h4"/></svg></span><span class="dd-label">ボイスチェンジャー</span></a><a href="audio-splitter.html"><span class="dd-ico tone-17" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="7" height="12" rx="1.5"/><rect x="14" y="6" width="7" height="12" rx="1.5"/><path d="M12 3.5v17" stroke-dasharray="2.2 2.4"/></svg></span><span class="dd-label">音声 分割</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">ガイド</a>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../guide-reduce-background-noise.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/guide-reduce-background-noise.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="guide-reduce-background-noise.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">MP3Feather</a> › <a href="guides.html">ガイド</a> › <span>背景ノイズを減らす方法 — 録音のコツとノイズ除去の設定</span></p>
+    <span class="guide-kicker">録音・ノイズ · 読了目安 5 分</span>
+    <h1>背景ノイズを減らす方法</h1>
+    <p class="lead">後処理より大切なのは、録音時の位置と環境です。録音の 5 つのコツと、スペクトラルゲートの設定手順を順番にまとめました。</p>
+  </div>
+  <article class="doc guide-body">
+<h2>背景ノイズが邪魔になる理由</h2><p>録音の中で話し声より小さい音であっても、エアコンや扇風機の音、ヒス、低いゴロゴロ音が混ざると、言葉が聞き取りにくくなります。とくに話し声と同じ帯域（500 Hz〜3 kHz）にかかる雑音は耳ざわりです。ノイズ除去は「なくなった音をよみがえらせる」処理ではなく、<b>話し声がない瞬間のノイズを下げ、話し声がある区間を残す</b>処理です。</p><h2>録音時に気をつけたい 5 つのポイント</h2><ol><li><b>マイクは口から 15〜25 cm 以内に。</b> 声が大きくなれば背景を下げられ、結果としてノイズに対する声の存在感が増します。</li><li><b>録音中はエアコンや扇風機を切る。</b> ないほど後処理が楽になります。</li><li><b>窓を閉め、机やカーテンを活用する。</b> 部屋の反響が減ると、ノイズも目立ちにくくなります。</li><li><b>録音の前後に 2〜3 秒の無音を残す。</b> ノイズプロファイルが雑音だけの区間を見つけやすくなります。</li><li><b>できれば 16 ビット以上の WAV で録音する。</b> MP3 で保存する前に整えておくと、劣化を 1 回分減らせます。</li></ol><h2>ノイズ除去の設定手順</h2><p>MP3Feather の <b>背景ノイズ除去</b> はスペクトラルゲート方式です。ファイル全体から静かなフレームを選んで帯域ごとのノイズプロファイルを作り、それより大きい音は残し、小さい音は下げます。無音区間を自分で選ぶ必要はありません。</p><ul><li><b>ノイズの減衰量（dB）</b>：静かな部分でノイズをどれだけ下げるかを決めます。12〜18 dB から始めて、足りないときだけ上げてください。24 dB 以上にすると、声が水中のように聞こえやすくなります。</li><li><b>感度（dB）</b>：ノイズフロアからどれだけ大きい音までをノイズとみなすかを決めます。値を下げると、より慎重に取り除きます。</li><li><b>ハイパス（例：80〜100 Hz）</b>：机の響きや風の音のような低いゴロゴロ音を整理します。</li><li><b>ローパス（例：8〜12 kHz）</b>：高いヒスやシューという音をやわらかく整えます。</li><li><b>声の明瞭度ブースト（2.6 kHz 付近）</b>：言葉がはっきり聞こえるようにやさしく持ち上げます。上げすぎると金属的な響きになるので 3〜6 dB 以内に。</li></ul><h2>ビフォー・アフターで確かめる</h2><p>設定を変えるたびに <b>元の音を再生</b>・<b>処理後を再生</b>・<b>ビフォー・アフター比較</b> で聴き比べて判断しましょう。数字だけを見て強く消すより、人の声が自然に聞こえるかを基準に調整するのがおすすめです。</p>
+<h2>うまくいかないときのチェックリスト</h2><ul><li><b>声が水中のように聞こえる</b>：ノイズの減衰量を 24 dB 以上にしていませんか。12〜18 dB に戻し、感度も 2〜4 dB に下げてみてください。</li><li><b>ノイズがまだ残る</b>：減衰量を 3 dB ずつ上げるか、ハイパスを 80〜100 Hz に設定してください。ただし上げすぎると声の息づかいが消えます。</li><li><b>声がこもる・こもりすぎる</b>：ハイパスを 120 Hz 以上にすると低い成分まで削られます。80 Hz 前後に戻し、明瞭度ブーストを 3〜6 dB に調整します。</li><li><b>処理が途中で止まる</b>：1 時間を超えるファイルはメモリ上限に達することがあります。音声分割ツールで 10〜20 分ずつに分けてから処理してください。</li><li><b>比較しても違いが分かりにくい</b>：「ビフォー・アフター比較」は元の音を 3 秒再生してから処理後を 3 秒再生します。ヘッドホンで聞くと違いが分かりやすくなります。</li></ul><h2>用途別の設定例</h2><div class="table-wrap"><table class="fmt-table"><thead><tr><th>録音の種類</th><th>ノイズの減衰量</th><th>感度</th><th>ハイパス</th><th>明瞭度ブースト</th></tr></thead><tbody><tr><td>静かな部屋のナレーション</td><td>-12 dB</td><td>+4 dB</td><td>80 Hz</td><td>+3 dB</td></tr><tr><td>エアコンの効いた会議室</td><td>-18 dB</td><td>+6 dB</td><td>100 Hz</td><td>+3 dB</td></tr><tr><td>ファンの音が入ったインタビュー</td><td>-24 dB</td><td>+6 dB</td><td>100 Hz</td><td>+6 dB</td></tr><tr><td>ヒスの多い古い録音</td><td>-18 dB</td><td>+6 dB</td><td>80 Hz</td><td>0 dB（ローパス 8〜10 kHz）</td></tr></tbody></table></div><p>数値はあくまで出発点です。同じ録音でも話し手や環境で最適な値は変わるので、必ずビフォー・アフターで聴き比べてから保存してください。</p><h2>保存前の最終チェック</h2><p>保存する前に、次の 3 点を確認しておくと失敗が少なくなります。</p><ol><li><b>声が自然に聞こえるか</b>：「処理後を再生」で、言葉の子音や息づかいが不自然に消えていないか確かめます。ロボットのように聞こえる場合は減衰量を下げます。</li><li><b>ノイズフロアの変化を数値で確認</b>：左の要約と結果欄に、処理前後のノイズフロア（dBFS）と変化量（例：-12 dB）が表示されます。目安として 8〜18 dB の低下で十分です。</li><li><b>形式を選ぶ</b>：あとで編集するなら WAV、共有するなら MP3 192〜320 kbps を選びます。元のファイルは上書きされず、別名で保存されます。</li></ol>
+  </article>
+<section class="home-sec" id="guide-tools">
+    <div class="sec-head"><h2>このガイドで使うツール</h2><p>表で選んだツールを開いて、すぐにファイルを処理してみてください。</p></div>
+    <div class="fmt-grid"><a class="fmt-card" href="noise-remover.html"><span class="fmt-tag"><b class="to">ノイズ除去</b></span><strong>背景ノイズ除去（ノイズリムーバー）</strong><span class="fmt-desc">スペクトラルゲートで背景ノイズやヒスを抑え、声をクリアにする</span></a><a class="fmt-card" href="background-noise-remover.html"><span class="fmt-tag"><b class="to">DENOISE</b></span><strong>背景ノイズ除去</strong><span class="fmt-desc">録音・通話・インタビューの背景ノイズを抑える</span></a><a class="fmt-card" href="remove-silence.html"><span class="fmt-tag"><b class="to">無音を除去</b></span><strong>無音区間を自動除去</strong><span class="fmt-desc">しきい値と最小時間で空白を自動カット</span></a><a class="fmt-card" href="volume-booster.html"><span class="fmt-tag"><b class="to">音量アップ・ノーマライズ</b></span><strong>音量アップ・ノーマライズ</strong><span class="fmt-desc">ゲイン増幅、ノーマライズ、クリッピング防止リミッター</span></a><a class="fmt-card" href="equalizer.html"><span class="fmt-tag"><b class="to">10バンドイコライザー</b></span><strong>10バンド音声イコライザー</strong><span class="fmt-desc">31Hz〜16kHzの10バンド調整、6種プリセット、リアルタイム試聴</span></a></div>
+  </section>
+<section class="section">
+<h2>よくある質問</h2>
+<div class="faq">
+<details open><summary>ノイズ除去を強くしすぎるとどうなりますか？</summary><p>息づかいや弱い子音も声と一緒に消え、水中のように聞こえます。12〜18 dB から始めて、必要な分だけ上げましょう。</p></details>
+<details><summary>無音区間を自分で選ぶ必要はありますか？</summary><p>いいえ。ファイル全体から静かなフレームを自動で選び、帯域ごとのノイズプロファイルを作ります。</p></details>
+<details><summary>ハイパス・ローパスはどんなときに使いますか？</summary><p>低いゴロゴロ音にはハイパス 80〜100 Hz、高いヒスにはローパス 8〜12 kHz を試してください。話し声の中心帯域には触れないよう注意します。</p></details>
+<details><summary>1 時間の講義録音も整えられますか？</summary><p>分割ツールで 10〜20 分ずつに分けてからノイズ除去すると、メモリの負担が減って安定します。</p></details>
+<details><summary>ノイズ除去のあとに音量をそろえたいときは？</summary><p>ノイズ除去で保存したファイルを音量アップ・ノーマライズのページに渡すと、ピークを -1 dBFS にそろえて聞きやすくできます。</p></details>
+<details><summary>ステレオとモノラルで結果は変わりますか？</summary><p>スペクトラルゲートはチャンネルごとに適用されるため、どちらでも動作します。モノラルのほうがメモリ使用量は少なくなります。</p></details>
+<details><summary>ノイズフロアが -60 dBFS より低いのに、ノイズが気になります。</summary><p>ノイズフロアは最も静かな 10% の区間の音量です。話し声の途中に混ざるノイズは数値に表れにくいため、ビフォー・アフター比較で実際に聴いて判断してください。</p></details>
+</div>
+</section>
+<p class="guide-back"><a href="guides.html">← ガイド一覧へ</a></p>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。MP3Feather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div>
+  <a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>音声ツール</small></a><p>ブラウザだけで動く無料音声ツール 17 種。ファイルはサーバーに送信されません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">音声ツール</p><nav class="foot-links" aria-label="音声ツール"><a href="mp3-cutter.html">MP3 カット</a><a href="video-to-mp3.html">動画 → MP3 抽出</a><a href="audio-joiner.html">音声 結合</a><a href="audio-converter.html">音声フォーマット変換</a><a href="compress-audio.html">音声圧縮</a><a href="volume-booster.html">音量アップ・ノーマライズ</a><a href="speed-changer.html">速度・ピッチ調整</a><a href="voice-recorder.html">Web 音声レコーダー</a><a href="ringtone-maker.html">着信音メーカー</a><a href="remove-silence.html">無音を除去</a><a href="audio-effects.html">音声エフェクト</a><a href="reverse-audio.html">音声を逆再生</a><a href="tag-editor.html">MP3 タグ編集</a><a href="equalizer.html">10バンドイコライザー</a><a href="noise-remover.html">ノイズ除去</a><a href="voice-changer.html">ボイスチェンジャー</a><a href="audio-splitter.html">音声 分割</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="guides.html">ガイド</a><span aria-hidden="true">·</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="contact.html#ad">広告・提携のお問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../guide-reduce-background-noise.html" hreflang="ko" lang="ko">韓国語</a><span aria-hidden="true">·</span><a href="../en/guide-reduce-background-noise.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="guide-reduce-background-noise.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 MP3Feather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

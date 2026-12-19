@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-mBnnvEpjhINH0sdoRWqhIpDZtchMNYpl8hmBoxaI06s=&#x27; &#x27;sha256-YiKgNOOhkh/0NCAZO6y7gAv857StIemTPp2bGRmOPFM=&#x27; &#x27;sha256-ZkbACoYEDQT/CMPEB6g2gCu8pAIpLaVLhcs19q2BFls=&#x27; &#x27;sha256-clxPufAcVPmj/ZfWF+QerW7ahCf6o5SDghEw25na73A=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>오디오 포맷 비교 — MP3·WAV·AAC·Opus·FLAC 차이 | MP3Feather</title>
+<meta name="description" content="MP3·WAV·AAC(M4A)·OGG·Opus·FLAC을 용량·음질·용도로 비교합니다. 비트레이트 선택법과 변환 시 주의할 점까지 정리한 가이드.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-audio-formats.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MP3Feather">
+<meta property="og:title" content="오디오 포맷 비교 — MP3·WAV·AAC·Opus·FLAC 차이 | MP3Feather">
+<meta property="og:description" content="MP3·WAV·AAC(M4A)·OGG·Opus·FLAC을 용량·음질·용도로 비교합니다. 비트레이트 선택법과 변환 시 주의할 점까지 정리한 가이드.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/guide-audio-formats.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MP3Feather — 오디오 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오디오 포맷 비교 — MP3·WAV·AAC·Opus·FLAC 차이 | MP3Feather">
+<meta name="twitter:description" content="MP3·WAV·AAC(M4A)·OGG·Opus·FLAC을 용량·음질·용도로 비교합니다. 비트레이트 선택법과 변환 시 주의할 점까지 정리한 가이드.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "MP3와 WAV 중 무엇을 쓰는 게 좋나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보관·편집·재가공은 WAV(또는 FLAC), 공유·재생은 MP3가 맞습니다. WAV는 용량이 크지만 원본 정보를 그대로 담고, MP3는 작아서 어디서나 열립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AAC와 M4A는 같은 건가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AAC는 음성 코덱 이름이고 M4A는 AAC를 담는 MP4 컨테이너입니다. 아이폰·맥은 M4A 파일을 기본으로 잘 지원합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손실 포맷 끼리 바꾸면 문제가 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3를 M4A나 OGG로 바꾸면 한 번 더 압축되며 세대 손실이 생깁니다. 꼭 필요할 때 한 번만 바꾸고 원본은 따로 보관하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "음성 통화나 강의 녹음은 어떤 비트레이트가 좋나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "128 kbps면 말소리 녹음에 충분합니다. 음악은 192 kbps 이상을 권장합니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "오디오 포맷 비교 가이드",
+  "name": "오디오 포맷 비교 — MP3·WAV·AAC·Opus·FLAC 차이 | MP3Feather",
+  "description": "MP3·WAV·AAC(M4A)·OGG·Opus·FLAC을 용량·음질·용도로 비교합니다. 비트레이트 선택법과 변환 시 주의할 점까지 정리한 가이드.",
+  "inLanguage": "ko",
+  "url": "https://doowoki1.github.io/audio-feather/guide-audio-formats.html",
+  "mainEntityOfPage": "https://doowoki1.github.io/audio-feather/guide-audio-formats.html",
+  "author": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "about": "포맷 가이드"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "오디오 포맷 비교 — MP3·WAV·AAC·Opus·FLAC 차이 | MP3Feather",
+  "description": "MP3·WAV·AAC(M4A)·OGG·Opus·FLAC을 용량·음질·용도로 비교합니다. 비트레이트 선택법과 변환 시 주의할 점까지 정리한 가이드.",
+  "url": "https://doowoki1.github.io/audio-feather/guide-audio-formats.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MP3Feather",
+      "item": "https://doowoki1.github.io/audio-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://doowoki1.github.io/audio-feather/guides.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "오디오 포맷 비교 — MP3·WAV·AAC·OGG·Opus·FLAC",
+      "item": "https://doowoki1.github.io/audio-feather/guide-audio-formats.html"
+    }
+  ]
+}
+</script>
+</head>
+<body data-splitter="audio-splitter.html">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 전송 0% · 파일이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">로그인 없음 · 무료 · 용량 제한 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>오디오 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">오디오 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">오디오 도구</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 자르기</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">동영상 → MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">오디오 합치기</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">오디오 포맷 변환</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">오디오 압축</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">음량 키우기·노멀라이즈</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">속도·피치 조절</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">웹 음성 녹음기</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">벨소리 만들기</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">무음 구간 제거</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">오디오 이펙트</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">오디오 거꾸로 재생</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 태그 편집</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10밴드 이퀄라이저</span></a><a href="noise-remover.html"><span class="dd-ico tone-15" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M6.5 7.5v9M10 4.5v15M13.5 9v6"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></span><span class="dd-label">배경 노이즈 제거</span></a><a href="voice-changer.html"><span class="dd-ico tone-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3" width="7" height="11" rx="3.5"/><path d="M4.5 11a6.5 6.5 0 0 0 13 0M11 17v3.5M8 20.5h6"/><path d="M19 3.5v4M17 5.5h4"/></svg></span><span class="dd-label">음성 변조 · 보이스 체인저</span></a><a href="audio-splitter.html"><span class="dd-ico tone-17" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="7" height="12" rx="1.5"/><rect x="14" y="6" width="7" height="12" rx="1.5"/><path d="M12 3.5v17" stroke-dasharray="2.2 2.4"/></svg></span><span class="dd-label">오디오 분할</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">가이드</a>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="guide-audio-formats.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/guide-audio-formats.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/guide-audio-formats.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">MP3Feather</a> › <a href="guides.html">가이드</a> › <span>오디오 포맷 비교 — MP3·WAV·AAC·OGG·Opus·FLAC</span></p>
+    <span class="guide-kicker">포맷 가이드 · 읽는 시간 6분</span>
+    <h1>오디오 포맷 비교 가이드</h1>
+    <p class="lead">MP3가 WAV보다 나쁜 게 아니라 용도가 다릅니다. 용량·음질·호환성을 기준으로 어떤 포맷을 골라야 하는지 정리했습니다.</p>
+  </div>
+  <article class="doc guide-body">
+<h2>포맷 하나로 정리하면</h2><p>오디오 파일은 크게 <b>무손실</b>(WAV, FLAC)과 <b>손실</b>(MP3, AAC/M4A, OGG, Opus)로 나뉩니다. 무손실은 원본 파형을 그대로 담아 음질 손실이 없지만 용량이 큽니다. 손실 포맷은 귀에 잘 들리지 않는 부분을 버려 용량을 크게 줄입니다.</p><p>흔히 하는 질문이 “MP3가 WAV보다 음질이 나쁜가요?”인데, 정확히는 <b>용도</b>가 다릅니다. 보관·편집용 마스터는 무손실로, 공유·재생용은 손실로 쓰는 것이 기본입니다.</p><div class="table-wrap"><table class="fmt-table"><thead><tr><th>포맷</th><th>압축</th><th>용량(1분 기준)</th><th>잘 맞는 용도</th></tr></thead><tbody><tr><td>MP3</td><td>손실</td><td>약 1 MB (128 kbps) ~ 2.4 MB (320 kbps)</td><td>공유, 차량 오디오, MP3 플레이어 — 호환성이 가장 넓음</td></tr><tr><td>WAV</td><td>무손실</td><td>약 10 MB (44.1 kHz · 16비트 · 스테레오)</td><td>편집·녹음 마스터, 한 번 더 가공할 파일</td></tr><tr><td>AAC / M4A</td><td>손실</td><td>약 0.9 ~ 1.4 MB</td><td>아이폰·맥, 유튜브·스트리밍과 같은 효율의 AAC</td></tr><tr><td>OGG (Vorbis)</td><td>손실</td><td>약 1 ~ 2 MB</td><td>게임, 오픈소스 앱 — MP3보다 같은 용량에서 조금 더 깨끗</td></tr><tr><td>Opus</td><td>손실</td><td>약 0.5 ~ 1 MB</td><td>음성 통화, 디스코드·VoIP, 인터넷 방송</td></tr><tr><td>FLAC</td><td>무손실</td><td>약 5 ~ 7 MB</td><td>원본 보관 — WAV의 절반 크기로 같은 음질</td></tr></tbody></table></div><h2>어떤 형식을 골라야 할까요?</h2><ul><li><b>어디서나 열려야 한다</b> → MP3. 차량 오디오, 오래된 플레이어, 메신저 첨부까지 대부분 받아 줍니다.</li><li><b>아이폰·애플 기기에서 쓴다</b> → M4A(AAC). 아이폰 벨소리와 보이스 메모가 이 형식을 씁니다.</li><li><b>다시 자르거나 이어 붙일 예정</b> → WAV 또는 FLAC. 손실 포맷을 여러 번 인코딩하면 소리가 탁해집니다.</li><li><b>목소리 위주이고 용량을 아끼고 싶다</b> → Opus 또는 128 kbps MP3. 강의·회의록은 이 정도로 충분합니다.</li></ul><h2>비트레이트는 어떻게 정하나요?</h2><p>MP3·AAC 같은 손실 포맷은 비트레이트(kbps)가 음질과 용량을 결정합니다. 128 kbps는 말소리·강의에 충분하고, 192 kbps면 보통 음악에서 원본과 구분하기 어렵습니다. 256~320 kbps는 아카이브에 가까운 품질로 용량이 커집니다. 숫자를 높인다고 원본보다 좋아지지는 않으므로, 이미 손실로 압축된 파일을 다시 인코딩할 때는 192 kbps 내외면 충분합니다.</p><h2>포맷 변환할 때 주의할 점</h2><ul><li>이미 손실로 압축된 파일(예: MP3)을 다른 손실 포맷(M4A·OGG)으로 바꾸면 <b>세대 손실</b>이 생깁니다. 꼭 필요할 때만 한 번 바꾸세요.</li><li>변환은 디코딩 → (필요하면 처리) → 다시 인코딩 순서로 동작합니다. 변환 전후 용량을 비교해 두는 것이 좋습니다.</li><li>MP3Feather의 변환 도구는 브라우저가 읽을 수 있는 형식이면 대부분 처리하고, 파일을 서버로 보내지 않습니다.</li></ul>
+  </article>
+<section class="home-sec" id="guide-tools">
+    <div class="sec-head"><h2>이 가이드에서 쓰는 도구</h2><p>표에서 고른 도구를 바로 열어 파일을 처리해 보세요.</p></div>
+    <div class="fmt-grid"><a class="fmt-card" href="audio-converter.html"><span class="fmt-tag"><b class="to">오디오 포맷 변환</b></span><strong>오디오 포맷 변환</strong><span class="fmt-desc">MP3·WAV·OGG·M4A 입력을 WAV 또는 MP3로 변환</span></a><a class="fmt-card" href="mp3-to-wav.html"><span class="fmt-tag"><b>MP3</b><i aria-hidden="true">→</i><b class="to">WAV</b></span><strong>MP3 → WAV</strong><span class="fmt-desc">MP3를 편집용 무손실 WAV로</span></a><a class="fmt-card" href="wav-to-mp3.html"><span class="fmt-tag"><b>WAV</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>WAV → MP3</strong><span class="fmt-desc">큰 WAV 녹음을 가벼운 MP3로</span></a><a class="fmt-card" href="flac-to-mp3.html"><span class="fmt-tag"><b>FLAC</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>FLAC → MP3</strong><span class="fmt-desc">무손실 FLAC을 휴대 재생용 MP3로</span></a><a class="fmt-card" href="ogg-to-mp3.html"><span class="fmt-tag"><b>OGG</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>OGG → MP3</strong><span class="fmt-desc">오픈소스 OGG·Opus 오디오를 어디서나 열리는 MP3로</span></a><a class="fmt-card" href="mp3-to-m4a.html"><span class="fmt-tag"><b>MP3</b><i aria-hidden="true">→</i><b class="to">M4A</b></span><strong>MP3 → M4A</strong><span class="fmt-desc">MP3를 아이폰·애플 생태계가 좋아하는 M4A(AAC)로</span></a><a class="fmt-card" href="compress-audio.html"><span class="fmt-tag"><b class="to">오디오 압축</b></span><strong>오디오 압축</strong><span class="fmt-desc">비트레이트·모노·샘플레이트로 용량 줄이기</span></a></div>
+  </section>
+<section class="section">
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+<details open><summary>MP3와 WAV 중 무엇을 쓰는 게 좋나요?</summary><p>보관·편집·재가공은 WAV(또는 FLAC), 공유·재생은 MP3가 맞습니다. WAV는 용량이 크지만 원본 정보를 그대로 담고, MP3는 작아서 어디서나 열립니다.</p></details>
+<details><summary>AAC와 M4A는 같은 건가요?</summary><p>AAC는 음성 코덱 이름이고 M4A는 AAC를 담는 MP4 컨테이너입니다. 아이폰·맥은 M4A 파일을 기본으로 잘 지원합니다.</p></details>
+<details><summary>손실 포맷 끼리 바꾸면 문제가 되나요?</summary><p>MP3를 M4A나 OGG로 바꾸면 한 번 더 압축되며 세대 손실이 생깁니다. 꼭 필요할 때 한 번만 바꾸고 원본은 따로 보관하세요.</p></details>
+<details><summary>음성 통화나 강의 녹음은 어떤 비트레이트가 좋나요?</summary><p>128 kbps면 말소리 녹음에 충분합니다. 음악은 192 kbps 이상을 권장합니다.</p></details>
+</div>
+</section>
+<p class="guide-back"><a href="guides.html">← 가이드 목록으로</a></p>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC, PDF 합치기·압축·서명·OCR까지 29종. MP3Feather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div>
+  <a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>오디오 도구</small></a><p>브라우저에서만 실행되는 무료 오디오 도구 17종. 파일은 서버로 전송되지 않습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">오디오 도구</p><nav class="foot-links" aria-label="오디오 도구"><a href="mp3-cutter.html">MP3 자르기</a><a href="video-to-mp3.html">동영상 → MP3</a><a href="audio-joiner.html">오디오 합치기</a><a href="audio-converter.html">오디오 포맷 변환</a><a href="compress-audio.html">오디오 압축</a><a href="volume-booster.html">음량 키우기·노멀라이즈</a><a href="speed-changer.html">속도·피치 조절</a><a href="voice-recorder.html">웹 음성 녹음기</a><a href="ringtone-maker.html">벨소리 만들기</a><a href="remove-silence.html">무음 구간 제거</a><a href="audio-effects.html">오디오 이펙트</a><a href="reverse-audio.html">오디오 거꾸로 재생</a><a href="tag-editor.html">MP3 태그 편집</a><a href="equalizer.html">10밴드 이퀄라이저</a><a href="noise-remover.html">배경 노이즈 제거</a><a href="voice-changer.html">음성 변조 · 보이스 체인저</a><a href="audio-splitter.html">오디오 분할</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="guides.html">가이드</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="contact.html#ad">광고·제휴 문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="guide-audio-formats.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/guide-audio-formats.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/guide-audio-formats.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 MP3Feather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

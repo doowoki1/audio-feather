@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-6sC420XwpCdjYXYZwGLEbYAb0JeMH9SWDhCjJcJeEZA=&#x27; &#x27;sha256-aub3AgW0FNFvByzRw7yZDWYbpyRc9YZoet+FWhT4Y9I=&#x27; &#x27;sha256-N4GaDz3XzwNRmUXm7y3flLjh+vZIQtEXMr4f7BRVMf8=&#x27; &#x27;sha256-NeCouwXIbvELSggeJIWAFPvZk6rjtLxoeaSYPw7Wbms=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>배경 소음 줄이는 방법 — 녹음 팁·노이즈 제거 설정 | MP3Feather</title>
+<meta name="description" content="녹음할 때 배경 소음을 줄이는 5가지 팁과 스펙트럴 게이트 노이즈 제거의 감쇠·민감도·하이패스·로우패스·선명도 설정 순서를 정리했습니다.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MP3Feather">
+<meta property="og:title" content="배경 소음 줄이는 방법 — 녹음 팁·노이즈 제거 설정 | MP3Feather">
+<meta property="og:description" content="녹음할 때 배경 소음을 줄이는 5가지 팁과 스펙트럴 게이트 노이즈 제거의 감쇠·민감도·하이패스·로우패스·선명도 설정 순서를 정리했습니다.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MP3Feather — 오디오 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배경 소음 줄이는 방법 — 녹음 팁·노이즈 제거 설정 | MP3Feather">
+<meta name="twitter:description" content="녹음할 때 배경 소음을 줄이는 5가지 팁과 스펙트럴 게이트 노이즈 제거의 감쇠·민감도·하이패스·로우패스·선명도 설정 순서를 정리했습니다.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "노이즈 제거를 너무 세게 하면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "목소리와 함께 숨소리·여린 발음도 사라져 물속처럼 들립니다. 12~18 dB부터 시작해 필요한 만큼만 올리세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무음 구간을 따로 골라야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 파일 전체에서 조용한 프레임을 자동으로 골라 대역별 노이즈 프로파일을 만듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하이패스·로우패스는 언제 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "낮은 웅웅거림이 있으면 하이패스 80~100 Hz, 높은 히스가 있으면 로우패스 8~12 kHz를 걸어 보세요. 말소리의 핵심 대역은 건드리지 않도록 주의합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1시간짜리 강의 녹음도 정리할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "분할 도구로 10~20분씩 나눈 뒤 노이즈 제거를 하면 메모리 부담이 줄어 안정적입니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "배경 소음을 줄이는 방법",
+  "name": "배경 소음 줄이는 방법 — 녹음 팁·노이즈 제거 설정 | MP3Feather",
+  "description": "녹음할 때 배경 소음을 줄이는 5가지 팁과 스펙트럴 게이트 노이즈 제거의 감쇠·민감도·하이패스·로우패스·선명도 설정 순서를 정리했습니다.",
+  "inLanguage": "ko",
+  "url": "https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html",
+  "mainEntityOfPage": "https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html",
+  "author": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "about": "녹음 · 노이즈"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "배경 소음 줄이는 방법 — 녹음 팁·노이즈 제거 설정 | MP3Feather",
+  "description": "녹음할 때 배경 소음을 줄이는 5가지 팁과 스펙트럴 게이트 노이즈 제거의 감쇠·민감도·하이패스·로우패스·선명도 설정 순서를 정리했습니다.",
+  "url": "https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html",
+  "inLanguage": "ko",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MP3Feather",
+      "item": "https://doowoki1.github.io/audio-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://doowoki1.github.io/audio-feather/guides.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "배경 소음 줄이는 방법 — 녹음 팁과 노이즈 제거 설정",
+      "item": "https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html"
+    }
+  ]
+}
+</script>
+</head>
+<body data-splitter="audio-splitter.html">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 전송 0% · 파일이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">로그인 없음 · 무료 · 용량 제한 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>오디오 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">오디오 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">오디오 도구</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 자르기</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">동영상 → MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">오디오 합치기</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">오디오 포맷 변환</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">오디오 압축</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">음량 키우기·노멀라이즈</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">속도·피치 조절</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">웹 음성 녹음기</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">벨소리 만들기</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">무음 구간 제거</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">오디오 이펙트</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">오디오 거꾸로 재생</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 태그 편집</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10밴드 이퀄라이저</span></a><a href="noise-remover.html"><span class="dd-ico tone-15" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M6.5 7.5v9M10 4.5v15M13.5 9v6"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></span><span class="dd-label">배경 노이즈 제거</span></a><a href="voice-changer.html"><span class="dd-ico tone-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3" width="7" height="11" rx="3.5"/><path d="M4.5 11a6.5 6.5 0 0 0 13 0M11 17v3.5M8 20.5h6"/><path d="M19 3.5v4M17 5.5h4"/></svg></span><span class="dd-label">음성 변조 · 보이스 체인저</span></a><a href="audio-splitter.html"><span class="dd-ico tone-17" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="7" height="12" rx="1.5"/><rect x="14" y="6" width="7" height="12" rx="1.5"/><path d="M12 3.5v17" stroke-dasharray="2.2 2.4"/></svg></span><span class="dd-label">오디오 분할</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">가이드</a>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="guide-reduce-background-noise.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/guide-reduce-background-noise.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/guide-reduce-background-noise.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">MP3Feather</a> › <a href="guides.html">가이드</a> › <span>배경 소음 줄이는 방법 — 녹음 팁과 노이즈 제거 설정</span></p>
+    <span class="guide-kicker">녹음 · 노이즈 · 읽는 시간 5분</span>
+    <h1>배경 소음을 줄이는 방법</h1>
+    <p class="lead">후처리보다 중요한 것은 녹음할 때의 위치와 환경입니다. 녹음 팁 5가지와 스펙트럴 게이트 설정 순서를 차례대로 정리했습니다.</p>
+  </div>
+  <article class="doc guide-body">
+<h2>왜 배경 소음이 문제가 되나요</h2><p>녹음에서 말소리보다 작은 소리여도 에어컨·선풍기·히스·고역 웅웅거림이 섞이면 말이 잘 안 들립니다. 특히 말소리와 비슷한 대역(500 Hz~3 kHz)에 걸친 소음은 크게 거슬립니다. 노이즈 제거는 “없는 소리를 되살리는” 처리가 아니라, <b>말소리가 없는 순간의 소음을 줄이고 말소리가 있는 구간을 살리는</b> 처리입니다.</p><h2>녹음할 때 지키면 좋은 5가지</h2><ol><li><b>마이크를 입에서 15~25 cm 안쪽으로.</b> 목소리가 커지면 배경 음악을 낮출 수 있어서, 결과적으로 소음 대비 목소리가 또렷해집니다.</li><li><b>에어컨·선풍기는 녹음 중 꺼 두기.</b> 없을수록 후처리가 쉬워집니다.</li><li><b>창문을 닫고 책상·커튼을 활용.</b> 방 안의 울림(반향)이 줄면 소음도 덜 도드라집니다.</li><li><b>녹음 앞뒤에 2~3초의 무음을 남기기.</b> 노이즈 프로파일이 잡음만 있는 구간을 찾기 쉬워집니다.</li><li><b>가능하면 16비트 이상 WAV로 녹음.</b> MP3로 저장하기 전에 먼저 정리하면 손실이 한 번 줄어듭니다.</li></ol><h2>노이즈 제거 설정 순서</h2><p>MP3Feather의 <b>배경 노이즈 제거</b>는 스펙트럴 게이트 방식입니다. 파일 전체에서 조용한 프레임을 골라 대역별 잡음 프로파일을 만들고, 그보다 큰 소리는 살리고 작은 소리는 줄입니다. 무음 구간을 따로 고를 필요가 없습니다.</p><ul><li><b>노이즈 감쇠(dB)</b>: 조용한 구간에서 잡음을 얼마나 줄일지 정합니다. 12~18 dB부터 시작해 부족할 때만 올리세요. 24 dB 이상은 목소리가 물속처럼 들리기 쉽습니다.</li><li><b>민감도(dB)</b>: 노이즈 플로어보다 얼마나 큰 소리까지 잡음으로 볼지 정합니다. 값을 낮추면 더 조심스럽게 지웁니다.</li><li><b>하이패스(예: 80~100 Hz)</b>: 책상 울림·바람 소리 같은 낮은 웅웅거림을 정리합니다.</li><li><b>로우패스(예: 8~12 kHz)</b>: 높은 히스·쉿소리를 부드럽게 정리합니다.</li><li><b>음성 선명도 부스트(2.6 kHz 부근)</b>: 말소리가 명료해 보이도록 부드럽게 올립니다. 과하면 쇳소리가 날 수 있으니 3~6 dB 이내로.</li></ul><h2>전후 비교로 확인하기</h2><p>설정을 바꿀 때마다 <b>원본 듣기</b>·<b>처리 후 듣기</b>·<b>전후 비교</b>로 번갈아 들으며 판단하세요. 숫자만 보고 세게 지우기보다, 사람 목소리가 자연스러운지를 기준으로 조절하는 편이 좋습니다.</p>
+  </article>
+<section class="home-sec" id="guide-tools">
+    <div class="sec-head"><h2>이 가이드에서 쓰는 도구</h2><p>표에서 고른 도구를 바로 열어 파일을 처리해 보세요.</p></div>
+    <div class="fmt-grid"><a class="fmt-card" href="noise-remover.html"><span class="fmt-tag"><b class="to">배경 노이즈 제거</b></span><strong>배경 노이즈 제거 (노이즈 리무버)</strong><span class="fmt-desc">스펙트럴 게이트로 배경 잡음·히스를 줄이고 음성 선명도를 높이기</span></a><a class="fmt-card" href="background-noise-remover.html"><span class="fmt-tag"><b class="to">DENOISE</b></span><strong>배경 소음 제거</strong><span class="fmt-desc">녹음·통화·인터뷰의 배경 소음을 줄이기</span></a><a class="fmt-card" href="remove-silence.html"><span class="fmt-tag"><b class="to">무음 구간 제거</b></span><strong>무음 구간 자동 제거 (팟캐스트·강의)</strong><span class="fmt-desc">임계값·최소 길이로 빈 공백을 자동으로 잘라내기</span></a><a class="fmt-card" href="volume-booster.html"><span class="fmt-tag"><b class="to">음량 키우기·노멀라이즈</b></span><strong>음량 키우기 · 노멀라이즈</strong><span class="fmt-desc">Gain 증폭과 노멀라이즈, 클리핑 방지 리미터</span></a><a class="fmt-card" href="equalizer.html"><span class="fmt-tag"><b class="to">10밴드 이퀄라이저</b></span><strong>10밴드 오디오 이퀄라이저</strong><span class="fmt-desc">31Hz~16kHz 10밴드 조절, 6가지 프리셋, 실시간 미리듣기</span></a></div>
+  </section>
+<section class="section">
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+<details open><summary>노이즈 제거를 너무 세게 하면 어떻게 되나요?</summary><p>목소리와 함께 숨소리·여린 발음도 사라져 물속처럼 들립니다. 12~18 dB부터 시작해 필요한 만큼만 올리세요.</p></details>
+<details><summary>무음 구간을 따로 골라야 하나요?</summary><p>아니요. 파일 전체에서 조용한 프레임을 자동으로 골라 대역별 노이즈 프로파일을 만듭니다.</p></details>
+<details><summary>하이패스·로우패스는 언제 쓰나요?</summary><p>낮은 웅웅거림이 있으면 하이패스 80~100 Hz, 높은 히스가 있으면 로우패스 8~12 kHz를 걸어 보세요. 말소리의 핵심 대역은 건드리지 않도록 주의합니다.</p></details>
+<details><summary>1시간짜리 강의 녹음도 정리할 수 있나요?</summary><p>분할 도구로 10~20분씩 나눈 뒤 노이즈 제거를 하면 메모리 부담이 줄어 안정적입니다.</p></details>
+</div>
+</section>
+<p class="guide-back"><a href="guides.html">← 가이드 목록으로</a></p>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC, PDF 합치기·압축·서명·OCR까지 29종. MP3Feather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div>
+  <a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>오디오 도구</small></a><p>브라우저에서만 실행되는 무료 오디오 도구 17종. 파일은 서버로 전송되지 않습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">오디오 도구</p><nav class="foot-links" aria-label="오디오 도구"><a href="mp3-cutter.html">MP3 자르기</a><a href="video-to-mp3.html">동영상 → MP3</a><a href="audio-joiner.html">오디오 합치기</a><a href="audio-converter.html">오디오 포맷 변환</a><a href="compress-audio.html">오디오 압축</a><a href="volume-booster.html">음량 키우기·노멀라이즈</a><a href="speed-changer.html">속도·피치 조절</a><a href="voice-recorder.html">웹 음성 녹음기</a><a href="ringtone-maker.html">벨소리 만들기</a><a href="remove-silence.html">무음 구간 제거</a><a href="audio-effects.html">오디오 이펙트</a><a href="reverse-audio.html">오디오 거꾸로 재생</a><a href="tag-editor.html">MP3 태그 편집</a><a href="equalizer.html">10밴드 이퀄라이저</a><a href="noise-remover.html">배경 노이즈 제거</a><a href="voice-changer.html">음성 변조 · 보이스 체인저</a><a href="audio-splitter.html">오디오 분할</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="guides.html">가이드</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="contact.html#ad">광고·제휴 문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="guide-reduce-background-noise.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/guide-reduce-background-noise.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/guide-reduce-background-noise.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 MP3Feather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

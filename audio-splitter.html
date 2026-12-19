@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-2Rga3RPrA3+IqVRx4BYX0BNp2HTTomJnc0NlrYUVyVs=&#x27; &#x27;sha256-6jYo5egjwmrJL5jn09LbGy+2qfFCLDRG1RfTDYDL/nM=&#x27; &#x27;sha256-zgmzZiLt33Hj0vceWir3G0tR/XZ4BhaLvofHRBwUtag=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>오디오 분할 — N등분·N초 간격으로 나눠 ZIP 저장 | MP3Feather</title>
+<meta name="description" content="긴 MP3·WAV를 N등분하거나 N초마다 여러 트랙으로 잘라 ZIP으로 한 번에 다운로드합니다. 구간별 미리 듣기, WAV·MP3 저장. 브라우저에서 바로.">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/audio-splitter.html">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-splitter.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-splitter.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-splitter.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-splitter.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MP3Feather">
+<meta property="og:title" content="오디오 분할 — N등분·N초 간격으로 나눠 ZIP 저장 | MP3Feather">
+<meta property="og:description" content="긴 MP3·WAV를 N등분하거나 N초마다 여러 트랙으로 잘라 ZIP으로 한 번에 다운로드합니다. 구간별 미리 듣기, WAV·MP3 저장. 브라우저에서 바로.">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/audio-splitter.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MP3Feather — 오디오 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오디오 분할 — N등분·N초 간격으로 나눠 ZIP 저장 | MP3Feather">
+<meta name="twitter:description" content="긴 MP3·WAV를 N등분하거나 N초마다 여러 트랙으로 잘라 ZIP으로 한 번에 다운로드합니다. 구간별 미리 듣기, WAV·MP3 저장. 브라우저에서 바로.">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "N등분과 N초마다는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "N등분은 길이를 똑같이 N개로 나눕니다. N초마다는 정해진 초마다 끊어 마지막 구간만 짧을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "분할한 파일은 어떻게 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 구간을 ZIP 하나로 묶어 다운로드합니다. 파일 이름은 원본이름-part01, part02… 순서로 붙고, 결과 목록에서 구간별로 따로 받을 수도 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1시간짜리 긴 파일도 나눌 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 긴 파일은 브라우저 메모리를 많이 쓰므로 10~20분씩 나누는 용도로 쓰면 처리하기 쉬워집니다. 너무 길면 먼저 작은 구간으로 나눠 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구간 경계에 페이드가 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력한 위치에서 정확히 잘라 음원을 그대로 유지합니다. 이어 붙여 끊김을 줄이고 싶으면 오디오 합치기의 크로스페이드를 사용하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MP3로 나누면 음질이 떨어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3는 손실 압축이라 한 번 더 인코딩됩니다. 원본 화질을 그대로 유지하려면 WAV로 저장하세요. MP3는 192~320 kbps를 권장합니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MP3Feather 오디오 분할",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/audio-splitter.html",
+  "description": "긴 MP3·WAV를 N등분하거나 N초마다 여러 트랙으로 잘라 ZIP으로 한 번에 다운로드합니다. 구간별 미리 듣기, WAV·MP3 저장. 브라우저에서 바로.",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MP3Feather",
+      "item": "https://doowoki1.github.io/audio-feather/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "오디오 분할",
+      "item": "https://doowoki1.github.io/audio-feather/audio-splitter.html"
+    }
+  ]
+}
+</script>
+</head>
+<body data-splitter="audio-splitter.html">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="topline"><div class="wrap"><span><b>서버 전송 0% · 파일이 기기 밖으로 나가지 않습니다</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">로그인 없음 · 무료 · 용량 제한 없음</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>오디오 도구</small></a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">오디오 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">오디오 도구</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 자르기</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">동영상 → MP3</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">오디오 합치기</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">오디오 포맷 변환</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">오디오 압축</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">음량 키우기·노멀라이즈</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">속도·피치 조절</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">웹 음성 녹음기</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">벨소리 만들기</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">무음 구간 제거</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">오디오 이펙트</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">오디오 거꾸로 재생</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 태그 편집</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10밴드 이퀄라이저</span></a><a href="noise-remover.html"><span class="dd-ico tone-15" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M6.5 7.5v9M10 4.5v15M13.5 9v6"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></span><span class="dd-label">배경 노이즈 제거</span></a><a href="voice-changer.html"><span class="dd-ico tone-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3" width="7" height="11" rx="3.5"/><path d="M4.5 11a6.5 6.5 0 0 0 13 0M11 17v3.5M8 20.5h6"/><path d="M19 3.5v4M17 5.5h4"/></svg></span><span class="dd-label">음성 변조 · 보이스 체인저</span></a><a href="audio-splitter.html" aria-current="page"><span class="dd-ico tone-17" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="7" height="12" rx="1.5"/><rect x="14" y="6" width="7" height="12" rx="1.5"/><path d="M12 3.5v17" stroke-dasharray="2.2 2.4"/></svg></span><span class="dd-label">오디오 분할</span></a></div></div></div>
+      <a class="nav-link" href="guides.html">가이드</a>
+      <a class="nav-link" href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어"><a class="lang-link is-on" href="audio-splitter.html" hreflang="ko" lang="ko" aria-current="true"><span class="lg-full">KO</span></a><a class="lang-link" href="en/audio-splitter.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link" href="ja/audio-splitter.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">MP3Feather</a> › <span>오디오 분할</span></p>
+    <h1>오디오 분할 — N등분 · 구간 나누기</h1>
+    <p class="lead">긴 오디오를 N등분하거나 N초 간격으로 여러 트랙으로 잘라 ZIP 하나로 내려받습니다. 트랙마다 미리 듣고 개별 다운로드도 할 수 있으며, 결과는 WAV나 MP3로 저장합니다.</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>분할 설정</h2>
+  <div class="field"><span class="field-label">분할 방식</span><div class="mode-toggle" role="group" aria-label="분할 방식"><button type="button" class="mode-btn" id="mode-parts" aria-pressed="true">N등분</button><button type="button" class="mode-btn" id="mode-seconds" aria-pressed="false">N초마다</button></div></div>
+  <div class="field" id="parts-field"><label class="field-label" for="parts-input">등분할 개수 (N)</label><input class="input" id="parts-input" type="number" min="2" max="99" step="1" value="2" inputmode="numeric"></div>
+  <div class="field" id="seconds-field" hidden><label class="field-label" for="seconds-input">구간 길이 (초)</label><input class="input" id="seconds-input" type="number" min="1" max="3600" step="1" value="30" inputmode="numeric"></div>
+
+  <div class="field"><label class="field-label" for="out-format">출력 형식</label><select class="select" id="out-format"><option value="wav" selected>WAV · 16-bit PCM</option><option value="mp3">MP3</option></select></div>
+  <div class="field" id="bitrate-field" hidden><label class="field-label" for="mp3-bitrate">MP3 비트레이트</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><div class="summary" id="split-summary">파일을 올리면 나뉠 구간을 미리 보여 줍니다.</div></div>
+
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>분할하고 ZIP 다운로드</button></div>
+<p class="note">MP3 비트레이트는 MP3를 고를 때만 적용됩니다.</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="나눌 오디오 파일을 끌어다 놓으세요">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>나눌 오디오 파일을 끌어다 놓으세요</strong>
+    <span class="hint">MP3 · WAV · OGG · M4A · <b>Ctrl+V</b> 붙여넣기</span>
+    <span class="drop-pill" aria-hidden="true">파일 선택</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>파일은 이 기기 안에서만 처리됩니다</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" aria-label="나눌 오디오 파일을 끌어다 놓으세요">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="file-panel" hidden>
+  <h2>파일 정보</h2>
+  <div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-sub">-</div></div></div>
+  <dl class="info-grid"><div><dt>형식</dt><dd id="info-type">-</dd></div><div><dt>파일 크기</dt><dd id="info-size">-</dd></div><div><dt>길이</dt><dd id="info-dur">-</dd></div><div><dt>샘플레이트</dt><dd id="info-sr">-</dd></div><div><dt>채널</dt><dd id="info-ch">-</dd></div></dl>
+</section>
+<section class="panel" id="list-panel" hidden>
+  <div class="list-head"><h2>분할 구간</h2><span class="list-total">트랙 수 <b id="split-count">0</b></span></div>
+  <div class="rows" id="split-rows"></div>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>결과</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">다시 다운로드</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="결과 미리 듣기" hidden></audio>
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">다음 작업으로 바로 보내기<small>파일을 다시 올리지 않고 이어서 편집</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="mp3-cutter.html" data-target="mp3-cutter">MP3 자르기</a><a class="handoff-chip" href="video-to-mp3.html" data-target="video-to-mp3">동영상 → MP3</a><a class="handoff-chip" href="audio-joiner.html" data-target="audio-joiner">오디오 합치기</a><a class="handoff-chip" href="audio-converter.html" data-target="audio-converter">오디오 포맷 변환</a><a class="handoff-chip" href="compress-audio.html" data-target="compress-audio">오디오 압축</a><a class="handoff-chip" href="volume-booster.html" data-target="volume-booster">음량 키우기·노멀라이즈</a><a class="handoff-chip" href="speed-changer.html" data-target="speed-changer">속도·피치 조절</a><a class="handoff-chip" href="voice-recorder.html" data-target="voice-recorder">웹 음성 녹음기</a><a class="handoff-chip" href="ringtone-maker.html" data-target="ringtone-maker">벨소리 만들기</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">무음 구간 제거</a><a class="handoff-chip" href="audio-effects.html" data-target="audio-effects">오디오 이펙트</a><a class="handoff-chip" href="reverse-audio.html" data-target="reverse-audio">오디오 거꾸로 재생</a><a class="handoff-chip" href="tag-editor.html" data-target="tag-editor">MP3 태그 편집</a><a class="handoff-chip" href="equalizer.html" data-target="equalizer">10밴드 이퀄라이저</a><a class="handoff-chip" href="noise-remover.html" data-target="noise-remover">배경 노이즈 제거</a><a class="handoff-chip" href="voice-changer.html" data-target="voice-changer">음성 변조 · 보이스 체인저</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>사용법</h2>
+<ol><li>나눌 오디오 파일을 끌어다 놓거나 <b>파일 선택</b>으로 올립니다.</li><li><b>N등분</b> 또는 <b>N초마다</b> 중 하나를 고르고 개수·길이를 입력하면 아래 목록에 나뉠 구간이 바로 나타납니다.</li><li>목록의 ▶ 버튼으로 구간을 미리 듣고, 출력 형식(WAV·MP3)을 고릅니다.</li><li><b>분할하고 ZIP 다운로드</b>를 누르면 모든 트랙이 ZIP 하나로 저장되고, 각 구간의 ↓ 버튼으로 따로 받을 수도 있습니다.</li></ol>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>인기 작업 모음</h2><p>검색이 많은 조합을 한 번에 열어 보세요.</p></div>
+    <div class="combo-grid"><a class="combo-card" href="mp4-to-mp3.html"><strong>MP4 → MP3</strong><span>동영상에서 오디오만 뽑기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="wav-to-mp3.html"><strong>WAV → MP3</strong><span>무손실 WAV를 가벼운 MP3로 변환</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="remove-silence.html"><strong>무음 제거</strong><span>팟캐스트·강의의 빈 공백 자동 잘라내기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="audio-effects.html"><strong>Slowed + Reverb</strong><span>틱톡·릴스 바이럴 이펙트 만들기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="ringtone-maker.html"><strong>iPhone 벨소리</strong><span>30초·40초 벨소리를 바로 만들기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="noise-remover.html"><strong>배경 노이즈 제거</strong><span>스펙트럴 게이트로 잡음·히스 줄이기</span><span class="combo-go">바로 열기 →</span></a><a class="combo-card" href="audio-splitter.html"><strong>오디오 분할</strong><span>N등분·N초 간격으로 잘라 ZIP 저장</span><span class="combo-go">바로 열기 →</span></a></div>
+  </section>
+<section class="section">
+<h2>자주 묻는 질문 — 오디오 분할</h2>
+<div class="faq">
+<details open><summary>N등분과 N초마다는 어떻게 다른가요?</summary><p>N등분은 길이를 똑같이 N개로 나눕니다. N초마다는 정해진 초마다 끊어 마지막 구간만 짧을 수 있습니다.</p></details>
+<details><summary>분할한 파일은 어떻게 저장되나요?</summary><p>모든 구간을 ZIP 하나로 묶어 다운로드합니다. 파일 이름은 원본이름-part01, part02… 순서로 붙고, 결과 목록에서 구간별로 따로 받을 수도 있습니다.</p></details>
+<details><summary>1시간짜리 긴 파일도 나눌 수 있나요?</summary><p>네. 긴 파일은 브라우저 메모리를 많이 쓰므로 10~20분씩 나누는 용도로 쓰면 처리하기 쉬워집니다. 너무 길면 먼저 작은 구간으로 나눠 보세요.</p></details>
+<details><summary>구간 경계에 페이드가 들어가나요?</summary><p>아니요. 입력한 위치에서 정확히 잘라 음원을 그대로 유지합니다. 이어 붙여 끊김을 줄이고 싶으면 오디오 합치기의 크로스페이드를 사용하세요.</p></details>
+<details><summary>MP3로 나누면 음질이 떨어지나요?</summary><p>MP3는 손실 압축이라 한 번 더 인코딩됩니다. 원본 화질을 그대로 유지하려면 WAV로 저장하세요. MP3는 192~320 kbps를 권장합니다.</p></details>
+</div>
+</section>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">자매 사이트</span><h2>ImgFeather — 무료 이미지·PDF 도구 29종</h2><p>이미지 압축·변환·HEIC, PDF 합치기·압축·서명·OCR까지 29종. MP3Feather와 같은 방식으로 파일을 서버로 보내지 않고 브라우저에서 처리합니다.</p></div>
+  <a class="btn" href="https://imgfeather.com/" target="_blank" rel="noopener noreferrer">imgfeather.com 방문 ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>오디오 도구</small></a><p>브라우저에서만 실행되는 무료 오디오 도구 17종. 파일은 서버로 전송되지 않습니다.</p></div>
+   <div class="foot-cols"><div><p class="foot-title">오디오 도구</p><nav class="foot-links" aria-label="오디오 도구"><a href="mp3-cutter.html">MP3 자르기</a><a href="video-to-mp3.html">동영상 → MP3</a><a href="audio-joiner.html">오디오 합치기</a><a href="audio-converter.html">오디오 포맷 변환</a><a href="compress-audio.html">오디오 압축</a><a href="volume-booster.html">음량 키우기·노멀라이즈</a><a href="speed-changer.html">속도·피치 조절</a><a href="voice-recorder.html">웹 음성 녹음기</a><a href="ringtone-maker.html">벨소리 만들기</a><a href="remove-silence.html">무음 구간 제거</a><a href="audio-effects.html">오디오 이펙트</a><a href="reverse-audio.html">오디오 거꾸로 재생</a><a href="tag-editor.html">MP3 태그 편집</a><a href="equalizer.html">10밴드 이퀄라이저</a><a href="noise-remover.html">배경 노이즈 제거</a><a href="voice-changer.html">음성 변조 · 보이스 체인저</a><a href="audio-splitter.html">오디오 분할</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="정책 메뉴"><a href="guides.html">가이드</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">·</span><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="contact.html">문의</a><span aria-hidden="true">·</span><a href="contact.html#ad">광고·제휴 문의</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/" rel="noopener">자매 사이트 · ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="언어"><a href="audio-splitter.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/audio-splitter.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/audio-splitter.html" hreflang="ja" lang="ja">日本語</a></nav>
+  <p class="foot-copy">© 2026 MP3Feather · 모든 처리는 브라우저에서 실행됩니다.</p>
+ </div>
+</footer>
+<script src="assets/i18n.js"></script>
+<script src="assets/vendor/lame.min.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/audio-splitter.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

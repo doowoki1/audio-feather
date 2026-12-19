@@ -935,3 +935,40 @@ body {
   .site-footer { padding: 38px 0 26px; margin-top: 44px; }
   .home-sec { padding-top: 30px; }
 }
+
+/* ── v1.4: 신규 도구 톤 · 대용량 안내 · 가이드 ─────────────── */
+.tone-15 { background: linear-gradient(135deg, #0e7490, #2dd4bf); }
+.tone-16 { background: linear-gradient(135deg, #7e22ce, #e879f9); }
+.tone-17 { background: linear-gradient(135deg, #1d4ed8, #60a5fa); }
+.af-file-notice { margin-top: 10px; }
+.af-file-notice a { font-weight: 700; color: var(--brand-ink); text-decoration: underline; }
+.guide-tag {
+  display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+  color: var(--brand-ink); background: var(--brand-soft); border: 1px solid var(--brand-line);
+  border-radius: 999px; padding: 2px 9px; margin-bottom: 4px; width: fit-content;
+}
+.guide-kicker {
+  display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--brand-ink);
+  background: var(--brand-soft); border: 1px solid var(--brand-line);
+  border-radius: 999px; padding: 3px 11px; margin-bottom: 8px;
+}
+.guide-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.guide-card { display: flex; flex-direction: column; gap: 6px; }
+.guide-card-lg { padding: 18px 20px; }
+.guide-body { max-width: 860px; }
+.guide-body h2 { font-size: 20px; margin: 30px 0 10px; color: var(--ink); }
+.guide-body h3 { font-size: 16px; margin: 20px 0 8px; color: var(--brand-ink); }
+.guide-body p, .guide-body li { font-size: 15.5px; line-height: 1.75; color: var(--ink-2); }
+.guide-body ul, .guide-body ol { margin: 0 0 14px; padding-left: 22px; }
+.guide-body li { margin-bottom: 6px; }
+.guide-body b { color: var(--ink); }
+.guide-extra { max-width: 860px; }
+.guide-extra h3 { font-size: 16px; margin: 18px 0 6px; color: var(--brand-ink); }
+.guide-extra p { font-size: 15px; color: var(--ink-2); line-height: 1.75; }
+.table-wrap { overflow-x: auto; margin: 6px 0 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.fmt-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+.fmt-table th, .fmt-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+.fmt-table th { background: var(--brand-soft); color: var(--brand-ink); font-weight: 800; white-space: nowrap; }
+.fmt-table tr:last-child td { border-bottom: 0; }
+.fmt-table td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.guide-back { margin: 22px 0 0; font-weight: 700; }

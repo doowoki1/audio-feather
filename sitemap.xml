@@ -406,6 +406,87 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://doowoki1.github.io/audio-feather/noise-remover.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/noise-remover.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/noise-remover.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/noise-remover.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/noise-remover.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/noise-remover.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/voice-changer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/voice-changer.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/voice-changer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/voice-changer.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/voice-changer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/voice-changer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/voice-changer.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/audio-splitter.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-splitter.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/audio-splitter.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-splitter.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/audio-splitter.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-splitter.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-splitter.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://doowoki1.github.io/audio-feather/mp4-to-mp3.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/mp4-to-mp3.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/mp4-to-mp3.html"/>
@@ -564,6 +645,303 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/flac-to-mp3.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/flac-to-mp3.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/flac-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ogg-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/ogg-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/ogg-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/ogg-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/ogg-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/ogg-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/ogg-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/aac-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/aac-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/aac-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/aac-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/aac-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/aac-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/aac-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/opus-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/opus-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/opus-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/opus-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/opus-to-mp3.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/opus-to-mp3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/opus-to-mp3.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/mp3-to-m4a.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/mp3-to-m4a.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/mp3-to-m4a.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/mp3-to-m4a.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/mp3-to-m4a.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/mp3-to-m4a.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/mp3-to-m4a.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/audio-trimmer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-trimmer.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/audio-trimmer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-trimmer.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/audio-trimmer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-trimmer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-trimmer.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/fade-out-audio.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/fade-out-audio.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/fade-out-audio.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/fade-out-audio.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/fade-out-audio.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/fade-out-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/fade-out-audio.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/background-noise-remover.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/background-noise-remover.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/background-noise-remover.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/background-noise-remover.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/background-noise-remover.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/background-noise-remover.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/background-noise-remover.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guides.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guides.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guides.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/guide-audio-formats.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/guide-audio-formats.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-reduce-background-noise.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-reduce-background-noise.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/guide-split-large-audio.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-split-large-audio.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/en/guide-split-large-audio.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-split-large-audio.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/audio-feather/ja/guide-split-large-audio.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-split-large-audio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-split-large-audio.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-qO4oJ+MwBh74c1oXFJHPg8Fmp/H7XHJlfO+ORatGqIc=&#x27; &#x27;sha256-OdhXNy1EJyjXrroR7lPDU6djCx/Auyw8dvwTgrX4O2s=&#x27; &#x27;sha256-u3ICF0MP+ds1099C8HzB47YRhLMIdWq0myekWqa/qpQ=&#x27; &#x27;sha256-hScsVLp9zZtKvap8h5TeTr411MNe31O97meRRR2Bx6A=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>音声形式の比較 — MP3・WAV・AAC・Opus・FLAC の違い | MP3Feather</title>
+<meta name="description" content="MP3・WAV・AAC（M4A）・OGG・Opus・FLAC を容量・音質・用途で比較。ビットレートの選び方と変換時の注意点までまとめたガイドです。">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/guide-audio-formats.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/guide-audio-formats.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MP3Feather">
+<meta property="og:title" content="音声形式の比較 — MP3・WAV・AAC・Opus・FLAC の違い | MP3Feather">
+<meta property="og:description" content="MP3・WAV・AAC（M4A）・OGG・Opus・FLAC を容量・音質・用途で比較。ビットレートの選び方と変換時の注意点までまとめたガイドです。">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MP3Feather — 音声ツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="音声形式の比較 — MP3・WAV・AAC・Opus・FLAC の違い | MP3Feather">
+<meta name="twitter:description" content="MP3・WAV・AAC（M4A）・OGG・Opus・FLAC を容量・音質・用途で比較。ビットレートの選び方と変換時の注意点までまとめたガイドです。">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "MP3 と WAV のどちらを使うのがよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "保管・編集・再加工は WAV（または FLAC）、共有・再生は MP3 が正解です。WAV は容量が大きいものの元の情報をそのまま保ち、MP3 は小さくてどこでも開けます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AAC と M4A は同じものですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AAC は音声コーデックの名前で、M4A は AAC を収める MP4 コンテナです。iPhone や Mac は M4A を標準でよく扱えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "非可逆形式どうしの変換は問題になりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3 を M4A や OGG に変えるともう一度圧縮され、世代損失が生じます。必要なときだけ 1 回にし、元ファイルは別に保管してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "通話や講義の録音にはどのビットレートがよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "128 kbps なら音声録音に十分です。音楽は 192 kbps 以上をおすすめします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "320 kbps の MP3 は FLAC と同じ音質ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。320 kbps の MP3 は多くの環境で FLAC と聞き分けにくいですが、非可逆圧縮なので完全なロスレスではありません。保管は FLAC で行いましょう。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "変換でファイルサイズはどのくらい変わりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV 1 分（約 10 MB）を 192 kbps の MP3 にすると約 1.4 MB になります。元のビットレートや長さによって変わります。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "音声形式の比較ガイド",
+  "name": "音声形式の比較 — MP3・WAV・AAC・Opus・FLAC の違い | MP3Feather",
+  "description": "MP3・WAV・AAC（M4A）・OGG・Opus・FLAC を容量・音質・用途で比較。ビットレートの選び方と変換時の注意点までまとめたガイドです。",
+  "inLanguage": "ja",
+  "url": "https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html",
+  "mainEntityOfPage": "https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html",
+  "author": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  },
+  "about": "形式ガイド"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "音声形式の比較 — MP3・WAV・AAC・Opus・FLAC の違い | MP3Feather",
+  "description": "MP3・WAV・AAC（M4A）・OGG・Opus・FLAC を容量・音質・用途で比較。ビットレートの選び方と変換時の注意点までまとめたガイドです。",
+  "url": "https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/ja/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MP3Feather",
+      "item": "https://doowoki1.github.io/audio-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ガイド",
+      "item": "https://doowoki1.github.io/audio-feather/ja/guides.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "音声形式の比較 — MP3・WAV・AAC・OGG・Opus・FLAC",
+      "item": "https://doowoki1.github.io/audio-feather/ja/guide-audio-formats.html"
+    }
+  ]
+}
+</script>
+</head>
+<body data-splitter="audio-splitter.html">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>サーバー送信 0%・ファイルは端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">ログイン不要・無料・容量制限なし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>音声ツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">音声ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">音声ツール</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 カット</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">動画 → MP3 抽出</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">音声 結合</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">音声フォーマット変換</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">音声圧縮</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">音量アップ・ノーマライズ</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">速度・ピッチ調整</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">Web 音声レコーダー</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">着信音メーカー</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">無音を除去</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">音声エフェクト</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">音声を逆再生</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 タグ編集</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10バンドイコライザー</span></a><a href="noise-remover.html"><span class="dd-ico tone-15" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M6.5 7.5v9M10 4.5v15M13.5 9v6"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></span><span class="dd-label">ノイズ除去</span></a><a href="voice-changer.html"><span class="dd-ico tone-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3" width="7" height="11" rx="3.5"/><path d="M4.5 11a6.5 6.5 0 0 0 13 0M11 17v3.5M8 20.5h6"/><path d="M19 3.5v4M17 5.5h4"/></svg></span><span class="dd-label">ボイスチェンジャー</span></a><a href="audio-splitter.html"><span class="dd-ico tone-17" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="7" height="12" rx="1.5"/><rect x="14" y="6" width="7" height="12" rx="1.5"/><path d="M12 3.5v17" stroke-dasharray="2.2 2.4"/></svg></span><span class="dd-label">音声 分割</span></a></div></div></div>
+      <a class="nav-link" href="guides.html" aria-current="page">ガイド</a>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../guide-audio-formats.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/guide-audio-formats.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="guide-audio-formats.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">MP3Feather</a> › <a href="guides.html">ガイド</a> › <span>音声形式の比較 — MP3・WAV・AAC・OGG・Opus・FLAC</span></p>
+    <span class="guide-kicker">形式ガイド · 読了目安 6 分</span>
+    <h1>音声形式の比較ガイド</h1>
+    <p class="lead">MP3 は WAV より劣っているのではなく、用途が違います。容量・音質・互換性を基準に、どの形式を選ぶべきかを整理しました。</p>
+  </div>
+  <article class="doc guide-body">
+<h2>まずは形式を整理する</h2><p>音声ファイルは大きく <b>可逆圧縮（ロスレス）</b>（WAV・FLAC）と <b>非可逆圧縮（ロッシー）</b>（MP3・AAC/M4A・OGG・Opus）に分かれます。ロスレスは元の波形をそのまま記録するので音質の劣化はありませんが、容量が大きくなります。ロッシーは耳では気づきにくい部分を省いて、容量を大きく減らします。</p><p>よくある質問が「MP3 は WAV より音質が悪いのか」ですが、正確には <b>用途</b> が違います。保管や編集用のマスターはロスレスで、共有や再生用はロッシーで、という使い分けが基本です。</p><div class="table-wrap"><table class="fmt-table"><thead><tr><th>形式</th><th>圧縮</th><th>容量（1 分あたり）</th><th>向いている用途</th></tr></thead><tbody><tr><td>MP3</td><td>非可逆</td><td>約 1 MB（128 kbps）〜 2.4 MB（320 kbps）</td><td>共有、カーオーディオ、MP3 プレーヤー — 互換性が最も広い</td></tr><tr><td>WAV</td><td>可逆</td><td>約 10 MB（44.1 kHz・16 ビット・ステレオ）</td><td>編集・録音のマスター、もう一度加工するファイル</td></tr><tr><td>AAC / M4A</td><td>非可逆</td><td>約 0.9〜1.4 MB</td><td>iPhone や Mac、YouTube やストリーミングと同じ AAC</td></tr><tr><td>OGG（Vorbis）</td><td>非可逆</td><td>約 1〜2 MB</td><td>ゲーム、オープンソースのアプリ — 同じ容量なら MP3 より少しクリア</td></tr><tr><td>Opus</td><td>非可逆</td><td>約 0.5〜1 MB</td><td>音声通話、Discord や VoIP、インターネット放送</td></tr><tr><td>FLAC</td><td>可逆</td><td>約 5〜7 MB</td><td>マスターの保管 — WAV のおよそ半分の容量で同じ音質</td></tr></tbody></table></div><h2>どの形式を選べばよいか</h2><ul><li><b>どこでも開けてほしい</b> → MP3。カーオーディオ、古いプレーヤー、メッセージアプリの添付まで、ほとんどが受け付けます。</li><li><b>iPhone や Apple 製品で使う</b> → M4A（AAC）。iPhone の着信音やボイスメモはこの形式です。</li><li><b>あとでもう一度カットしたりつないだりする</b> → WAV または FLAC。非可逆形式を何度もエンコードすると、音が濁っていきます。</li><li><b>声が中心で容量を抑えたい</b> → Opus または 128 kbps の MP3。講義や会議録ならこれで十分です。</li></ul><h2>ビットレートの決め方</h2><p>MP3 や AAC のような非可逆形式では、ビットレート（kbps）が音質と容量を決めます。128 kbps は話し声や講義に十分で、192 kbps なら普通の音楽では元ファイルと聞き分けにくくなります。256〜320 kbps はアーカイブに近い品質ですが容量は大きくなります。数字を上げても元の音より良くなるわけではないので、すでに圧縮されたファイルを変換するときは 192 kbps 前後で十分です。</p><h2>形式を変換するときの注意</h2><ul><li>すでに非可逆で圧縮されたファイル（例：MP3）を別の非可逆形式（M4A・OGG）に変えると <b>世代損失</b> が起きます。必要なときだけ 1 回にしましょう。</li><li>変換は、デコード →（必要なら処理）→ 再エンコードの順で動きます。変換前後の容量を比べておくと安心です。</li><li>MP3Feather の変換ツールは、ブラウザが読み込める形式ならほぼ対応し、ファイルをサーバーに送信しません。</li></ul>
+<h2>形式えらびの早見表</h2><div class="table-wrap"><table class="fmt-table"><thead><tr><th>やりたいこと</th><th>おすすめ</th><th>次に試すもの</th></tr></thead><tbody><tr><td>LINE やメールで送りたい</td><td>MP3 128〜192 kbps</td><td>M4A（AAC）</td></tr><tr><td>車や古いプレーヤーで聴きたい</td><td>MP3 192〜320 kbps</td><td>WAV（USB メモリ向け）</td></tr><tr><td>iPhone の着信音にしたい</td><td>M4A（AAC）30 秒以内</td><td>MP3（対応アプリ経由）</td></tr><tr><td>動画編集で使いたい</td><td>WAV（16 ビット PCM）</td><td>FLAC</td></tr><tr><td>講義や会議を保存したい</td><td>Opus または MP3 64〜128 kbps</td><td>M4A（AAC）</td></tr><tr><td>マスターを長く保管したい</td><td>FLAC（ロスレス）</td><td>WAV</td></tr></tbody></table></div><h2>拡張子ごとのひとことメモ</h2><ul><li><b>.mp3</b>：再生できる機器が最も多い。ビットレートは 128 / 192 / 256 / 320 kbps が一般的。</li><li><b>.wav</b>：非圧縮。44.1 kHz・16 ビット・ステレオで 1 分約 10 MB。編集ソフトとの相性が良い。</li><li><b>.m4a</b>：AAC を収めた MP4 コンテナ。iPhone・Mac と相性が良い。</li><li><b>.aac</b>：生の ADTS ストリーム。ラジオ録音などで見かける。</li><li><b>.ogg / .opus</b>：Ogg コンテナ。ゲームや VoIP で使われる。対応していない機器もある。</li><li><b>.flac</b>：ロスレス。WAV のおよそ半分の容量で同じ音質を保てる。</li></ul>
+  </article>
+<section class="home-sec" id="guide-tools">
+    <div class="sec-head"><h2>このガイドで使うツール</h2><p>表で選んだツールを開いて、すぐにファイルを処理してみてください。</p></div>
+    <div class="fmt-grid"><a class="fmt-card" href="audio-converter.html"><span class="fmt-tag"><b class="to">音声フォーマット変換</b></span><strong>音声フォーマット変換</strong><span class="fmt-desc">MP3・WAV・OGG・M4A を WAV または MP3 に変換</span></a><a class="fmt-card" href="mp3-to-wav.html"><span class="fmt-tag"><b>MP3</b><i aria-hidden="true">→</i><b class="to">WAV</b></span><strong>MP3 → WAV</strong><span class="fmt-desc">MP3を編集用ロスレスWAVへ</span></a><a class="fmt-card" href="wav-to-mp3.html"><span class="fmt-tag"><b>WAV</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>WAV → MP3</strong><span class="fmt-desc">大きなWAV録音を軽いMP3へ</span></a><a class="fmt-card" href="flac-to-mp3.html"><span class="fmt-tag"><b>FLAC</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>FLAC → MP3</strong><span class="fmt-desc">ロスレスFLACを携帯再生向けMP3へ</span></a><a class="fmt-card" href="ogg-to-mp3.html"><span class="fmt-tag"><b>OGG</b><i aria-hidden="true">→</i><b class="to">MP3</b></span><strong>OGG → MP3</strong><span class="fmt-desc">オープンな OGG・Opus 音声をどこでも再生できる MP3 へ</span></a><a class="fmt-card" href="mp3-to-m4a.html"><span class="fmt-tag"><b>MP3</b><i aria-hidden="true">→</i><b class="to">M4A</b></span><strong>MP3 → M4A</strong><span class="fmt-desc">MP3 を iPhone・Apple 製品が得意な M4A（AAC）へ</span></a><a class="fmt-card" href="compress-audio.html"><span class="fmt-tag"><b class="to">音声圧縮</b></span><strong>音声圧縮</strong><span class="fmt-desc">ビットレート・モノラル・サンプルレートで容量を減らす</span></a></div>
+  </section>
+<section class="section">
+<h2>よくある質問</h2>
+<div class="faq">
+<details open><summary>MP3 と WAV のどちらを使うのがよいですか？</summary><p>保管・編集・再加工は WAV（または FLAC）、共有・再生は MP3 が正解です。WAV は容量が大きいものの元の情報をそのまま保ち、MP3 は小さくてどこでも開けます。</p></details>
+<details><summary>AAC と M4A は同じものですか？</summary><p>AAC は音声コーデックの名前で、M4A は AAC を収める MP4 コンテナです。iPhone や Mac は M4A を標準でよく扱えます。</p></details>
+<details><summary>非可逆形式どうしの変換は問題になりますか？</summary><p>MP3 を M4A や OGG に変えるともう一度圧縮され、世代損失が生じます。必要なときだけ 1 回にし、元ファイルは別に保管してください。</p></details>
+<details><summary>通話や講義の録音にはどのビットレートがよいですか？</summary><p>128 kbps なら音声録音に十分です。音楽は 192 kbps 以上をおすすめします。</p></details>
+<details><summary>320 kbps の MP3 は FLAC と同じ音質ですか？</summary><p>いいえ。320 kbps の MP3 は多くの環境で FLAC と聞き分けにくいですが、非可逆圧縮なので完全なロスレスではありません。保管は FLAC で行いましょう。</p></details>
+<details><summary>変換でファイルサイズはどのくらい変わりますか？</summary><p>WAV 1 分（約 10 MB）を 192 kbps の MP3 にすると約 1.4 MB になります。元のビットレートや長さによって変わります。</p></details>
+</div>
+</section>
+<p class="guide-back"><a href="guides.html">← ガイド一覧へ</a></p>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。MP3Feather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div>
+  <a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>音声ツール</small></a><p>ブラウザだけで動く無料音声ツール 17 種。ファイルはサーバーに送信されません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">音声ツール</p><nav class="foot-links" aria-label="音声ツール"><a href="mp3-cutter.html">MP3 カット</a><a href="video-to-mp3.html">動画 → MP3 抽出</a><a href="audio-joiner.html">音声 結合</a><a href="audio-converter.html">音声フォーマット変換</a><a href="compress-audio.html">音声圧縮</a><a href="volume-booster.html">音量アップ・ノーマライズ</a><a href="speed-changer.html">速度・ピッチ調整</a><a href="voice-recorder.html">Web 音声レコーダー</a><a href="ringtone-maker.html">着信音メーカー</a><a href="remove-silence.html">無音を除去</a><a href="audio-effects.html">音声エフェクト</a><a href="reverse-audio.html">音声を逆再生</a><a href="tag-editor.html">MP3 タグ編集</a><a href="equalizer.html">10バンドイコライザー</a><a href="noise-remover.html">ノイズ除去</a><a href="voice-changer.html">ボイスチェンジャー</a><a href="audio-splitter.html">音声 分割</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="guides.html">ガイド</a><span aria-hidden="true">·</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="contact.html#ad">広告・提携のお問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../guide-audio-formats.html" hreflang="ko" lang="ko">韓国語</a><span aria-hidden="true">·</span><a href="../en/guide-audio-formats.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="guide-audio-formats.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 MP3Feather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

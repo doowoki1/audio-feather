@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-9j0AuKh1VO15QY0ntSiyucVdLm2dKG4QJpjckcyeOL8=&#x27; &#x27;sha256-lZ+1/hlSPDXq/Mr+RWgO4ubW0hJlMwDrorti+7rukNY=&#x27; &#x27;sha256-isVQh/FHdBY00Zv1rs+1ffsuLXf4AIQUNcBN98BuBwc=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>音声 分割 — N 等分・N 秒ごとに分けて ZIP 保存 | MP3Feather</title>
+<meta name="description" content="長い MP3・WAV を N 等分・N 秒ごとに切り分け、ZIP でまとめてダウンロード。区間の試聴、WAV・MP3 保存。ブラウザ内ですぐ。">
+<link rel="canonical" href="https://doowoki1.github.io/audio-feather/ja/audio-splitter.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/audio-splitter.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/audio-splitter.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/audio-splitter.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/audio-splitter.html">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MP3Feather">
+<meta property="og:title" content="音声 分割 — N 等分・N 秒ごとに分けて ZIP 保存 | MP3Feather">
+<meta property="og:description" content="長い MP3・WAV を N 等分・N 秒ごとに切り分け、ZIP でまとめてダウンロード。区間の試聴、WAV・MP3 保存。ブラウザ内ですぐ。">
+<meta property="og:url" content="https://doowoki1.github.io/audio-feather/ja/audio-splitter.html">
+<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MP3Feather — 音声ツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="音声 分割 — N 等分・N 秒ごとに分けて ZIP 保存 | MP3Feather">
+<meta name="twitter:description" content="長い MP3・WAV を N 等分・N 秒ごとに切り分け、ZIP でまとめてダウンロード。区間の試聴、WAV・MP3 保存。ブラウザ内ですぐ。">
+<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "N 等分と N 秒ごとの違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "N 等分は長さを N 個に均等に分けます。N 秒ごとは決まった秒数で区切るため、最後の区間だけ短くなることがあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "分割したファイルはどのように保存されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "すべての区間を 1 つの ZIP にまとめてダウンロードします。ファイル名は元の名前-part01、part02… となり、結果リストから区間ごとに個別に保存することもできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1 時間の長いファイルも分割できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。長いファイルはブラウザのメモリを多く使うため、10〜20 分ずつに分ける用途なら扱いやすくなります。とても長い場合は、まず小さな区間に分けてお試しください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "区間の境目にフェードは入りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。入力した位置で正確に切るだけで、音源はそのまま残します。あとでつなぐ際の違和感を減らしたい場合は、音声結合のクロスフェードを使ってください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MP3 に分けると音質は落ちますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MP3 は非可逆圧縮なので、もう一度エンコードされます。元のサンプルをそのまま保つには WAV で保存してください。MP3 は 192〜320 kbps がおすすめです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "分割したあとの区間を名前順に並べるには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "パート番号は 01・02・03… と 2 桁で付くので、ファイル名で並べ替えると元の順番どおりになります。区間の数が 100 を超える場合は自動的に桁数が増えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "0.05 秒より短い区間は作れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "極端に短い区間は音が途切れやすいため、1 区間あたり 0.05 秒未満になる指定は自動的に調整されます。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MP3Feather 音声 分割",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "url": "https://doowoki1.github.io/audio-feather/ja/audio-splitter.html",
+  "description": "長い MP3・WAV を N 等分・N 秒ごとに切り分け、ZIP でまとめてダウンロード。区間の試聴、WAV・MP3 保存。ブラウザ内ですぐ。",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MP3Feather",
+    "url": "https://doowoki1.github.io/audio-feather/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MP3Feather",
+      "item": "https://doowoki1.github.io/audio-feather/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "音声 分割",
+      "item": "https://doowoki1.github.io/audio-feather/ja/audio-splitter.html"
+    }
+  ]
+}
+</script>
+</head>
+<body data-splitter="audio-splitter.html">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>サーバー送信 0%・ファイルは端末の外に出ません</b></span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">ログイン不要・無料・容量制限なし</span><span class="spacer" aria-hidden="true"></span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト ImgFeather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>音声ツール</small></a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-tools">音声ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-tools" hidden><p class="dd-title">音声ツール</p><div class="dd-grid"><a href="mp3-cutter.html"><span class="dd-ico tone-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2 20 18.5M20 5.5 8.6 15.8"/><path d="M12.5 12h5" opacity=".45"/></svg></span><span class="dd-label">MP3 カット</span></a><a href="video-to-mp3.html"><span class="dd-ico tone-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2.2M3 15h2.2M18.8 9H21M18.8 15H21" opacity=".55"/></svg></span><span class="dd-label">動画 → MP3 抽出</span></a><a href="audio-joiner.html"><span class="dd-ico tone-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12l-2.6 2.6a3.1 3.1 0 0 0 4.4 4.4L12.4 16.4"/><path d="M16 12l2.6-2.6a3.1 3.1 0 0 0-4.4-4.4L11.6 7.6"/></svg></span><span class="dd-label">音声 結合</span></a><a href="audio-converter.html"><span class="dd-ico tone-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h13M14 5l3.5 3.5L14 12"/><path d="M20 15.5H7M10 12l-3.5 3.5L10 19"/></svg></span><span class="dd-label">音声フォーマット変換</span></a><a href="compress-audio.html"><span class="dd-ico tone-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4.5M8.5 12 5.8 9.3M8.5 12l-2.7 2.7"/><path d="M20 12h-4.5M15.5 12l2.7-2.7M15.5 12l2.7 2.7"/><path d="M12 4v3.2M12 16.8V20"/></svg></span><span class="dd-label">音声圧縮</span></a><a href="volume-booster.html"><span class="dd-ico tone-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8v4.4h3l4 3.3V6.5l-4 3.3z"/><path d="M14.6 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="dd-label">音量アップ・ノーマライズ</span></a><a href="speed-changer.html"><span class="dd-ico tone-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5a8 8 0 1 1 14 0"/><path d="M12 13.5l4.2-4.2"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor" stroke="none"/><path d="M6.2 19h11.6" opacity=".45"/></svg></span><span class="dd-label">速度・ピッチ調整</span></a><a href="voice-recorder.html"><span class="dd-ico tone-8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="dd-label">Web 音声レコーダー</span></a><a href="ringtone-maker.html"><span class="dd-ico tone-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3.2 5.4c.8-1.3 1.9-2.1 3.2-2.6M20.8 5.4c-.8-1.3-1.9-2.1-3.2-2.6"/></svg></span><span class="dd-label">着信音メーカー</span></a><a href="remove-silence.html"><span class="dd-ico tone-10" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 11v2M15 11v2M18 7v10M21 10v4"/><path d="M11.5 4.5 12.5 19.5" opacity=".5"/></svg></span><span class="dd-label">無音を除去</span></a><a href="audio-effects.html"><span class="dd-ico tone-11" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 15l.6 1.6 1.6.6-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4z"/></svg></span><span class="dd-label">音声エフェクト</span></a><a href="reverse-audio.html"><span class="dd-ico tone-12" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7 4.5 12 11 17z"/><path d="M19.5 7 13 12l6.5 5z"/><path d="M4.5 5v14" opacity=".45"/></svg></span><span class="dd-label">音声を逆再生</span></a><a href="tag-editor.html"><span class="dd-ico tone-13" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5V5a1 1 0 0 1 1-1h2.5l9.8 9.8a1.4 1.4 0 0 1 0 2l-2.5 2.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.2"/><path d="M13.5 18.5 15 17l2.5 2.5L19 18" opacity=".55"/></svg></span><span class="dd-label">MP3 タグ編集</span></a><a href="equalizer.html"><span class="dd-ico tone-14" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" opacity=".45"/><circle cx="4" cy="9" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="2" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">10バンドイコライザー</span></a><a href="noise-remover.html"><span class="dd-ico tone-15" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M6.5 7.5v9M10 4.5v15M13.5 9v6"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></span><span class="dd-label">ノイズ除去</span></a><a href="voice-changer.html"><span class="dd-ico tone-16" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3" width="7" height="11" rx="3.5"/><path d="M4.5 11a6.5 6.5 0 0 0 13 0M11 17v3.5M8 20.5h6"/><path d="M19 3.5v4M17 5.5h4"/></svg></span><span class="dd-label">ボイスチェンジャー</span></a><a href="audio-splitter.html" aria-current="page"><span class="dd-ico tone-17" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="7" height="12" rx="1.5"/><rect x="14" y="6" width="7" height="12" rx="1.5"/><path d="M12 3.5v17" stroke-dasharray="2.2 2.4"/></svg></span><span class="dd-label">音声 分割</span></a></div></div></div>
+      <a class="nav-link" href="guides.html">ガイド</a>
+      <a class="nav-link" href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-link" href="../audio-splitter.html" hreflang="ko" lang="ko"><span class="lg-full">KO</span></a><a class="lang-link" href="../en/audio-splitter.html" hreflang="en" lang="en"><span class="lg-full">EN</span></a><a class="lang-link is-on" href="audio-splitter.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">MP3Feather</a> › <span>音声 分割</span></p>
+    <h1>音声 分割 — N 等分・時間ごとに切り分け</h1>
+    <p class="lead">長い音声を N 等分、または N 秒ごとのトラックに分けて 1 つの ZIP でまとめてダウンロードします。区間ごとに試聴・個別ダウンロードもでき、出力は WAV または MP3 から選べます。</p>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはサーバーに送信されず、このブラウザ内だけで処理されます。</p>
+  </div>
+  <div class="tool-layout">
+    <aside class="side"><div class="panel"><h2>分割の設定</h2>
+  <div class="field"><span class="field-label">分割の方式</span><div class="mode-toggle" role="group" aria-label="分割の方式"><button type="button" class="mode-btn" id="mode-parts" aria-pressed="true">N 等分</button><button type="button" class="mode-btn" id="mode-seconds" aria-pressed="false">N 秒ごと</button></div></div>
+  <div class="field" id="parts-field"><label class="field-label" for="parts-input">等分する数（N）</label><input class="input" id="parts-input" type="number" min="2" max="99" step="1" value="2" inputmode="numeric"></div>
+  <div class="field" id="seconds-field" hidden><label class="field-label" for="seconds-input">1 区間の長さ（秒）</label><input class="input" id="seconds-input" type="number" min="1" max="3600" step="1" value="30" inputmode="numeric"></div>
+
+  <div class="field"><label class="field-label" for="out-format">出力形式</label><select class="select" id="out-format"><option value="wav" selected>WAV · 16-bit PCM</option><option value="mp3">MP3</option></select></div>
+  <div class="field" id="bitrate-field" hidden><label class="field-label" for="mp3-bitrate">MP3 ビットレート</label><select class="select" id="mp3-bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+  <div class="field"><div class="summary" id="split-summary">ファイルを追加すると分割区間をプレビューします。</div></div>
+
+  <div class="field"><button class="btn btn-primary btn-block" id="apply-btn" type="button" disabled>分割して ZIP でダウンロード</button></div>
+<p class="note">MP3 ビットレートは MP3 を選んだときだけ適用されます。</p></div></aside>
+    <section class="stack">
+      <div class="panel" id="drop-panel">
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="分割する音声ファイルをドロップ">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <strong>分割する音声ファイルをドロップ</strong>
+    <span class="hint">MP3・WAV・OGG・M4A・<b>Ctrl+V</b> で貼り付け</span>
+    <span class="drop-pill" aria-hidden="true">ファイルを選択</span>
+    <span class="drop-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>ファイルはこの端末内だけで処理されます</span>
+    <input class="drop-input" id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" aria-label="分割する音声ファイルをドロップ">
+  </div>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<section class="panel" id="file-panel" hidden>
+  <h2>ファイル情報</h2>
+  <div class="file-row"><span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></svg></span><div class="file-meta"><div class="file-name" id="file-name">-</div><div class="file-sub" id="file-sub">-</div></div></div>
+  <dl class="info-grid"><div><dt>形式</dt><dd id="info-type">-</dd></div><div><dt>ファイルサイズ</dt><dd id="info-size">-</dd></div><div><dt>長さ</dt><dd id="info-dur">-</dd></div><div><dt>サンプルレート</dt><dd id="info-sr">-</dd></div><div><dt>チャンネル</dt><dd id="info-ch">-</dd></div></dl>
+</section>
+<section class="panel" id="list-panel" hidden>
+  <div class="list-head"><h2>分割区間</h2><span class="list-total">トラック数 <b id="split-count">0</b></span></div>
+  <div class="rows" id="split-rows"></div>
+</section>
+<section class="panel" id="result-panel" hidden>
+  <h2>結果</h2>
+
+  <div class="file-row">
+    <div class="file-meta"><div class="file-name" id="result-name">-</div><div class="file-sub" id="result-sub">-</div></div>
+    <button class="btn btn-ghost btn-sm" id="result-dl" type="button">もう一度ダウンロード</button>
+  </div>
+  <div class="result-stats" id="result-stats"></div>
+  <audio class="audio-preview" id="result-audio" controls preload="metadata" aria-label="結果の試聴" hidden></audio>
+  <div class="handoff" id="handoff">
+    <p class="handoff-title">次のツールへそのまま送る<small>再アップロードなしで続けて編集</small></p>
+    <div class="handoff-chips"><a class="handoff-chip" href="mp3-cutter.html" data-target="mp3-cutter">MP3 カット</a><a class="handoff-chip" href="video-to-mp3.html" data-target="video-to-mp3">動画 → MP3 抽出</a><a class="handoff-chip" href="audio-joiner.html" data-target="audio-joiner">音声 結合</a><a class="handoff-chip" href="audio-converter.html" data-target="audio-converter">音声フォーマット変換</a><a class="handoff-chip" href="compress-audio.html" data-target="compress-audio">音声圧縮</a><a class="handoff-chip" href="volume-booster.html" data-target="volume-booster">音量アップ・ノーマライズ</a><a class="handoff-chip" href="speed-changer.html" data-target="speed-changer">速度・ピッチ調整</a><a class="handoff-chip" href="voice-recorder.html" data-target="voice-recorder">Web 音声レコーダー</a><a class="handoff-chip" href="ringtone-maker.html" data-target="ringtone-maker">着信音メーカー</a><a class="handoff-chip" href="remove-silence.html" data-target="remove-silence">無音を除去</a><a class="handoff-chip" href="audio-effects.html" data-target="audio-effects">音声エフェクト</a><a class="handoff-chip" href="reverse-audio.html" data-target="reverse-audio">音声を逆再生</a><a class="handoff-chip" href="tag-editor.html" data-target="tag-editor">MP3 タグ編集</a><a class="handoff-chip" href="equalizer.html" data-target="equalizer">10バンドイコライザー</a><a class="handoff-chip" href="noise-remover.html" data-target="noise-remover">ノイズ除去</a><a class="handoff-chip" href="voice-changer.html" data-target="voice-changer">ボイスチェンジャー</a></div>
+  </div>
+</section>
+    </section>
+  </div>
+<section class="section steps">
+<h2>使い方</h2>
+<ol><li>分割したい音声ファイルをドロップするか、<b>ファイルを選択</b>から追加します。</li><li><b>N 等分</b>か<b>N 秒ごと</b>のどちらかを選び、個数・長さを入力すると、下のリストに分割区間がすぐ表示されます。</li><li>リストの ▶ ボタンで区間を試聴し、出力形式（WAV・MP3）を選びます。</li><li><b>分割して ZIP でダウンロード</b>を押すと、すべてのトラックが 1 つの ZIP にまとまります。各区間の ↓ ボタンで個別に保存することもできます。</li></ol>
+</section>
+<section class="section guide-extra">
+<h2></h2>
+<h3>音声分割の用語メモ</h3>
+<p>「N 等分」はファイルの長さを N 個に均等に分けます（N は 2〜99）。「N 秒ごと」は決まった秒数で区切り、最後の区間だけ短くなることがあります。</p>
+<p>出力は WAV（非圧縮 16 ビット PCM）または MP3（32〜320 kbps）です。結果は ZIP 1 つにまとめて保存され、各行の ↓ ボタンから個別にも保存できます。ファイル名は元の名前-part01, part02… の順になります。</p>
+</section>
+<section class="home-sec" id="combos">
+    <div class="sec-head"><h2>人気の音声作業</h2><p>検索の多い組み合わせをすぐに開けます。</p></div>
+    <div class="combo-grid"><a class="combo-card" href="mp4-to-mp3.html"><strong>MP4 → MP3</strong><span>動画から音声だけを抽出</span><span class="combo-go">開く →</span></a><a class="combo-card" href="wav-to-mp3.html"><strong>WAV → MP3</strong><span>WAV を軽い MP3 に変換</span><span class="combo-go">開く →</span></a><a class="combo-card" href="remove-silence.html"><strong>無音を除去</strong><span>ポッドキャスト・講義の空白を自動カット</span><span class="combo-go">開く →</span></a><a class="combo-card" href="audio-effects.html"><strong>Slowed + Reverb</strong><span>TikTok・リール風のバイラル効果</span><span class="combo-go">開く →</span></a><a class="combo-card" href="ringtone-maker.html"><strong>iPhone 着信音</strong><span>30秒・40秒の着信音をすぐ作成</span><span class="combo-go">開く →</span></a><a class="combo-card" href="noise-remover.html"><strong>背景ノイズ除去</strong><span>スペクトラルゲートで雑音・ヒスを抑える</span><span class="combo-go">開く →</span></a><a class="combo-card" href="audio-splitter.html"><strong>音声分割</strong><span>N 等分・N 秒ごとに分けて ZIP 保存</span><span class="combo-go">開く →</span></a></div>
+  </section>
+<section class="section">
+<h2>よくある質問 — 音声 分割</h2>
+<div class="faq">
+<details open><summary>N 等分と N 秒ごとの違いは何ですか？</summary><p>N 等分は長さを N 個に均等に分けます。N 秒ごとは決まった秒数で区切るため、最後の区間だけ短くなることがあります。</p></details>
+<details><summary>分割したファイルはどのように保存されますか？</summary><p>すべての区間を 1 つの ZIP にまとめてダウンロードします。ファイル名は元の名前-part01、part02… となり、結果リストから区間ごとに個別に保存することもできます。</p></details>
+<details><summary>1 時間の長いファイルも分割できますか？</summary><p>はい。長いファイルはブラウザのメモリを多く使うため、10〜20 分ずつに分ける用途なら扱いやすくなります。とても長い場合は、まず小さな区間に分けてお試しください。</p></details>
+<details><summary>区間の境目にフェードは入りますか？</summary><p>いいえ。入力した位置で正確に切るだけで、音源はそのまま残します。あとでつなぐ際の違和感を減らしたい場合は、音声結合のクロスフェードを使ってください。</p></details>
+<details><summary>MP3 に分けると音質は落ちますか？</summary><p>MP3 は非可逆圧縮なので、もう一度エンコードされます。元のサンプルをそのまま保つには WAV で保存してください。MP3 は 192〜320 kbps がおすすめです。</p></details>
+<details><summary>分割したあとの区間を名前順に並べるには？</summary><p>パート番号は 01・02・03… と 2 桁で付くので、ファイル名で並べ替えると元の順番どおりになります。区間の数が 100 を超える場合は自動的に桁数が増えます。</p></details>
+<details><summary>0.05 秒より短い区間は作れますか？</summary><p>極端に短い区間は音が途切れやすいため、1 区間あたり 0.05 秒未満になる指定は自動的に調整されます。</p></details>
+</div>
+</section>
+<section class="sister" aria-label="ImgFeather">
+  <div class="sister-body"><span class="sister-kicker">姉妹サイト</span><h2>ImgFeather — 無料の画像・PDFツール29種</h2><p>画像の圧縮・変換・HEIC、PDF の結合・圧縮・署名・OCR まで29種。MP3Feather と同じく、ファイルをサーバーに送らずブラウザ内で処理します。</p></div>
+  <a class="btn" href="https://imgfeather.com/ja/" target="_blank" rel="noopener noreferrer">imgfeather.com を見る ↗</a>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot-inner">
+  <div class="foot-top">
+   <div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.9c-3.7-.45-6.4 1.05-7.6 3.5-.8 1.8.1 3.8 1.9 4.4 1.9.6 3.9-.45 4.8-2.3.8-1.75.85-3.75.6-5.6z"/><path d="M15.2 6.2 4.7 16.6"/><path d="M4.7 16.6 4.1 19l2.4-.5"/><g fill="#ffc9bd" stroke="none"><rect x="14.8" y="15" width="1.9" height="4.5" rx=".95"/><rect x="17.5" y="12.4" width="1.9" height="9.6" rx=".95"/><rect x="20.2" y="14.4" width="1.9" height="6" rx=".95"/></g></svg></span>MP3Feather <small>音声ツール</small></a><p>ブラウザだけで動く無料音声ツール 17 種。ファイルはサーバーに送信されません。</p></div>
+   <div class="foot-cols"><div><p class="foot-title">音声ツール</p><nav class="foot-links" aria-label="音声ツール"><a href="mp3-cutter.html">MP3 カット</a><a href="video-to-mp3.html">動画 → MP3 抽出</a><a href="audio-joiner.html">音声 結合</a><a href="audio-converter.html">音声フォーマット変換</a><a href="compress-audio.html">音声圧縮</a><a href="volume-booster.html">音量アップ・ノーマライズ</a><a href="speed-changer.html">速度・ピッチ調整</a><a href="voice-recorder.html">Web 音声レコーダー</a><a href="ringtone-maker.html">着信音メーカー</a><a href="remove-silence.html">無音を除去</a><a href="audio-effects.html">音声エフェクト</a><a href="reverse-audio.html">音声を逆再生</a><a href="tag-editor.html">MP3 タグ編集</a><a href="equalizer.html">10バンドイコライザー</a><a href="noise-remover.html">ノイズ除去</a><a href="voice-changer.html">ボイスチェンジャー</a><a href="audio-splitter.html">音声 分割</a></nav></div></div>
+  </div>
+  <nav class="foot-links foot-legal" aria-label="ポリシー"><a href="guides.html">ガイド</a><span aria-hidden="true">·</span><a href="privacy.html">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="terms.html">利用規約</a><span aria-hidden="true">·</span><a href="contact.html">お問い合わせ</a><span aria-hidden="true">·</span><a href="contact.html#ad">広告・提携のお問い合わせ</a><span aria-hidden="true">·</span><a href="https://imgfeather.com/ja/" rel="noopener">姉妹サイト・ImgFeather (imgfeather.com) ↗</a></nav>
+  <nav class="foot-links foot-lang" aria-label="言語"><a href="../audio-splitter.html" hreflang="ko" lang="ko">韓国語</a><span aria-hidden="true">·</span><a href="../en/audio-splitter.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="audio-splitter.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  <p class="foot-copy">© 2026 MP3Feather · すべての処理はブラウザ内で実行されます。</p>
+ </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/vendor/lame.min.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/audio-splitter.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

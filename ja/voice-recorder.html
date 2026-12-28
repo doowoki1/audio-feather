@@ -199,8 +199,8 @@
   <div class="wave-wrap" id="wave-wrap">
     <canvas class="wave-canvas" aria-hidden="true"></canvas>
     <div class="wave-sel" tabindex="0" role="group" aria-label="選択範囲">
-      <span class="sel-handle sel-handle-l" tabindex="0" role="slider" aria-label="開始（秒）" aria-valuemin="0"></span>
-      <span class="sel-handle sel-handle-r" tabindex="0" role="slider" aria-label="終了（秒）" aria-valuemin="0"></span>
+      <span class="sel-handle sel-handle-l" tabindex="0" role="slider" aria-valuemax="0" aria-valuenow="0" aria-label="開始（秒）" aria-valuemin="0"></span>
+      <span class="sel-handle sel-handle-r" tabindex="0" role="slider" aria-valuemax="0" aria-valuenow="0" aria-label="終了（秒）" aria-valuemin="0"></span>
     </div>
     <div class="wave-cursor" hidden></div>
   </div>
@@ -275,11 +275,12 @@
   <p class="foot-copy">© 2026 MP3Feather · すべての処理はブラウザ内で実行されます。</p>
  </div>
 </footer>
-<script src="../assets/i18n.js"></script>
-<script src="../assets/vendor/lame.min.js"></script>
-<script src="../assets/engine.js"></script>
-<script src="../assets/trim.js"></script>
-<script src="../assets/recorder.js"></script>
-<script src="../assets/site.js"></script>
+<script defer src="../assets/i18n.js"></script>
+<script defer src="../assets/vendor/lame.min.js"></script>
+<script defer src="../assets/engine.js"></script>
+<script defer src="../assets/trim.js"></script>
+<script defer src="../assets/recorder.js"></script>
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/guard.js"></script>
 </body>
 </html>

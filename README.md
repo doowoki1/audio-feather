@@ -1,13 +1,13 @@
 # MP3Feather 🎧
 
-**브라우저 안에서만 끝내는 무료 오디오 도구 17종** — 서버비 0원, 100% 클라이언트 처리.
-도구끼리 파일을 다시 올리지 않고 이어서 작업하는 **도구 간 바로 보내기(Zero Re-upload)** 파이프라인, 검색 수요가 높은 포맷 조합을 위한 **포맷별 전용 랜딩 페이지 10종**, 기능 키워드 랜딩 3종, **오디오 가이드 3편 + 가이드 허브**(한·영·일)를 제공합니다. (v1.4)
+**브라우저 안에서만 끝내는 무료 오디오 도구 18종** — 서버비 0원, 100% 클라이언트 처리.
+도구끼리 파일을 다시 올리지 않고 이어서 작업하는 **도구 간 바로 보내기(Zero Re-upload)** 파이프라인, 검색 수요가 높은 포맷 조합을 위한 **포맷별 전용 랜딩 페이지 12종**, 기능 키워드 랜딩 3종, **오디오 가이드 3편 + 가이드 허브**(한·영·일)를 제공합니다. (v1.4)
 자매 사이트 [ImgFeather (imgfeather.com)](https://imgfeather.com/)와 같은 방식으로, 파일을 서버로 전송하지 않고 기기 안에서 디코딩·편집·인코딩합니다.
 
 - 라이브: https://doowoki1.github.io/audio-feather/
 - 문의 · 광고 · 제휴: k.doowon@gmail.com (사이트 내에서는 푸터의 작은 문의 링크와 `contact.html`에서만 안내)
 
-## 도구 17종
+## 도구 18종
 
 | # | 도구 | 경로 | 핵심 기능 |
 |---|------|------|-----------|
@@ -28,9 +28,10 @@
 | ⑮ | 배경 노이즈 제거 | `noise-remover.html` | 스펙트럴 게이트(1024-point STFT, 무음 구간 자동 잡음 프로파일) · 노이즈 감쇠 6~30 dB · 민감도 · 하이패스/로우패스 · 음성 선명도 부스트(2.6 kHz) · 원본/처리 후/전후 비교 재생 · WAV/MP3 |
 | ⑯ | 음성 변조 · 보이스 체인저 | `voice-changer.html` | 8 프리셋(딥 보이스·하이 보이스·헬륨·로봇·동굴·라디오·에코·확성기) · 피치 -12~+12 반음(리샘플+WSOLA로 길이 유지) · 속도 0.5×~2× · 포먼트(낮게/보통/높게) · 앞 8초 미리 듣기 · WAV/MP3 |
 | ⑰ | 오디오 분할 | `audio-splitter.html` | N등분(2~99) 또는 N초마다 분할 · 구간별 미리 듣기/개별 다운로드 · 순수 JS ZIP 일괄 다운로드 · WAV/MP3 |
+| ⑱ | 마이크 테스트 | `mic-test.html` | 입력 레벨·피크(dB) 실시간 미터 · 장치·샘플레이트·채널 표시 · 에코 제거/노이즈 억제 토글 · 짧은 녹음 후 재생 |
 
-### 포맷별 전용 랜딩 페이지 10종 (한·영·일 = 30페이지)
-`mp4-to-mp3.html` · `m4a-to-mp3.html` · `wav-to-mp3.html` · `mp3-to-wav.html` · `mov-to-mp3.html` · `flac-to-mp3.html` · `ogg-to-mp3.html` · `aac-to-mp3.html` · `opus-to-mp3.html` · `mp3-to-m4a.html`
+### 포맷별 전용 랜딩 페이지 12종 (한·영·일 = 30페이지)
+`mp4-to-mp3.html` · `m4a-to-mp3.html` · `wav-to-mp3.html` · `mp3-to-wav.html` · `mov-to-mp3.html` · `flac-to-mp3.html` · `ogg-to-mp3.html` · `aac-to-mp3.html` · `opus-to-mp3.html` · `mp3-to-m4a.html` · `webm-to-mp3.html` · `mkv-to-mp3.html`
 - 각 페이지는 고유한 제목·설명·사용법·품질 팁·FAQ 5문항(`FAQPage` JSON-LD)을 담고, 내장 변환 엔진이 해당 입력/출력 포맷을 기본값으로 잡아 페이지에서 바로 변환까지 끝납니다(여러 파일은 ZIP). 오디오 포맷 변환은 이제 M4A(AAC, 브라우저 MediaRecorder 지원 시) 출력도 선택할 수 있습니다.
 - 홈의 `포맷별 변환 바로가기`와 `인기 작업 모음`에서 연결되며, 각 랜딩 페이지는 다른 랜딩 페이지로 서로 연결됩니다.
 
@@ -84,6 +85,7 @@ assets/
   noise-remover.js    스펙트럴 게이트 노이즈 제거 (전후 비교)
   voice-changer.js    보이스 체인저 (프리셋 8·피치·포먼트·속도)
   audio-splitter.js   N등분/N초 분할 + ZIP
+  mic-test.js         마이크 테스트 (레벨 미터·피크·녹음 재생, 평문·도메인 잠금)
   i18n.js             도구 UI 다국어 사전 (ko/en/ja, 빌드 생성물)
   vendor/lame.min.js  lamejs MP3 인코더 (로컬 번들)
   og.png
@@ -91,7 +93,7 @@ favicon.svg · favicon-32.png · apple-touch-icon.png · icon-192.png · icon-51
 manifest.webmanifest · robots.txt · sitemap.xml · .nojekyll
 ```
 
-- `sitemap.xml`: 38개 페이지(홈+도구 17+랜딩 13+가이드 4+정책 3) × 3개 언어 = **114 URL** (`xhtml:link` hreflang 포함)
+- `sitemap.xml`: 41개 페이지(홈+도구 18+랜딩 15+가이드 4+정책 3) × 3개 언어 = **123 URL** (`xhtml:link` hreflang 포함)
 - `robots.txt`: Googlebot · Yeti(네이버) 포함 전체 허용 + sitemap
 - 모든 도구·랜딩 페이지: `FAQPage` + `SoftwareApplication` + `BreadcrumbList`(+ 랜딩은 `WebPage`) JSON-LD, OpenGraph/Twitter, `canonical` · `hreflang`(ko/en/ja/x-default)
 - 다국어 페이지와 `assets/i18n.js`는 빌드 스크립트로 생성하며, 스크립트 자체는 배포 저장소 밖에서 관리합니다.

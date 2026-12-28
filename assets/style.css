@@ -972,3 +972,16 @@ body {
 .fmt-table tr:last-child td { border-bottom: 0; }
 .fmt-table td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
 .guide-back { margin: 22px 0 0; font-weight: 700; }
+
+/* home tool search / category chips / mobile collapse */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tool-filter{display:grid;gap:10px;margin:0 0 16px}
+.tool-search{width:100%;max-width:520px;padding:11px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+.tool-none{margin:0;color:var(--muted);font-size:14px}
+.more-btn{display:none;margin:14px auto 4px;padding:11px 22px;border:1px solid var(--brand-line);border-radius:999px;background:var(--card);color:var(--brand-ink);font:inherit;font-weight:800;cursor:pointer}
+@media (max-width:640px){
+  .more-btn{display:block}
+  #tools-grid:not(.show-all):not(.filtering) .tool-card:nth-child(n+7){display:none}
+  #fmt-grid:not(.show-all) .fmt-card:nth-child(n+7){display:none}
+  #tools-grid.filtering .tool-card{display:flex}
+}

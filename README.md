@@ -122,3 +122,8 @@ python3 -m http.server 8000
 
 - 사이트 코드·디자인: © 2026 MP3Feather
 - MP3 인코더: [lamejs](https://github.com/zhuker/lamejs) (LGPL-3.0) — `assets/vendor/lamejs-LICENSE.txt`
+
+
+## Search Console / 네이버 소유확인
+
+홈 `index.html`(ko/en/ja) `<head>`에 소유확인 메타태그 자리(주석)를 준비해 두었습니다. Google Search Console과 네이버 서치어드바이저에서 발급받은 `google-site-verification` / `naver-site-verification` content 값을 넣고 주석을 푼 뒤 배포하고, 각 콘솔에 `sitemap.xml`을 제출하세요. 인증 코드가 없어 실제 태그는 아직 넣지 않았습니다.

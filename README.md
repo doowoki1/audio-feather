@@ -5,7 +5,7 @@
 자매 사이트 [ImgFeather (imgfeather.com)](https://imgfeather.com/)와 같은 방식으로, 파일을 서버로 전송하지 않고 기기 안에서 디코딩·편집·인코딩합니다.
 
 - 라이브: https://mp3feather.com/
-- 문의 · 광고 · 제휴: k.doowon@gmail.com (사이트 내에서는 푸터의 작은 문의 링크와 `contact.html`에서만 안내)
+- 문의 · 광고 · 제휴: 문의 양식 (사이트 내에서는 푸터의 작은 문의 링크와 `contact.html`에서만 안내)
 
 ## 도구 18종
 

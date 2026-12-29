@@ -985,3 +985,41 @@ body {
   #fmt-grid:not(.show-all) .fmt-card:nth-child(n+7){display:none}
   #tools-grid.filtering .tool-card{display:flex}
 }
+
+/* ── 자매 사이트 · 스폰서 (3개 사이트 공통) ─────────────── */
+.feather-family { display: grid; gap: 12px; margin: 22px 0 6px; }
+.feather-card {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 22px 24px; border-radius: 22px; color: #e9eefb;
+  box-shadow: 0 18px 34px -22px rgba(11, 28, 54, .55);
+}
+.feather-card-img { background: radial-gradient(130% 160% at 100% 0%, #12877a 0%, #0b4f57 48%, #07333d 100%); }
+.feather-card-mp3 { background: radial-gradient(130% 160% at 100% 0%, #4a37b8 0%, #241c5c 48%, #15113a 100%); }
+.feather-card-clip { background: radial-gradient(130% 160% at 100% 0%, #1d4b94 0%, #10294f 48%, #0b1c36 100%); }
+.feather-card-sponsor {
+  color: #16324a; border: 1.5px dashed #9db8cc;
+  background: radial-gradient(120% 160% at 0% 0%, rgba(255, 197, 158, .35), rgba(255, 197, 158, 0) 62%), linear-gradient(180deg, #ffffff 0%, #f3f8fb 100%);
+  box-shadow: 0 14px 28px -24px rgba(11, 28, 54, .45);
+}
+.feather-body { flex: 1 1 340px; min-width: 0; }
+.feather-kicker { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #ffc59e; margin-bottom: 4px; }
+.feather-card-sponsor .feather-kicker { color: #b3541e; }
+.feather-card h2 { margin: 0 0 4px; font-size: 19px; line-height: 1.35; color: #fff; }
+.feather-card-sponsor h2 { color: #16324a; }
+.feather-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #c7d5ea; }
+.feather-card-sponsor p { color: #4c6478; }
+.feather-btn {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 11px 18px; border-radius: 12px;
+  background: #f2604c; color: #fff; font-size: 14px; font-weight: 700;
+  text-decoration: none; white-space: nowrap; transition: background .15s ease, transform .1s ease;
+}
+.feather-btn:hover, .feather-btn:focus-visible { background: #d94a38; color: #fff; }
+.feather-btn:active { transform: translateY(1px); }
+.feather-card-sponsor .feather-btn { background: #16324a; }
+.feather-card-sponsor .feather-btn:hover, .feather-card-sponsor .feather-btn:focus-visible { background: #0f766e; }
+@media (max-width: 640px) {
+  .feather-card { padding: 18px; gap: 12px; }
+  .feather-body { flex-basis: 100%; }
+  .feather-btn { width: 100%; }
+}

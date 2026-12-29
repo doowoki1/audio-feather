@@ -1,4 +1,4 @@
-const CACHE='mp3feather-v2';
+const CACHE='mp3feather-v3';
 const CORE=['./','./index.html','./assets/style.css','./assets/site.js','./assets/i18n.js','./assets/engine.js','./assets/vendor/lame.min.js','./manifest.webmanifest','./favicon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -720,7 +720,7 @@ kbd {
   padding: 4px 10px; border-radius: 9px; font-family: var(--mono); font-weight: 800; font-size: 13px; letter-spacing: .02em;
 }
 .fmt-badge.in { background: var(--deep); color: #e6e4ff; }
-.fmt-badge.out { background: var(--coral); color: #fff; }
+.fmt-badge.out { background: var(--coral-ink); color: #fff; }
 .fmt-arrow { font-weight: 800; color: var(--muted); }
 .fmt-line-note { font-size: 12.5px; color: var(--muted); }
 .fmt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
@@ -732,7 +732,7 @@ kbd {
 .fmt-card:hover { transform: translateY(-1px); border-color: var(--brand-line); box-shadow: var(--shadow-lift); color: var(--ink); }
 .fmt-tag { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 12px; font-weight: 800; }
 .fmt-tag b { background: var(--deep); color: #e6e4ff; border-radius: 6px; padding: 1px 7px; }
-.fmt-tag b.to { background: var(--coral); color: #fff; }
+.fmt-tag b.to { background: var(--coral-ink); color: #fff; }
 .fmt-tag i { font-style: normal; color: var(--muted); }
 .fmt-card strong { font-size: 14px; letter-spacing: -.01em; }
 .fmt-desc { font-size: 12.5px; color: var(--muted); }
@@ -1022,4 +1022,29 @@ body {
   .feather-card { padding: 18px; gap: 12px; }
   .feather-body { flex-basis: 100%; }
   .feather-btn { width: 100%; }
+}
+
+
+/* ── 2026-12-29 모바일 UX: 헤더 1줄 압축 · 도구 페이지 업로드 우선 순서 ── */
+@media (max-width: 640px) {
+  .topline { display: none; }
+  .site-header .nav-bar { flex-wrap: nowrap; min-height: 48px; padding: 6px 14px; gap: 4px 8px; }
+  .site-header .brand { font-size: 16px; gap: 6px; }
+  .site-header .brand-mark { width: 28px; height: 28px; border-radius: 9px; }
+  .site-header .brand-mark svg { width: 16px; height: 16px; }
+  .site-header .nav-links { margin-left: 0; gap: 0; }
+  .site-header .nav-link { display: none; }
+  .site-header .nav-dd-btn { font-size: 13px; padding: 6px 8px; gap: 4px; }
+  .site-header .lang-switch { padding: 2px; }
+  .site-header .lang-link { padding: 4px 8px; font-size: 12px; }
+  .dd-menu { position: fixed; left: 12px; right: 12px; top: 54px; width: auto; max-height: calc(100vh - 70px); overflow-y: auto; }
+  .dd-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 920px) {
+  .tool-layout { display: flex; flex-direction: column; gap: 16px; }
+  .tool-layout > .stack { display: contents; }
+  .tool-layout > .stack > * { order: 4; }
+  .tool-layout > .stack > :first-child { order: 1; }
+  .tool-layout > .stack > .status { order: 2; }
+  .tool-layout > .side { order: 3; }
 }

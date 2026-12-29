@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-MJJ/yhkQKcavN87aO3AQdh5IqzIA1MgBwJhU/1RhJOI=&#x27; &#x27;sha256-E5ZajUk+0mEF6ByUvrmRv0Fr+iJ4iia5UmZylcZgFtw=&#x27; &#x27;sha256-TxcFmTXoFd2wU8fqoQPCepXofhuSz3ajp+xgG90e7ig=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-MJJ/yhkQKcavN87aO3AQdh5IqzIA1MgBwJhU/1RhJOI=&#x27; &#x27;sha256-pIwdPU0cQayP9BtBVaNac0KBYYv9/Ec++idWTG87Nbk=&#x27; &#x27;sha256-2mfCqNG14YcKmtbXz8x8zsBOVc8Af0BJlijWuqBLrcU=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; blob: data:; connect-src &#x27;self&#x27; blob: data:; font-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>웹 음성 녹음기 — 마이크로 녹음·자르기·저장 | MP3Feather</title>
 <meta name="description" content="브라우저에서 마이크로 바로 녹음하고 구간을 잘라 WAV·MP3로 저장합니다. 녹음은 서버로 전송되지 않습니다.">
-<link rel="canonical" href="https://doowoki1.github.io/audio-feather/voice-recorder.html">
+<link rel="canonical" href="https://mp3feather.com/voice-recorder.html">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/audio-feather/voice-recorder.html">
-<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/audio-feather/en/voice-recorder.html">
-<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/audio-feather/ja/voice-recorder.html">
-<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/audio-feather/voice-recorder.html">
+<link rel="alternate" hreflang="ko" href="https://mp3feather.com/voice-recorder.html">
+<link rel="alternate" hreflang="en" href="https://mp3feather.com/en/voice-recorder.html">
+<link rel="alternate" hreflang="ja" href="https://mp3feather.com/ja/voice-recorder.html">
+<link rel="alternate" hreflang="x-default" href="https://mp3feather.com/voice-recorder.html">
 <meta name="theme-color" content="#312e81">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MP3Feather">
 <meta property="og:title" content="웹 음성 녹음기 — 마이크로 녹음·자르기·저장 | MP3Feather">
 <meta property="og:description" content="브라우저에서 마이크로 바로 녹음하고 구간을 잘라 WAV·MP3로 저장합니다. 녹음은 서버로 전송되지 않습니다.">
-<meta property="og:url" content="https://doowoki1.github.io/audio-feather/voice-recorder.html">
-<meta property="og:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta property="og:url" content="https://mp3feather.com/voice-recorder.html">
+<meta property="og:image" content="https://mp3feather.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MP3Feather — 오디오 도구">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="웹 음성 녹음기 — 마이크로 녹음·자르기·저장 | MP3Feather">
 <meta name="twitter:description" content="브라우저에서 마이크로 바로 녹음하고 구간을 잘라 WAV·MP3로 저장합니다. 녹음은 서버로 전송되지 않습니다.">
-<meta name="twitter:image" content="https://doowoki1.github.io/audio-feather/assets/og.png">
+<meta name="twitter:image" content="https://mp3feather.com/assets/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="assets/style.css?v=3">
@@ -88,7 +88,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any (web browser)",
   "browserRequirements": "Requires JavaScript and Web Audio API",
-  "url": "https://doowoki1.github.io/audio-feather/voice-recorder.html",
+  "url": "https://mp3feather.com/voice-recorder.html",
   "description": "브라우저에서 마이크로 바로 녹음하고 구간을 잘라 WAV·MP3로 저장합니다. 녹음은 서버로 전송되지 않습니다.",
   "inLanguage": "ko",
   "isAccessibleForFree": true,
@@ -100,7 +100,7 @@
   "publisher": {
     "@type": "Organization",
     "name": "MP3Feather",
-    "url": "https://doowoki1.github.io/audio-feather/"
+    "url": "https://mp3feather.com/"
   }
 }
 </script>
@@ -113,13 +113,13 @@
       "@type": "ListItem",
       "position": 1,
       "name": "MP3Feather",
-      "item": "https://doowoki1.github.io/audio-feather/"
+      "item": "https://mp3feather.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "웹 음성 녹음기",
-      "item": "https://doowoki1.github.io/audio-feather/voice-recorder.html"
+      "item": "https://mp3feather.com/voice-recorder.html"
     }
   ]
 }

@@ -4,7 +4,7 @@
 도구끼리 파일을 다시 올리지 않고 이어서 작업하는 **도구 간 바로 보내기(Zero Re-upload)** 파이프라인, 검색 수요가 높은 포맷 조합을 위한 **포맷별 전용 랜딩 페이지 12종**, 기능 키워드 랜딩 3종, **오디오 가이드 3편 + 가이드 허브**(한·영·일)를 제공합니다. (v1.4)
 자매 사이트 [ImgFeather (imgfeather.com)](https://imgfeather.com/)와 같은 방식으로, 파일을 서버로 전송하지 않고 기기 안에서 디코딩·편집·인코딩합니다.
 
-- 라이브: https://doowoki1.github.io/audio-feather/
+- 라이브: https://mp3feather.com/
 - 문의 · 광고 · 제휴: k.doowon@gmail.com (사이트 내에서는 푸터의 작은 문의 링크와 `contact.html`에서만 안내)
 
 ## 도구 18종
@@ -116,7 +116,7 @@ python3 -m http.server 8000
 1. 저장소 **Settings → Pages → Build and deployment**
 2. Source: **Deploy from a branch**, Branch: **main** / **/(root)** 선택 → Save
 3. `.nojekyll`이 포함되어 있으므로 정적 파일이 그대로 게시됩니다.
-4. `canonical`·`hreflang`·`sitemap.xml`의 기본 주소는 `https://doowoki1.github.io/audio-feather/` 기준입니다.
+4. `canonical`·`hreflang`·`sitemap.xml`의 기본 주소는 `https://mp3feather.com/` 기준입니다.
 
 ## 라이선스
 

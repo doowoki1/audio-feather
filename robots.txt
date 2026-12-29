@@ -7,4 +7,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://doowoki1.github.io/audio-feather/sitemap.xml
+Sitemap: https://mp3feather.com/sitemap.xml
